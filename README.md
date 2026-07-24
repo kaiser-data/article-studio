@@ -76,11 +76,11 @@ The app and your coding agent edit the **same files**:
 - **Templates** — "+ New article" opens a picker with ready-made skeletons
   (LinkedIn hook-story-CTA / IT how-to, Medium long-form, Luma event, Toastmasters
   newsletter) that pre-fill structure, platform, and tags. ⌘N still makes a blank.
-- **Voice guide** (⋯ menu) — your style, rules, and no-gos in one place, saved to
-  `articles/voice.md`. The backend prepends it to every Codex/Claude/Grok prompt, so
-  polishing sharpens your draft without flattening your voice.
-- **Writing skills** — choose an official prompt style in the Agents tab, or create
-  custom skills in the ⋯ menu. Custom skills are saved to
+- **Voice guide** (Agents tab, or ⋯ menu) — your style, rules, and no-gos in one
+  place, saved to `articles/voice.md` as you type. The backend prepends it to every
+  Codex/Claude/Grok prompt, so polishing sharpens your draft without flattening your voice.
+- **Writing skills** — choose an official prompt style in the Agents tab, or write
+  custom ones in the same tab. Custom skills are saved to
   `articles/writing-skills.json` and injected into Codex/Claude/Grok prompts.
 - **Safe backend folder bridge** — when the local server is running, the browser
   reads and writes only this repo's `articles/` folder through localhost API
@@ -126,9 +126,9 @@ The app and your coding agent edit the **same files**:
 - **Conflict-safe sync** — if an agent edits a file you have open, the app
   detects it and shows a banner (*Save my version* / *Load file*) instead of
   silently overwriting. **↻ Reload** warns before discarding unsaved in-app edits.
-- **Repurpose** (⤳ button) — one click makes a linked copy of a draft for another
-  platform (e.g. a Medium piece → a LinkedIn version). Variants stay connected as a
-  set (shown in the Meta tab, jump between them), so one idea can travel across
+- **Repurpose** (Meta tab → ⤳ *Create variant*) — one click makes a linked copy of a
+  draft for another platform (e.g. a Medium piece → a LinkedIn version). Variants stay
+  connected as a set listed right above the picker, so one idea can travel across
   LinkedIn, Medium and Toastmasters without copy-paste juggling.
 - **Publish-ready export** (⤴ button) — converts a draft to what each platform
   actually accepts: **LinkedIn** (Markdown bold → Unicode bold that survives, links

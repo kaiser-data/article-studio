@@ -150,58 +150,8 @@
   </div>
 </div>
 
-<!-- repurpose modal -->
-<div class="modal-bg" id="repurposeModal">
-  <div class="modal tpl-modal" style="width:520px">
-    <div class="cal-head">
-      <h3 style="margin:0">Create a variant for another platform</h3>
-      <span style="flex:1"></span>
-      <button class="btn ghost sm" id="repurposeClose">✕</button>
-    </div>
-    <div class="export-hint">Makes a linked copy set to the new platform. Variants stay connected (visible in the Meta tab). Perfect for adapting one piece to LinkedIn, Medium, etc.</div>
-    <div class="tpl-grid" id="repurposeGrid" style="grid-template-columns:1fr 1fr 1fr"></div>
-  </div>
-</div>
-
-<!-- voice guide modal -->
-<div class="modal-bg" id="voiceModal">
-  <div class="modal export-modal">
-    <div class="cal-head">
-      <h3 style="margin:0">🎙 Voice guide</h3>
-      <span style="flex:1"></span>
-      <button class="btn ghost sm" id="voiceClose">✕</button>
-    </div>
-    <div class="export-hint">Your voice and rules. Prepended to every agent prompt so Codex/Claude/Grok keeps your style. Saved to <code>articles/voice.md</code>.</div>
-    <textarea class="export-out" id="voiceOut" spellcheck="false" placeholder="e.g.&#10;- Direct, warm, a little dry humor. Short sentences.&#10;- German-native writing English; keep it natural, avoid stiff textbook phrasing.&#10;- Lead with the result, never 'In this article…'.&#10;- Toastmasters posts: encouraging, member-to-member.&#10;- Never invent facts, stats, or event details.&#10;- Avoid buzzword soup and em-dash overuse."></textarea>
-    <div class="row" style="margin-top:12px">
-      <button class="btn ghost" id="voiceCancel">Close</button>
-      <button class="btn primary" id="voiceSave">Save voice guide</button>
-    </div>
-  </div>
-</div>
-
-<!-- writing skills modal -->
-<div class="modal-bg" id="skillsModal">
-  <div class="modal export-modal">
-    <div class="cal-head">
-      <h3 style="margin:0">✍ Writing skills</h3>
-      <span style="flex:1"></span>
-      <button class="btn ghost sm" id="skillsClose">✕</button>
-    </div>
-    <div class="export-hint">Official styles are built in. Custom skills are saved to <code>articles/writing-skills.json</code> and added to prompts.</div>
-    <div class="export-sub">Custom</div>
-    <div class="skill-list" id="skillList"></div>
-    <div class="skill-form">
-      <input id="skillName" placeholder="Skill name" />
-      <textarea class="export-out sm" id="skillPrompt" spellcheck="false" placeholder="Instructions this skill should add to agent prompts"></textarea>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <button class="btn ghost" id="skillNew">New custom skill</button>
-      <button class="btn ghost danger" id="skillDelete">Delete</button>
-      <button class="btn primary" id="skillSave">Save skill</button>
-    </div>
-  </div>
-</div>
+<!-- Repurpose, voice guide and writing skills are no longer modals — they render
+     inline in the inspector (Meta tab / Agents tab). -->
 
 <!-- template picker modal -->
 <div class="modal-bg" id="tplModal">

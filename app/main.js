@@ -14,8 +14,6 @@ $("#loadTheirs").onclick = () => resolveConflict("theirs");
 $("#newBtn").onclick = openTemplateModal;
 $("#tplClose").onclick = closeTemplateModal;
 $("#tplModal").onclick = e => { if (e.target.id === "tplModal") closeTemplateModal(); };
-$("#repurposeClose").onclick = closeRepurpose;
-$("#repurposeModal").onclick = e => { if (e.target.id === "repurposeModal") closeRepurpose(); };
 $("#railPublish").onclick = openExport;
 $("#railCopy").onclick = copyPlatformReady;
 $("#focusToggle").onclick = () => { railOpen = !railOpen; applyRail(); };
@@ -47,22 +45,9 @@ $("#menuBtn").onclick = () => $("#menuModal").classList.add("show");
 $("#closeMenu").onclick = closeMenu;
 $("#menuModal").onclick = e => { if (e.target.id === "menuModal") closeMenu(); };
 
-$("#voiceBtn").onclick = () => { closeMenu(); $("#voiceOut").value = state.voice || ""; $("#voiceModal").classList.add("show"); };
-$("#voiceClose").onclick = () => $("#voiceModal").classList.remove("show");
-$("#voiceCancel").onclick = () => $("#voiceModal").classList.remove("show");
-$("#voiceModal").onclick = e => { if (e.target.id === "voiceModal") $("#voiceModal").classList.remove("show"); };
-$("#voiceSave").onclick = () => {
-  state.voice = $("#voiceOut").value;
-  saveVoice();
-  $("#voiceModal").classList.remove("show");
-  toast(bridgeConnected() ? "Voice guide saved → articles/voice.md" : "Voice guide saved locally.", "good");
-};
-$("#skillsBtn").onclick = openSkillsModal;
-$("#skillsClose").onclick = closeSkillsModal;
-$("#skillsModal").onclick = e => { if (e.target.id === "skillsModal") closeSkillsModal(); };
-$("#skillNew").onclick = newSkillDraft;
-$("#skillSave").onclick = saveSkillFromModal;
-$("#skillDelete").onclick = deleteSkillFromModal;
+// Voice guide + writing skills now live in the Agents tab (wired by wireAgentConfig).
+$("#voiceBtn").onclick = () => { closeMenu(); openAgentSection("voice", "#voiceOut"); };
+$("#skillsBtn").onclick = () => { closeMenu(); openAgentSection("skills", "#skillName"); };
 $("#exportJsonBtn").onclick = exportJson;
 $("#importJsonBtn").onclick = () => $("#jsonFile").click();
 $("#jsonFile").onchange = e => { if (e.target.files[0]) importJson(e.target.files[0]); };
@@ -77,15 +62,19 @@ $("#edPlatform").onchange = () => { const a = current(); if (a) { a.platform = $
 $("#edStatus").onchange = () => { const a = current(); if (a) { a.status = $("#edStatus").value; renderLanes(); scheduleSave(); } };
 $("#deleteBtn").onclick = deleteCurrent;
 
-// ✨ Agent opens Details on the Agents tab
-$("#askAgentBtn").onclick = () => {
-  const app = document.querySelector(".app");
-  app.classList.add("details-open");
+/* Reveal the Details panel on the Agents tab, optionally expanding a config
+   section (voice guide / writing skills) and focusing something inside it. */
+function openAgentSection(section = "", focusSel = "") {
+  document.querySelector(".app").classList.add("details-open");
   $("#detailsBtn").classList.add("active");
   inspTab = "agents";
+  agentSection = section;
   renderInspector();
-  setTimeout(() => { const p = $("#agentPrompt"); if (p) p.focus(); }, 30);
-};
+  if (focusSel) setTimeout(() => { const el = $(focusSel); if (el) el.focus(); }, 30);
+}
+
+// ✨ Agent opens Details on the Agents tab, cursor in the prompt
+$("#askAgentBtn").onclick = () => openAgentSection(agentSection, "#agentPrompt");
 
 $$("#inspTabs button").forEach(b => b.onclick = () => { inspTab = b.dataset.tab; renderInspector(); });
 

@@ -337,7 +337,17 @@ function renderVariants(a) {
     html += `<div class="variant-list">${rows}</div>`;
   }
 
-  html += `<button class="btn ghost sm" id="createVariantBtn" style="margin-top:6px;width:100%">⤳ Create variant for another platform</button>`;
+  html += `<button class="btn ghost sm ${variantPickerOpen ? "active" : ""}" id="createVariantBtn" style="margin-top:6px;width:100%">⤳ Create variant for another platform</button>`;
+
+  if (variantPickerOpen) {
+    // The article's own platform is skipped — a variant of itself is meaningless.
+    const opts = Object.entries(PLATFORMS).filter(([k]) => k !== a.platform).map(([k, p]) =>
+      `<button class="variant-opt" data-rp="${k}" style="border-color:${p.color};color:${p.color}">${p.label}</button>`).join("");
+    html += `<div class="variant-picker">
+      <div class="agent-note" style="margin-bottom:6px">Makes a linked copy set to the new platform. Variants stay connected and show up in this list.</div>
+      <div class="variant-opts">${opts}</div>
+    </div>`;
+  }
   html += `</div>`;
   return html;
 }
@@ -359,7 +369,11 @@ function wireMeta() {
   $$("[data-variant-id]").forEach(row => row.onclick = () => { currentId = row.dataset.variantId; renderLanes(); openEditor(); });
 
   const createVar = $("#createVariantBtn");
-  if (createVar) createVar.onclick = () => { openRepurpose(); };
+  if (createVar) createVar.onclick = () => { variantPickerOpen = !variantPickerOpen; renderInspector(); };
+  $$(".variant-opt").forEach(btn => btn.onclick = () => {
+    variantPickerOpen = false;          // repurposeTo() switches article and re-renders
+    repurposeTo(btn.dataset.rp);
+  });
 }
 
 /* ---------------- People directory (mentions + photo tags) ---------------- */

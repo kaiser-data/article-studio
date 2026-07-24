@@ -70,8 +70,16 @@ function engineReady(key = agentTarget) {
   return !!backendStatus[key];
 }
 
+/* The Agents tab = one per-article task builder plus the two config sections
+   (voice guide, writing skills) that used to live in their own modals. */
 function renderAgents(a) {
-  if (!a) return `<div class="empty-hint">Open an article to create an agent task.</div>`;
+  return `<div class="agent-panel">
+    ${a ? renderAgentTask(a) : `<div class="empty-hint">Open an article to create an agent task.</div>`}
+    ${renderAgentConfig()}
+  </div>`;
+}
+
+function renderAgentTask(a) {
   const target = AGENT_TARGETS[agentTarget] || AGENT_TARGETS.codex;
   const engineOk = engineReady(agentTarget);
   const backendClass = backendStatus.ok && engineOk ? "good" : backendStatus.ok ? "warn" : "";
@@ -94,34 +102,81 @@ function renderAgents(a) {
       </div>
     </div>` : "";
   return `
-    <div class="agent-panel">
-      <div class="tip-platform"><span class="swatch" style="width:9px;height:9px;border-radius:3px;background:var(--accent)"></span>Agent handoff (edits the file)</div>
-      <div class="seg" id="agentTargetSeg">
-        ${Object.entries(AGENT_TARGETS).map(([key, item]) => `<button data-agent-target="${key}" class="${agentTarget===key?"active":""}">${item.label}</button>`).join("")}
+    <div class="tip-platform"><span class="swatch" style="width:9px;height:9px;border-radius:3px;background:var(--accent)"></span>Agent handoff (edits the file)</div>
+    <div class="seg" id="agentTargetSeg">
+      ${Object.entries(AGENT_TARGETS).map(([key, item]) => `<button data-agent-target="${key}" class="${agentTarget===key?"active":""}">${item.label}</button>`).join("")}
+    </div>
+    <div class="agent-status ${backendClass}">
+      <span class="led"></span>
+      <span>${backendText}</span>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" id="checkBackend">Check</button>
+    </div>
+    <div class="agent-presets">
+      ${Object.entries(AGENT_TASKS).map(([key, task]) => `<button class="agent-preset ${agentTask===key?"active":""}" data-agent-task="${key}">${task.label}</button>`).join("")}
+    </div>
+    <div class="meta-field" style="margin-bottom:0">
+      <label>Writing skill</label>
+      <div class="skill-row">
+        <select id="writingSkillSelect">${writingSkillOptionsHtml()}</select>
+        <button class="btn ghost sm" id="manageSkills">Manage</button>
       </div>
-      <div class="agent-status ${backendClass}">
-        <span class="led"></span>
-        <span>${backendText}</span>
-        <span style="flex:1"></span>
-        <button class="btn ghost sm" id="checkBackend">Check</button>
+    </div>
+    <textarea class="prompt-box" id="agentPrompt">${esc(buildAgentPrompt(a))}</textarea>
+    <button class="btn" id="copyAgentPrompt">Copy prompt</button>
+    <button class="btn primary" id="runAiAssist" ${runDisabled}>${aiAssistBusy ? `Running ${target.label}…` : `Run ${target.label}`}</button>
+    ${resultHtml}
+    <div class="agent-note">
+      ${backendStatus.ok ? `Run uses the local <b>${target.label}</b> CLI. It edits the file directly. Or copy the prompt.` : "Start <code>serve.command</code> for the local backend (agents run on your machine)."}
+    </div>`;
+}
+
+/* ---------------- Agent config: voice guide + writing skills ---------------- */
+/* Both are global (not per-article) and shared with the agents through
+   articles/voice.md and articles/writing-skills.json. */
+function renderAgentConfig() {
+  const tab = (key, label) =>
+    `<button class="agent-config-tab ${agentSection === key ? "active" : ""}" data-agent-section="${key}">${label}</button>`;
+  const body = agentSection === "voice" ? renderVoiceSection()
+             : agentSection === "skills" ? renderSkillsSection()
+             : "";
+  return `
+    <div class="agent-config">
+      <div class="agent-config-tabs">
+        ${tab("voice", "🎙 Voice guide")}
+        ${tab("skills", "✍ Writing skills")}
       </div>
-      <div class="agent-presets">
-        ${Object.entries(AGENT_TASKS).map(([key, task]) => `<button class="agent-preset ${agentTask===key?"active":""}" data-agent-task="${key}">${task.label}</button>`).join("")}
-      </div>
-      <div class="meta-field" style="margin-bottom:0">
-        <label>Writing skill</label>
-        <div class="skill-row">
-          <select id="writingSkillSelect">${writingSkillOptionsHtml()}</select>
-          <button class="btn ghost sm" id="manageSkills">Manage</button>
-        </div>
-      </div>
-      <textarea class="prompt-box" id="agentPrompt">${esc(buildAgentPrompt(a))}</textarea>
-      <button class="btn" id="copyAgentPrompt">Copy prompt</button>
-      <button class="btn primary" id="runAiAssist" ${runDisabled}>${aiAssistBusy ? `Running ${target.label}…` : `Run ${target.label}`}</button>
-      ${resultHtml}
-      <div class="agent-note">
-        ${backendStatus.ok ? `Run uses the local <b>${target.label}</b> CLI. It edits the file directly. Or copy the prompt.` : "Start <code>serve.command</code> for the local backend (agents run on your machine)."}
-      </div>
+      ${body ? `<div class="agent-config-body">${body}</div>` : ""}
+    </div>`;
+}
+
+function renderVoiceSection() {
+  return `
+    <div class="agent-note">Your voice and rules, prepended to every agent prompt so Codex/Claude/Grok keeps your style. Saves to <code>articles/voice.md</code> as you type.</div>
+    <textarea class="export-out sm" id="voiceOut" aria-label="Voice guide" spellcheck="false" placeholder="e.g.&#10;- Direct, warm, a little dry humor. Short sentences.&#10;- Lead with the result, never 'In this article…'.&#10;- Never invent facts, stats, or event details.">${esc(state.voice || "")}</textarea>`;
+}
+
+function renderSkillsSection() {
+  const skills = state.customSkills || [];
+  if (editingSkillId && !skills.some(s => s.id === editingSkillId)) editingSkillId = null;
+  const active = skills.find(s => s.id === editingSkillId);
+  const draft = skillDraft || { name: active ? active.name || "" : "", prompt: active ? active.prompt || "" : "" };
+  const list = skills.length ? skills.map(s => `
+    <button class="skill-item ${s.id === editingSkillId ? "active" : ""}" data-skill-id="${attr(s.id)}">
+      ${esc(s.name)}
+      <small>${esc((s.prompt || "").split("\n").find(Boolean) || "No instructions yet.")}</small>
+    </button>`).join("") : `<div class="empty-hint" style="padding:8px 0">No custom skills yet.</div>`;
+  return `
+    <div class="agent-note">Official styles are built in. Custom skills save to <code>articles/writing-skills.json</code> and get added to prompts.</div>
+    <div class="skill-list">${list}</div>
+    <div class="skill-form">
+      <input id="skillName" aria-label="Skill name" placeholder="Skill name" value="${attr(draft.name)}" />
+      <textarea class="export-out sm" id="skillPrompt" aria-label="Skill instructions" spellcheck="false" placeholder="Instructions this skill should add to agent prompts">${esc(draft.prompt)}</textarea>
+    </div>
+    <div class="agent-actions" style="grid-template-columns:1fr 1fr 1fr">
+      <button class="btn ghost sm" id="skillNew">New</button>
+      <button class="btn ghost sm danger" id="skillDelete" ${active ? "" : "disabled"}>Delete</button>
+      <button class="btn primary sm" id="skillSave">Save skill</button>
     </div>`;
 }
 
@@ -169,6 +224,7 @@ function buildAgentPrompt(a) {
 }
 
 function wireAgents() {
+  wireAgentConfig();
   const a = current(); if (!a) return;
   $$("#agentTargetSeg button").forEach(btn => btn.onclick = () => {
     agentTarget = btn.dataset.agentTarget;
@@ -186,7 +242,7 @@ function wireAgents() {
     saveLocal();
     renderInspector();
   };
-  $("#manageSkills").onclick = openSkillsModal;
+  $("#manageSkills").onclick = openSkillsSection;
   $("#checkBackend").onclick = () => checkBackend(true);
   $("#copyAgentPrompt").onclick = async () => {
     const prompt = $("#agentPrompt").value;
@@ -204,44 +260,60 @@ function wireAgents() {
   if (discardBtn) discardBtn.onclick = () => { aiAssistResult = null; renderInspector(); };
 }
 
-function openSkillsModal() {
-  closeMenu();
-  const selected = getWritingSkill();
-  editingSkillId = selected.type === "custom" ? selected.key.slice(7) : null;
-  renderSkillsModal();
-  $("#skillsModal").classList.add("show");
-}
-
-function closeSkillsModal() {
-  $("#skillsModal").classList.remove("show");
-}
-
-function renderSkillsModal() {
-  const skills = state.customSkills || [];
-  if (editingSkillId && !skills.some(s => s.id === editingSkillId)) editingSkillId = null;
-  const active = skills.find(s => s.id === editingSkillId);
-  $("#skillList").innerHTML = skills.length ? skills.map(s => `
-    <button class="skill-item ${s.id === editingSkillId ? "active" : ""}" data-skill-id="${attr(s.id)}">
-      ${esc(s.name)}
-      <small>${esc((s.prompt || "").split("\n").find(Boolean) || "No instructions yet.")}</small>
-    </button>
-  `).join("") : `<div class="empty-hint" style="padding:8px 0">No custom skills yet.</div>`;
-  $("#skillName").value = active ? active.name || "" : "";
-  $("#skillPrompt").value = active ? active.prompt || "" : "";
-  $("#skillDelete").disabled = !active;
+function wireAgentConfig() {
+  $$("[data-agent-section]").forEach(btn => btn.onclick = () => {
+    const key = btn.dataset.agentSection;
+    agentSection = agentSection === key ? "" : key;   // click the open tab to collapse
+    renderInspector();
+  });
+  const voice = $("#voiceOut");
+  if (voice) voice.oninput = () => { state.voice = voice.value; scheduleVoiceSave(); };
+  const name = $("#skillName"), prompt = $("#skillPrompt");
+  if (name && prompt) {
+    // Mirror the form into skillDraft so an inspector re-render can't drop a half-written skill.
+    const keep = () => { skillDraft = { name: name.value, prompt: prompt.value }; };
+    name.oninput = keep;
+    prompt.oninput = keep;
+  }
   $$(".skill-item").forEach(btn => btn.onclick = () => {
     editingSkillId = btn.dataset.skillId;
-    renderSkillsModal();
+    skillDraft = null;
+    renderInspector();
   });
+  const nu = $("#skillNew");
+  if (nu) nu.onclick = newSkillDraft;
+  const save = $("#skillSave");
+  if (save) save.onclick = saveSkill;
+  const del = $("#skillDelete");
+  if (del) del.onclick = deleteSkill;
+}
+
+/* Jump straight to the skills section (from the Writing skill row's "Manage"). */
+function openSkillsSection() {
+  const selected = getWritingSkill();
+  editingSkillId = selected.type === "custom" ? selected.key.slice(7) : null;
+  skillDraft = null;
+  agentSection = "skills";
+  renderInspector();
+  const el = $("#skillName");
+  if (el) el.focus();
+}
+
+let voiceSaveTimer = null;
+function scheduleVoiceSave() {
+  clearTimeout(voiceSaveTimer);
+  voiceSaveTimer = setTimeout(saveVoice, 900);
 }
 
 function newSkillDraft() {
   editingSkillId = null;
-  renderSkillsModal();
-  $("#skillName").focus();
+  skillDraft = null;
+  renderInspector();
+  const el = $("#skillName");
+  if (el) el.focus();
 }
 
-function saveSkillFromModal() {
+function saveSkill() {
   const name = $("#skillName").value.trim();
   const prompt = $("#skillPrompt").value.trim();
   if (!name || !prompt) return toast("Add a skill name and instructions.", "bad");
@@ -255,23 +327,23 @@ function saveSkillFromModal() {
   skill.prompt = prompt;
   skill.updated = nowISO();
   editingSkillId = skill.id;
+  skillDraft = null;
   state.selectedWritingSkill = `custom:${skill.id}`;
   saveSkills();
-  renderSkillsModal();
-  if (inspTab === "agents") renderInspector();
+  renderInspector();
   toast(bridgeConnected() ? "Writing skill saved → articles/writing-skills.json" : "Writing skill saved locally.", "good");
 }
 
-function deleteSkillFromModal() {
+function deleteSkill() {
   if (!editingSkillId) return;
   const skill = (state.customSkills || []).find(s => s.id === editingSkillId);
   if (!skill || !confirm(`Delete "${skill.name}"?`)) return;
   state.customSkills = (state.customSkills || []).filter(s => s.id !== editingSkillId);
   if (state.selectedWritingSkill === `custom:${editingSkillId}`) state.selectedWritingSkill = "official:none";
   editingSkillId = null;
+  skillDraft = null;
   saveSkills();
-  renderSkillsModal();
-  if (inspTab === "agents") renderInspector();
+  renderInspector();
   toast("Writing skill deleted.", "good");
 }
 

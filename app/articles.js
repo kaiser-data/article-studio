@@ -65,18 +65,7 @@ function renderTemplates() {
 
 /* ---------------- repurpose (linked cross-platform variants) ---------------- */
 function articleGroup(a) { return a && a.group ? state.articles.filter(x => x.group === a.group) : (a ? [a] : []); }
-function openRepurpose() {
-  const a = current();
-  if (!a) return toast("Open an article first.", "bad");
-  $("#repurposeGrid").innerHTML = Object.entries(PLATFORMS).map(([k, p]) =>
-    `<button class="tpl-card" data-rp="${k}" ${k === a.platform ? 'style="opacity:.55"' : ""}>
-      <div class="tpl-label">${p.label}</div>
-      <span class="pill" style="border-color:${p.color};color:${p.color}">${k === a.platform ? "current" : "make variant"}</span>
-    </button>`).join("");
-  $$("#repurposeGrid .tpl-card").forEach(c => c.onclick = () => { closeRepurpose(); repurposeTo(c.dataset.rp); });
-  $("#repurposeModal").classList.add("show");
-}
-function closeRepurpose() { $("#repurposeModal").classList.remove("show"); }
+/* The platform picker lives inline in the Meta tab (renderVariants in app/render.js). */
 async function repurposeTo(platform) {
   const src = current(); if (!src) return;
   if (!src.group) src.group = "g" + uid();           // start (or reuse) the variant set

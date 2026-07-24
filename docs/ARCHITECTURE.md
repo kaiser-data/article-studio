@@ -16,8 +16,8 @@ scope and `main.js` wires everything on load, so it must come last:
 | `app/state.js` | In-memory state, `localStorage`, IndexedDB image blobs, image compression |
 | `app/bridge.js` | Backend + File System Access bridges; article/image/sidecar file I/O; import |
 | `app/articles.js` | Article CRUD, templates, repurpose (linked variants), conflict banner |
-| `app/render.js` | Sidebar lanes, editor shell, inspector, checklist, people directory |
-| `app/agents.js` | Agent handoff (Codex/Claude/Grok), writing-skill picker, AI-assist, images |
+| `app/render.js` | Sidebar lanes, editor shell, inspector, checklist, variants, people directory |
+| `app/agents.js` | Agent handoff (Codex/Claude/Grok), voice guide, writing skills, AI-assist, images |
 | `app/export.js` | Markdown preview, **live publish rail**, calendar, platform-ready export |
 | `app/main.js` | Event wiring + boot sequence (**loads last**) |
 
@@ -31,6 +31,10 @@ one shared global namespace (no imports/exports).
   LinkedIn, clean Markdown for Medium…). Toggle it with the `◫ Preview` button or `⌘.`.
 - **Details (`⋯ Details`):** reveals the inspector as a third column — Guidance,
   Images, Meta, People, Agents. `✨ Agent` jumps straight to the Agents tab.
+- **Everything edits in place.** The voice guide and writing skills are collapsible
+  sections at the foot of the **Agents** tab; creating a cross-platform variant is a
+  picker inside the **Meta** tab. None of the three is a modal. Only four modals
+  remain: studio menu, calendar, template picker, and export.
 - **Connection chip** (top bar): click to connect when disconnected, or reload from
   disk (pull in agent edits) when connected.
 
