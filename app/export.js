@@ -249,9 +249,11 @@ function toUnicode(str, kind) {
     return ch;
   }).join("");
 }
+// HTML comments are authoring scaffolding (TODO notes, structure hints) — never publishable text.
+function stripComments(md) { return (md || "").replace(/<!--[\s\S]*?-->/g, ""); }
 function toLinkedIn(md) {
   const links = [];
-  let t = (md || "");
+  let t = stripComments(md);
   t = t.replace(/!\[[^\]]*\]\([^)]+\)/g, "");                         // drop images (uploaded separately)
   t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, text, url) => { links.push({ text, url }); return text; });
   t = t.split("\n").map(line => {
@@ -268,7 +270,7 @@ function toLinkedIn(md) {
   return { text: t, links };
 }
 function toPlain(md) {
-  return (md || "")
+  return stripComments(md)
     .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)")
     .replace(/^#{1,6}\s+/gm, "")
@@ -292,7 +294,8 @@ function platformReady(a, fmt) {
     };
   }
   if (format === "medium") {
-    return { format, label: "Medium / blog", text: a.body || "", links: [], hint: "Medium and most blogs understand Markdown, so the draft stays in Markdown." };
+    const text = stripComments(a.body).replace(/\n{3,}/g, "\n\n").trim();
+    return { format, label: "Medium / blog", text, links: [], hint: "Medium and most blogs understand Markdown, so the draft stays in Markdown." };
   }
   if (format === "luma") {
     return { format, label: "Luma", text: toPlain(a.body), links: [], hint: "Luma event descriptions work best as clean plain text. Use Export when you also need the .ics file." };
