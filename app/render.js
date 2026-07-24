@@ -237,11 +237,11 @@ function renderMeta(a) {
   if (!a) return `<div class="empty-hint">No article open.</div>`;
   return `
     <div class="meta-field">
-      <label>Summary / meta description</label>
+      <label for="metaSummary">Summary / meta description</label>
       <textarea id="metaSummary" rows="3" placeholder="One-line teaser used for SEO, Luma blurb, LinkedIn hook…">${esc(a.summary||"")}</textarea>
     </div>
     <div class="meta-field">
-      <label>Publish date <span style="text-transform:none;color:var(--text-dim2)">(when to post)</span></label>
+      <label for="metaPublishDate">Publish date <span style="text-transform:none;color:var(--text-dim2)">(when to post)</span></label>
       <div style="display:flex;gap:6px">
         <input id="metaPublishDate" type="date" value="${esc(a.publishDate||"")}" style="flex:1" />
         <button class="btn ghost sm" id="metaDateToday" title="Set to today">Today</button>
@@ -249,7 +249,7 @@ function renderMeta(a) {
       </div>
     </div>
     <div class="meta-field">
-      <label>Tags <span style="text-transform:none;color:var(--text-dim2)">(comma separated)</span></label>
+      <label for="metaTags">Tags <span style="text-transform:none;color:var(--text-dim2)">(comma separated)</span></label>
       <input id="metaTags" value="${esc((a.tags||[]).join(", "))}" placeholder="toastmasters, leadership, devops" />
       <div class="tags-row" style="margin-top:8px">${(a.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
     </div>
@@ -257,7 +257,7 @@ function renderMeta(a) {
     ${renderVariants(a)}
     <div class="meta-field">
       <label>File</label>
-      <input value="${esc(a._file || (slugify(a.title)+'.md (on save)'))}" readonly style="color:var(--text-dim)" />
+      <input value="${esc(a._file || (slugify(a.title)+'.md (on save)'))}" readonly aria-label="File name" style="color:var(--text-dim)" />
     </div>
     <div class="meta-field">
       <label>Timeline</label>
@@ -406,16 +406,16 @@ function renderPeople(a) {
   return `
     <div class="people-panel">
       <div class="tip-platform"><span class="swatch" style="width:9px;height:9px;border-radius:3px;background:var(--accent)"></span>People to tag</div>
-      <input class="sb-search" id="peopleSearch" placeholder="Search people…" value="${esc(peopleSearch)}" />
+      <input class="sb-search" id="peopleSearch" placeholder="Search people…" aria-label="Search people" value="${esc(peopleSearch)}" />
       <div class="people-list">${rows || '<div class="empty-hint">No people yet. Add someone below — they\'ll be reusable across every article and taggable on photos.</div>'}</div>
       <div class="person-form">
         <h4 style="margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim2)">Add person</h4>
-        <input id="npName" placeholder="Name (e.g. Jane Doe)" />
+        <input id="npName" placeholder="Name (e.g. Jane Doe)" aria-label="Person name" />
         <div style="display:flex;gap:6px;margin-top:6px">
-          <select id="npPlatform" style="flex:0 0 110px">${platOpts}</select>
-          <input id="npHandle" placeholder="@handle or profile URL" style="flex:1" />
+          <select id="npPlatform" aria-label="Person platform" style="flex:0 0 110px">${platOpts}</select>
+          <input id="npHandle" placeholder="@handle or profile URL" aria-label="Person handle or profile URL" style="flex:1" />
         </div>
-        <input id="npNote" placeholder="Note — why/when to tag (topics, role)" style="margin-top:6px" />
+        <input id="npNote" placeholder="Note — why/when to tag (topics, role)" aria-label="Note about this person" style="margin-top:6px" />
         <button class="btn primary" id="npAdd" style="margin-top:8px;width:100%">+ Add person</button>
       </div>
       <div class="agent-note" style="margin-top:12px">Saved to <code>articles/people.json</code> when a folder is connected — so Codex/Claude/Grok can suggest who to @mention. Tag people on photos in the <b>Images</b> tab.</div>

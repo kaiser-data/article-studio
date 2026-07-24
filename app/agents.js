@@ -116,13 +116,13 @@ function renderAgentTask(a) {
       ${Object.entries(AGENT_TASKS).map(([key, task]) => `<button class="agent-preset ${agentTask===key?"active":""}" data-agent-task="${key}">${task.label}</button>`).join("")}
     </div>
     <div class="meta-field" style="margin-bottom:0">
-      <label>Writing skill</label>
+      <label for="writingSkillSelect">Writing skill</label>
       <div class="skill-row">
         <select id="writingSkillSelect">${writingSkillOptionsHtml()}</select>
         <button class="btn ghost sm" id="manageSkills">Manage</button>
       </div>
     </div>
-    <textarea class="prompt-box" id="agentPrompt">${esc(buildAgentPrompt(a))}</textarea>
+    <textarea class="prompt-box" id="agentPrompt" aria-label="Agent prompt">${esc(buildAgentPrompt(a))}</textarea>
     <button class="btn" id="copyAgentPrompt">Copy prompt</button>
     <button class="btn primary" id="runAiAssist" ${runDisabled}>${aiAssistBusy ? `Running ${target.label}…` : `Run ${target.label}`}</button>
     ${resultHtml}

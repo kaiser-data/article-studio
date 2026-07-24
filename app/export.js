@@ -359,7 +359,7 @@ function renderExport() {
     const links = ready.links || [];
     if (links.length) {
       extra.innerHTML = `<div class="export-sub">First comment (paste after the post):</div>
-        <textarea class="export-out sm" id="exportComment" spellcheck="false">👇 Links:\n${links.map(l => `${l.text}: ${l.url}`).join("\n")}</textarea>
+        <textarea class="export-out sm" id="exportComment" spellcheck="false" aria-label="First comment to paste after the post">👇 Links:\n${links.map(l => `${l.text}: ${l.url}`).join("\n")}</textarea>
         <button class="btn ghost sm" id="copyComment" style="margin-top:6px">⧉ Copy first comment</button>`;
     }
   } else if (exportFormat === "medium") {

@@ -29,7 +29,7 @@
     <!-- ---- SIDEBAR / PIPELINE ---- -->
     <aside class="sidebar">
       <div class="side-head">
-        <input class="sb-search" id="search" placeholder="Search articles…" />
+        <input class="sb-search" id="search" placeholder="Search articles…" aria-label="Search articles" />
       </div>
       <div class="filters" id="platformFilters"></div>
       <div class="lanes" id="lanes"></div>
@@ -48,7 +48,7 @@
 
       <div id="edPane" style="display:none; flex-direction:column; flex:1; min-height:0;">
         <div class="ed-toolbar">
-          <input class="ed-title" id="edTitle" placeholder="Untitled article" />
+          <input class="ed-title" id="edTitle" placeholder="Untitled article" aria-label="Article title" />
           <span class="save-state" id="saveState">—</span>
           <button class="btn ghost sm" id="focusToggle" title="Show or hide the publish preview (⌘.)">◫ Preview</button>
           <button class="btn ghost sm" id="askAgentBtn" title="Polish or rewrite with an agent">✨ Agent</button>
@@ -59,11 +59,11 @@
         <div class="ed-sub">
           <div class="field">
             <span>for</span>
-            <select id="edPlatform"></select>
+            <select id="edPlatform" aria-label="Target platform"></select>
           </div>
           <div class="field">
             <span>status</span>
-            <select id="edStatus">
+            <select id="edStatus" aria-label="Article status">
               <option value="idea">Idea</option>
               <option value="drafting">Drafting</option>
               <option value="ready">Ready to publish</option>
@@ -81,7 +81,7 @@
         </div>
 
         <div class="ed-main" id="edMain">
-          <textarea class="md-input" id="mdInput" placeholder="# Start writing…&#10;&#10;Write in Markdown. The rail on the right shows exactly what you'll paste."></textarea>
+          <textarea class="md-input" id="mdInput" aria-label="Article body (Markdown)" placeholder="# Start writing…&#10;&#10;Write in Markdown. The rail on the right shows exactly what you'll paste."></textarea>
           <aside class="publish-rail" id="publishRail">
             <div class="rail-head">
               <span class="rail-title" id="railPlatform">Preview</span>
@@ -179,7 +179,7 @@
       <button class="btn ghost sm" id="exportClose">✕</button>
     </div>
     <div class="export-hint" id="exportHint"></div>
-    <textarea class="export-out" id="exportOut" spellcheck="false"></textarea>
+    <textarea class="export-out" id="exportOut" spellcheck="false" aria-label="Text to copy and paste"></textarea>
     <div id="exportExtra"></div>
     <div class="row" style="margin-top:12px">
       <button class="btn ghost" id="exportDownload" style="display:none">⬇ Download .ics</button>
