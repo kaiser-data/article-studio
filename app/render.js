@@ -93,26 +93,42 @@ function applyRail() {
 
 function updateCounter() {
   const a = current(); if (!a) return;
-  const body = $("#mdInput").value;
-  const chars = body.length, words = wordCount(body);
-  const p = PLATFORMS[a.platform];
+  // Measure the EXPORTED text, never the raw Markdown — image embeds and link
+  // syntax are long in source and absent from the paste.
+  const m = Platform.measure(a);
   const c = $("#counter");
-  let extra = "";
-  let cls = "counter";
-  if (a.platform === "linkedin") {
-    const hook = body.replace(/^#.*$/m, "").trim().slice(0, 210);
-    const limit = 3000;
-    if (chars > limit) cls += " over"; else if (chars > 2200) cls += " warn";
-    extra = ` · <b>${chars}</b>/3000 chars · hook uses <b>${Math.min(chars,210)}</b>/210`;
+  let extra = "", cls = "counter";
+
+  if (m.format === "linkedin") {
+    if (m.over) cls += " over"; else if (m.warn) cls += " warn";
+    const hookCls = m.hook > m.hookLimit ? " over" : "";
+    extra = ` · <b>${m.chars}</b>/${m.limit} chars` +
+            ` · hook <b class="${hookCls}">${m.hook}</b>/${m.hookLimit}`;
   } else if (a.platform === "medium" || a.platform === "blog") {
-    const mins = Math.max(1, Math.round(words / 220));
-    extra = ` · <b>${mins}</b> min read`;
+    extra = ` · <b>${Math.max(1, Math.round(m.words / 220))}</b> min read`;
   } else if (a.platform === "toastmasters") {
-    if (words > 850) cls += " warn";
+    if (m.words > 850) cls += " warn";
     extra = ` · target 500–800`;
   }
+
   c.className = cls;
-  c.innerHTML = `<b>${words}</b> words${extra}`;
+  c.dataset.chars = m.chars;
+  c.dataset.limit = m.limit || "";
+  c.dataset.over = m.over ? "1" : "";
+  c.innerHTML = `<b>${m.words}</b> words${extra}`;
+  updateMeter(m);
+}
+
+// The meter only means something where a hard limit exists (LinkedIn).
+function updateMeter(m) {
+  const wrap = $("#budgetWrap"), fill = $("#budgetFill"), meter = $("#budgetMeter");
+  if (!wrap || !fill || !meter) return;
+  if (!m.limit) { wrap.style.display = "none"; return; }
+  wrap.style.display = "flex";
+  const pct = Math.min(100, Math.round(m.chars / m.limit * 100));
+  fill.style.width = pct + "%";
+  fill.className = "meter-fill" + (m.over ? " over" : m.warn ? " warn" : "");
+  meter.setAttribute("aria-valuenow", String(pct));
 }
 
 /* ---------------- inspector ---------------- */
@@ -138,7 +154,7 @@ const CHECKLISTS = {
   linkedin: [
     { id: "hook", label: "Hook fits before ‘see more’ (first line ≤ 210 chars)", auto: a => { const l = firstLine(a.body).length; return l > 0 && l <= 210; } },
     { id: "hashtags", label: "3–5 hashtags", auto: a => { const n = ((a.body || "").match(/#[\p{L}\w]+/gu) || []).length; return n >= 3 && n <= 5; } },
-    { id: "len", label: "Under 3000 characters", auto: a => (a.body || "").length > 0 && (a.body || "").length <= 3000 },
+    { id: "len", label: "Under 3000 characters", auto: a => { const m = Platform.measure(a); return m.chars > 0 && !m.over; } },
     { id: "links", label: "Links moved to the first comment (none in body)", auto: a => !/\bhttps?:\/\//.test(a.body || "") },
     { id: "mention", label: "Tagged relevant people / added @mentions" },
     { id: "cta", label: "Ends with a clear question or CTA" }
