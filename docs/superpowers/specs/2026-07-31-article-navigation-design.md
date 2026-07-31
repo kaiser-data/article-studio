@@ -105,8 +105,24 @@ membership, so un-archiving is one removal and nothing can be stranded.
 - Article with no `_file` (never saved to disk) → archiving saves it first, then archives.
 - Unknown `version` → load collections anyway; the shape is additive.
 
-**Server.** One line: add `"index.json"` to the sidecar whitelist at `server.js:262`,
-alongside `people.json`, `tagsets.json`, `writing-skills.json`, `voice.md`.
+**Server.** More than a whitelist entry. Both sidecar paths currently coerce JSON to an
+**array**:
+
+```js
+readJsonSidecar()  → Array.isArray(value) ? value : fallback      // server.js:476
+handleMetaFile()   → Array.isArray(payload.value) ? payload.value : []   // server.js:268
+```
+
+Sending `{version, collections}` through that endpoint writes `[]` to disk — silent total
+loss of the index. Three changes, all in `server.js`:
+
+1. Add `"index.json"` to the `allowed` set (`:262`).
+2. Introduce `OBJECT_SIDECARS = new Set(["index.json"])`; for those names, read and write
+   preserve a plain object and fall back rather than coercing to `[]`.
+3. Return `collections: readJsonSidecar("index.json", {version:1, collections:[]})` in the
+   `/api/articles` payload, and consume it in `importFromBackendData`.
+
+The existing safety property is preserved: an unrecognised shape is never written to disk.
 
 ---
 
