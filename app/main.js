@@ -58,6 +58,19 @@ $("#search").oninput = e => { searchText = e.target.value.toLowerCase(); renderL
 
 $("#edTitle").oninput = () => { const a = current(); if (a) { a.title = $("#edTitle").value; scheduleSave(); } };
 $("#mdInput").oninput = () => { const a = current(); if (a) { a.body = $("#mdInput").value; updateCounter(); if (railOpen) renderRail(); scheduleSave(); } };
+
+// Pasting styled text from LinkedIn would poison the draft with glyphs an
+// agent can't match ("𝗯𝘂𝗶𝗹𝘁" never matches "built"). Convert it on the way in.
+$("#mdInput").addEventListener("paste", e => {
+  const text = (e.clipboardData || window.clipboardData).getData("text");
+  const cleaned = Unicode.normalizeToMarkdown(text);
+  if (cleaned === text) return;                  // nothing styled — let the browser handle it
+  e.preventDefault();
+  const ta = $("#mdInput");
+  ta.setRangeText(cleaned, ta.selectionStart, ta.selectionEnd, "end");
+  syncFromTextarea();
+  toast("Pasted styling converted to Markdown.", "good");
+});
 $("#edPlatform").onchange = () => { const a = current(); if (a) { a.platform = $("#edPlatform").value; updateCounter(); if (railOpen) renderRail(); renderInspector(); renderLanes(); scheduleSave(); } };
 $("#edStatus").onchange = () => { const a = current(); if (a) { a.status = $("#edStatus").value; renderLanes(); scheduleSave(); } };
 $("#deleteBtn").onclick = deleteCurrent;
@@ -82,6 +95,8 @@ document.addEventListener("keydown", e => {
   if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); commitSave(); toast("Saved."); }
   if ((e.metaKey || e.ctrlKey) && e.key === "n" && !e.shiftKey) { e.preventDefault(); newArticle(); }
   if ((e.metaKey || e.ctrlKey) && e.key === ".") { e.preventDefault(); railOpen = !railOpen; applyRail(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === "b") { e.preventDefault(); wrapSelection("**", "**"); }
+  if ((e.metaKey || e.ctrlKey) && e.key === "i") { e.preventDefault(); wrapSelection("*", "*"); }
 });
 
 function showHelp() {
@@ -106,6 +121,7 @@ function showHelp() {
 loadLocal();
 if (!bridgeConnected()) setFolderState(null);
 renderAll();
+renderToolbar();
 applyRail();
 checkBackend(false);
 // open most recent if any

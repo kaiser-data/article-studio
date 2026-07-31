@@ -19,9 +19,9 @@
       <span class="led"></span>
       <span id="folderLabel">Connect articles folder</span>
     </button>
-    <button class="btn ghost sm" id="calendarBtn" title="Content calendar">📅 Calendar</button>
-    <button class="btn primary" id="newBtn">+ New article</button>
-    <button class="btn ghost sm" id="menuBtn" title="Backup · import · voice · help">⋯</button>
+    <button class="btn ghost sm" id="calendarBtn" title="Content calendar"><i class="icon">📅</i> Calendar</button>
+    <button class="btn primary" id="newBtn">New article</button>
+    <button class="btn ghost sm" id="menuBtn" title="Backup · import · voice · help" aria-label="Studio menu">⋯</button>
   </header>
 
   <!-- ============ BODY ============ -->
@@ -199,12 +199,13 @@
 <script src="shared/frontmatter.js"></script>
 <script src="shared/unicode.js"></script>
 <script src="shared/platform.js"></script>
-<!-- app modules — load order matters: config→state→bridge→articles→render→agents→export→main (wiring+boot last) -->
+<!-- app modules — load order matters: config→state→bridge→articles→render→toolbar→agents→export→main (wiring+boot last) -->
 <script src="app/config.js"></script>
 <script src="app/state.js"></script>
 <script src="app/bridge.js"></script>
 <script src="app/articles.js"></script>
 <script src="app/render.js"></script>
+<script src="app/toolbar.js"></script>
 <script src="app/agents.js"></script>
 <script src="app/export.js"></script>
 <script src="app/main.js"></script>
