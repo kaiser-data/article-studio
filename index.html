@@ -190,7 +190,10 @@
 
 <input type="file" id="jsonFile" accept="application/json" style="display:none" />
 
+<!-- shared with server.js / scripts/ — unicode.js MUST precede platform.js -->
 <script src="shared/frontmatter.js"></script>
+<script src="shared/unicode.js"></script>
+<script src="shared/platform.js"></script>
 <!-- app modules — load order matters: config→state→bridge→articles→render→agents→export→main (wiring+boot last) -->
 <script src="app/config.js"></script>
 <script src="app/state.js"></script>

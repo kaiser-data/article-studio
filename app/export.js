@@ -1,51 +1,8 @@
-/* ---------------- markdown preview (compact renderer) ---------------- */
+/* ---------------- HTML escaping ----------------
+   Shared by render.js, agents.js and articles.js as well as this module. */
 function esc(s) { return (s == null ? "" : String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function attr(s) { return esc(s).replace(/"/g,"&quot;"); }
 
-function mdToHtml(src) {
-  if (!src) return '<p style="color:var(--text-dim2)">Nothing to preview yet…</p>';
-  const lines = src.replace(/\r\n/g, "\n").split("\n");
-  let html = "", i = 0;
-  const inline = t => esc(t)
-    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2" />')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>");
-  while (i < lines.length) {
-    let line = lines[i];
-    if (/^```/.test(line)) {
-      let code = ""; i++;
-      while (i < lines.length && !/^```/.test(lines[i])) { code += lines[i] + "\n"; i++; }
-      html += "<pre><code>" + esc(code) + "</code></pre>"; i++; continue;
-    }
-    if (/^\s*$/.test(line)) { i++; continue; }
-    let h = line.match(/^(#{1,6})\s+(.*)$/);
-    if (h) { const lvl = h[1].length; html += `<h${lvl}>${inline(h[2])}</h${lvl}>`; i++; continue; }
-    if (/^\s*>\s?/.test(line)) {
-      let q = "";
-      while (i < lines.length && /^\s*>\s?/.test(lines[i])) { q += lines[i].replace(/^\s*>\s?/, "") + " "; i++; }
-      html += `<blockquote>${inline(q.trim())}</blockquote>`; continue;
-    }
-    if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { html += "<hr/>"; i++; continue; }
-    if (/^\s*([-*+])\s+/.test(line)) {
-      html += "<ul>";
-      while (i < lines.length && /^\s*([-*+])\s+/.test(lines[i])) { html += `<li>${inline(lines[i].replace(/^\s*([-*+])\s+/, ""))}</li>`; i++; }
-      html += "</ul>"; continue;
-    }
-    if (/^\s*\d+\.\s+/.test(line)) {
-      html += "<ol>";
-      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) { html += `<li>${inline(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`; i++; }
-      html += "</ol>"; continue;
-    }
-    let para = line;
-    while (i + 1 < lines.length && !/^\s*$/.test(lines[i + 1]) && !/^(#{1,6}\s|\s*>|\s*[-*+]\s|\s*\d+\.\s|```)/.test(lines[i + 1])) {
-      i++; para += " " + lines[i];
-    }
-    html += `<p>${inline(para)}</p>`; i++;
-  }
-  return html;
-}
 // The live publish rail: shows exactly what you'll paste, transformed for the
 // current platform (Unicode bold for LinkedIn, clean Markdown for Medium, …).
 function renderRail() {
@@ -234,74 +191,12 @@ function calUpRow(a) {
 
 /* ---------------- platform-ready export ---------------- */
 let exportFormat = "linkedin";
-// Unicode "fonts" so bold survives on LinkedIn (which strips markdown)
-function toUnicode(str, kind) {
-  return [...str].map(ch => {
-    const c = ch.codePointAt(0);
-    if (kind === "bold") {
-      if (c >= 65 && c <= 90) return String.fromCodePoint(0x1D5D4 + (c - 65));
-      if (c >= 97 && c <= 122) return String.fromCodePoint(0x1D5EE + (c - 97));
-      if (c >= 48 && c <= 57) return String.fromCodePoint(0x1D7EC + (c - 48));
-    } else if (kind === "italic") {
-      if (c >= 65 && c <= 90) return String.fromCodePoint(0x1D608 + (c - 65));
-      if (c >= 97 && c <= 122) return String.fromCodePoint(0x1D622 + (c - 97));
-    }
-    return ch;
-  }).join("");
-}
-// HTML comments are authoring scaffolding (TODO notes, structure hints) — never publishable text.
-function stripComments(md) { return (md || "").replace(/<!--[\s\S]*?-->/g, ""); }
-function toLinkedIn(md) {
-  const links = [];
-  let t = stripComments(md);
-  t = t.replace(/!\[[^\]]*\]\([^)]+\)/g, "");                         // drop images (uploaded separately)
-  t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, text, url) => { links.push({ text, url }); return text; });
-  t = t.split("\n").map(line => {
-    const h = line.match(/^(#{1,6})\s+(.*)$/);
-    if (h) return toUnicode(h[2], "bold");                            // headings -> bold line
-    if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) return "";               // hr -> blank
-    let l = line.replace(/^\s*[-*+]\s+/, "• ").replace(/^\s*>\s?/, "");
-    return l;
-  }).join("\n");
-  t = t.replace(/\*\*([^*]+)\*\*/g, (m, x) => toUnicode(x, "bold"));
-  t = t.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, (m, pre, x) => pre + toUnicode(x, "italic"));
-  t = t.replace(/`([^`]+)`/g, "$1");
-  t = t.replace(/\n{3,}/g, "\n\n").trim();
-  return { text: t, links };
-}
-function toPlain(md) {
-  return stripComments(md)
-    .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)")
-    .replace(/^#{1,6}\s+/gm, "")
-    .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/(^|[^*])\*([^*]+)\*/g, "$1$2")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/^\s*>\s?/gm, "").replace(/^\s*[-*+]\s+/gm, "• ")
-    .replace(/\n{3,}/g, "\n\n").trim();
-}
-function platformReady(a, fmt) {
-  const format = fmt || (a.platform === "medium" || a.platform === "blog" ? "medium"
-    : a.platform === "luma" ? "luma"
-    : a.platform === "toastmasters" ? "plain" : "linkedin");
-  if (format === "linkedin") {
-    const out = toLinkedIn(a.body);
-    return {
-      format,
-      label: "LinkedIn",
-      text: out.text,
-      links: out.links,
-      hint: "Ready for LinkedIn: Unicode formatting, no Markdown, links pulled out for the first comment."
-    };
-  }
-  if (format === "medium") {
-    const text = stripComments(a.body).replace(/\n{3,}/g, "\n\n").trim();
-    return { format, label: "Medium / blog", text, links: [], hint: "Medium and most blogs understand Markdown, so the draft stays in Markdown." };
-  }
-  if (format === "luma") {
-    return { format, label: "Luma", text: toPlain(a.body), links: [], hint: "Luma event descriptions work best as clean plain text. Use Export when you also need the .ics file." };
-  }
-  return { format, label: "Plain text", text: toPlain(a.body), links: [], hint: "Markdown markers are removed and bullets are normalized for newsletters, email, and plain-text channels." };
-}
+// Transforms live in shared/platform.js so the app, the CLI and the tests
+// cannot drift. These thin aliases keep existing call sites working.
+const stripComments  = (md) => Platform.stripComments(md);
+const toLinkedIn     = (md) => Platform.toLinkedIn(md);
+const toPlain        = (md) => Platform.toPlain(md);
+const platformReady  = (a, fmt) => Platform.platformReady(a, fmt);
 function toICS(a) {
   const dt = (a.publishDate || todayKey()).replace(/-/g, "");
   const stamp = nowISO().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
@@ -323,22 +218,6 @@ function copyPlatformReady() {
   const out = platformReady(a);
   navigator.clipboard.writeText(out.text || "");
   toast(`${out.label} ready text copied.`, "good");
-}
-function applyPlatformReadyToDraft() {
-  const a = current();
-  if (!a) return toast("Open an article first.", "bad");
-  const out = platformReady(a);
-  if (!out.text) return toast("Nothing to apply.", "bad");
-  const warning = out.format === "linkedin"
-    ? "Replace the Markdown source with LinkedIn-ready text?\n\n• Bold becomes Unicode\n• Links are removed from the body (use the first comment)\n• This cannot be undone easily."
-    : "Replace the current Markdown draft with the platform-ready version?";
-  if (!confirm(warning)) return;
-  a.body = out.text;
-  $("#mdInput").value = out.text;
-  updateCounter();
-  if (railOpen) renderRail();
-  scheduleSave();
-  toast("Platform version applied to source draft.", "good");
 }
 function openExport() {
   const a = current();
