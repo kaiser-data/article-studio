@@ -124,74 +124,101 @@
 
   /* editor */
   .editor { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
-  .ed-toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  /* ---------- editor header: one band, was three ---------- */
+  .ed-header { border-bottom: 1px solid var(--line); padding: 10px 16px 8px; }
+  .ed-header-top { display: flex; align-items: center; gap: 12px; }
+  .ed-header-bottom { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .ed-header-bottom .grow { flex: 1; }
+  .ed-header-bottom .sep { color: var(--text-dim2); }
+
   .ed-title {
-    flex: 1; min-width: 200px; background: transparent; border: none; color: var(--text);
-    font-size: 20px; font-weight: 700; padding: 4px 2px;
+    flex: 1; min-width: 0;                    /* min-width:0 is what lets it ellipse */
+    background: transparent; border: none; color: var(--text);
+    font-size: 17px; font-weight: 700; padding: 2px 0;
+    text-overflow: ellipsis;
   }
   .ed-title:focus { outline: none; }
+
+  /* Platform and status read as text, not as form controls, until hovered. */
+  .inline-select {
+    background: transparent; border: 1px solid transparent; color: var(--text-dim);
+    border-radius: 6px; padding: 3px 6px; font-size: 12px; font-weight: 600;
+    appearance: none; -webkit-appearance: none;
+  }
+  .inline-select:hover { border-color: var(--line-2); color: var(--text); }
+  .inline-select:focus { outline: none; border-color: var(--accent); color: var(--text); }
+
+  /* The budget meter: the number that decides whether a post can ship,
+     promoted out of 11px grey body text. */
+  .budget { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .meter { width: 96px; height: 5px; background: var(--panel-2); border-radius: 3px; overflow: hidden; }
+  .meter-fill { height: 100%; width: 0; background: var(--ready); transition: width .18s, background .18s; }
+  .meter-fill.warn { background: var(--draft); }
+  .meter-fill.over { background: var(--danger); }
   .seg { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .seg button { background: transparent; border: none; color: var(--text-dim); padding: 6px 10px; font-size: 12px; font-weight: 600; flex: 1; white-space: nowrap; }
   .seg button.active { background: var(--panel-2); color: var(--text); }
 
-  .ed-sub { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
   .field { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
   .field select, .field input {
     background: var(--panel); border: 1px solid var(--line); color: var(--text);
     border-radius: 7px; padding: 5px 8px; font-size: 12px;
   }
   .field select:focus, .field input:focus { outline: none; border-color: var(--accent); }
-  .counter { margin-left: auto; font-size: 11px; color: var(--text-dim2); font-variant-numeric: tabular-nums; }
-  .counter b { color: var(--text-dim); }
+
+  /* Contrast fix: was --text-dim2 at 11px (≈4.0:1, fails WCAG AA) while
+     carrying the number that decides whether a post can ship. */
+  .counter { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .counter b { color: var(--text); font-weight: 600; }
   .counter.warn b { color: var(--draft); }
   .counter.over b { color: var(--danger); }
+  .counter b.over { color: var(--danger); }
 
   .ed-main { flex: 1; min-height: 0; display: flex; }
+
+  .write-col { flex: 1 1 55%; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .ed-main.rail-off .write-col { flex: 1 1 100%; }
+
+  /* Both columns get the same head bar, so they read as siblings — and the
+     rail's actions can no longer be pushed below the fold. */
+  .col-head {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 14px; min-height: 38px;
+    border-bottom: 1px solid var(--line); background: var(--bg-2);
+  }
+  .col-head .grow { flex: 1; }
+
+  /* Prose, not code — monospace was a large part of the cramped read. */
   .md-input {
-    flex: 1; background: transparent; border: none; color: var(--text);
-    font-family: var(--mono); font-size: 14px; line-height: 1.7; resize: none;
-    padding: 18px 22px; min-height: 0;
+    flex: 1; width: 100%; background: transparent; border: none; color: var(--text);
+    font-family: var(--sans); font-size: 15px; line-height: 1.7; resize: none;
+    padding: 20px 22px; min-height: 0;
   }
   .md-input:focus { outline: none; }
-  .preview { flex: 1; overflow-y: auto; padding: 18px 26px; min-height: 0; }
-  .platform-ready { font-family: var(--sans); }
-  .platform-ready pre {
-    white-space: pre-wrap; word-break: break-word; margin: 0;
-    background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px;
-    padding: 14px; color: var(--text); font-family: var(--sans); line-height: 1.55;
-  }
-  .platform-ready .ready-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
-  .platform-ready .ready-note { font-size: 12px; color: var(--text-dim); margin: 0 0 12px; line-height: 1.5; }
-  .platform-ready .first-comment { margin-top: 14px; }
 
-  /* ---------- live publish rail (the signature: what you'll actually paste) ---------- */
-  .md-input { flex: 1 1 55%; }
   .publish-rail {
     flex: 1 1 45%; min-width: 300px; max-width: 560px;
     display: flex; flex-direction: column; min-height: 0;
     border-left: 1px solid var(--line); background: var(--bg-2);
   }
   .ed-main.rail-off .publish-rail { display: none; }
-  .ed-main.rail-off .md-input { flex: 1 1 100%; }
-  .rail-head {
-    display: flex; align-items: baseline; gap: 8px;
-    padding: 11px 16px; border-bottom: 1px solid var(--line);
-  }
-  .rail-head .rail-title { font-size: 12px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; color: var(--text-dim); }
+  .rail-head .rail-title { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--text-dim); }
   .rail-head .rail-title::before {
     content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
     background: var(--ready); margin-right: 7px; vertical-align: middle;
     box-shadow: 0 0 8px -1px var(--ready);
   }
-  .rail-head .rail-budget { margin-left: auto; font-size: 11px; color: var(--text-dim2); font-variant-numeric: tabular-nums; }
-  .rail-head .rail-budget b { color: var(--text-dim); }
-  .rail-head .rail-budget.warn b { color: var(--draft); }
-  .rail-head .rail-budget.over b { color: var(--danger); }
-  .rail-body { flex: 1; overflow-y: auto; padding: 16px; min-height: 0; }
-  .rail-foot {
-    display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line);
+  .rail-body { flex: 1; overflow-y: auto; padding: 20px 22px; min-height: 0; }
+
+  /* De-boxed: the paste text is the content, not a code sample inside a frame. */
+  .platform-ready { font-family: var(--sans); }
+  .platform-ready pre {
+    white-space: pre-wrap; word-break: break-word; margin: 0;
+    background: none; border: none; padding: 0;
+    color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.7;
   }
-  .rail-foot .btn { flex: 1; }
+  .platform-ready .first-comment { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .platform-ready .first-comment pre { color: var(--text-dim); font-size: 13px; }
 
   /* markdown preview styles */
   .md h1 { font-size: 26px; margin: 8px 0 14px; line-height: 1.25; }

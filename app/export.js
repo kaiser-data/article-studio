@@ -10,24 +10,15 @@ function renderRail() {
   const out = platformReady(a);
   const plat = $("#railPlatform");
   if (plat) plat.textContent = out.label || "Preview";
-  const budget = $("#railBudget");
-  if (budget) {
-    const n = (out.text || "").length;
-    let cls = "rail-budget", html = "";
-    if (out.format === "linkedin") {
-      if (n > 3000) cls += " over"; else if (n > 2200) cls += " warn";
-      html = `<b>${n}</b>/3000`;
-    } else {
-      html = `<b>${wordCount(out.text || "")}</b> words`;
-    }
-    budget.className = cls; budget.innerHTML = html;
-  }
+  // The budget now lives in the editor header meter (one number, one place).
   const firstComment = out.links && out.links.length
     ? `👇 Links:\n${out.links.map(l => `${l.text}: ${l.url}`).join("\n")}`
     : "";
+  // The hint is the same sentence on every keystroke — it belongs on the
+  // platform label as a tooltip, not occupying the top of the rail forever.
+  if (plat && out.hint) plat.title = out.hint;
   $("#railBody").innerHTML = `
     <div class="platform-ready">
-      ${out.hint ? `<div class="ready-note">${esc(out.hint)}</div>` : ""}
       <pre>${esc(out.text || "")}</pre>
       ${firstComment ? `
         <div class="first-comment">

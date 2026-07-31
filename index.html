@@ -47,30 +47,33 @@
       </div>
 
       <div id="edPane" style="display:none; flex-direction:column; flex:1; min-height:0;">
-        <div class="ed-toolbar">
-          <input class="ed-title" id="edTitle" placeholder="Untitled article" aria-label="Article title" />
-          <span class="save-state" id="saveState">—</span>
-          <button class="btn ghost sm" id="focusToggle" title="Show or hide the publish preview (⌘.)">◫ Preview</button>
-          <button class="btn ghost sm" id="askAgentBtn" title="Polish or rewrite with an agent">✨ Agent</button>
-          <button class="btn ghost sm" id="detailsBtn" title="Meta, images, people, guidance">⋯ Details</button>
-          <button class="btn ghost sm danger" id="deleteBtn" title="Delete this article">🗑</button>
-        </div>
-
-        <div class="ed-sub">
-          <div class="field">
-            <span>for</span>
-            <select id="edPlatform" aria-label="Target platform"></select>
+        <div class="ed-header">
+          <div class="ed-header-top">
+            <input class="ed-title" id="edTitle" placeholder="Untitled article" aria-label="Article title" />
+            <span class="save-state" id="saveState">—</span>
+            <div class="budget" id="budgetWrap">
+              <div class="meter" id="budgetMeter" role="progressbar"
+                   aria-label="Character budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="meter-fill" id="budgetFill"></div>
+              </div>
+              <div class="counter" id="counter"></div>
+            </div>
           </div>
-          <div class="field">
-            <span>status</span>
-            <select id="edStatus" aria-label="Article status">
+          <div class="ed-header-bottom">
+            <select id="edPlatform" class="inline-select" aria-label="Target platform"></select>
+            <span class="sep">·</span>
+            <select id="edStatus" class="inline-select" aria-label="Article status">
               <option value="idea">Idea</option>
               <option value="drafting">Drafting</option>
               <option value="ready">Ready to publish</option>
               <option value="posted">Posted</option>
             </select>
+            <span class="grow"></span>
+            <button class="btn ghost sm" id="focusToggle" title="Show or hide the publish preview (⌘.)" aria-label="Toggle publish preview">◫</button>
+            <button class="btn ghost sm" id="askAgentBtn" title="Polish or rewrite with an agent" aria-label="Ask an agent">✨</button>
+            <button class="btn ghost sm" id="detailsBtn" title="Meta, images, people, guidance" aria-label="Toggle details panel">⋯</button>
+            <button class="btn ghost sm danger" id="deleteBtn" title="Delete this article" aria-label="Delete article">🗑</button>
           </div>
-          <div class="counter" id="counter"></div>
         </div>
 
         <div class="conflict-bar" id="conflictBar" style="display:none;">
@@ -81,17 +84,19 @@
         </div>
 
         <div class="ed-main" id="edMain">
-          <textarea class="md-input" id="mdInput" aria-label="Article body (Markdown)" placeholder="# Start writing…&#10;&#10;Write in Markdown. The rail on the right shows exactly what you'll paste."></textarea>
+          <section class="write-col">
+            <div class="col-head" id="toolbarMount"></div>
+            <textarea class="md-input" id="mdInput" aria-label="Article body (Markdown)"
+              placeholder="Start writing…&#10;&#10;Markdown here, styled text on the right. Select text and hit a toolbar button to style it."></textarea>
+          </section>
           <aside class="publish-rail" id="publishRail">
-            <div class="rail-head">
+            <div class="col-head rail-head">
               <span class="rail-title" id="railPlatform">Preview</span>
-              <span class="rail-budget" id="railBudget"></span>
+              <span class="grow"></span>
+              <button class="btn primary sm" id="railCopy" title="Copy the exact text to paste">⧉ Copy</button>
+              <button class="btn ghost sm" id="railPublish" title="Format options + first comment + .ics" aria-label="Publish options">⤴</button>
             </div>
             <div class="rail-body md" id="railBody"></div>
-            <div class="rail-foot">
-              <button class="btn primary sm" id="railCopy" title="Copy the exact text to paste">⧉ Copy to paste</button>
-              <button class="btn ghost sm" id="railPublish" title="Format options + first comment + .ics">⤴ Publish…</button>
-            </div>
           </aside>
         </div>
       </div>
