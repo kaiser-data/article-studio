@@ -71,8 +71,43 @@ The app and your coding agent edit the **same files**:
 > Tip: After agent edits files here, this project's convention is to run
 > `graphify update .` if you keep a knowledge graph — not required for the app.
 
+## Styling that survives LinkedIn
+
+LinkedIn strips Markdown, so Article Studio converts formatting to Unicode
+glyphs **at export**. Your draft stays plain Markdown, which is what lets
+Claude Code / Codex / Grok read and correct it.
+
+| You write | LinkedIn shows |
+|---|---|
+| `**bold**` | 𝗯𝗼𝗹𝗱 |
+| `*italic*` | 𝘪𝘵𝘢𝘭𝘪𝘤 |
+| `:mono[code]` | 𝚌𝚘𝚍𝚎 |
+| `:script[fancy]` | 𝒻𝒶𝓃𝒸𝓎 |
+| `:smallcaps[the problem]` | ᴛʜᴇ ᴘʀᴏʙʟᴇᴍ |
+| `:double[proof]` | 𝕡𝕣𝕠𝕠𝕗 |
+
+Select text and use the toolbar, or type the directive by hand. The full list of
+18 styles is in the **𝒜 ▾** picker, with a live sample of each.
+
+Three things worth knowing:
+
+- **Most styled characters cost 2** against LinkedIn's 3000-character limit,
+  because the mathematical alphabets live outside the Basic Multilingual Plane.
+  Small caps, circled and fullwidth cost **1** — same as plain text — so they're
+  free styling when the budget is tight. The picker shows each style's cost.
+- **Screen readers skip most styled alphabets**, and LinkedIn's search does not
+  index them — a styled `#hashtag` stops working as a hashtag. Keep hashtags and
+  searchable keywords plain. The picker separates screen-reader-friendly styles
+  from the rest rather than hiding the tradeoff.
+- **Pasting styled text back in converts it to Markdown automatically**, so a
+  draft never ends up holding glyphs an agent cannot edit. `⤓ Normalize` does the
+  same for a whole draft on demand.
+
 ## Features
 
+- **Format toolbar** — `B` / `I` (⌘B / ⌘I), an alphabet picker for the other 16
+  styles, and a palette of structural glyphs (bullets, arrows, numbered circles,
+  dividers, check marks). Everything it inserts is Markdown or plain punctuation.
 - **Templates** — "+ New article" opens a picker with ready-made skeletons
   (LinkedIn hook-story-CTA / IT how-to, Medium long-form, Luma event, Toastmasters
   newsletter) that pre-fill structure, platform, and tags. ⌘N still makes a blank.

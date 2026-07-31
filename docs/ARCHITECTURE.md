@@ -12,14 +12,20 @@ scope and `main.js` wires everything on load, so it must come last:
 | File | Responsibility |
 |------|----------------|
 | `shared/frontmatter.js` | YAML front-matter ↔ article serialization (shared with `server.js`) |
+| `shared/unicode.js` | Unicode style alphabets + hole substitutions; `toStyle`/`fromStyle`/`normalizeToMarkdown` |
+| `shared/platform.js` | Markdown → platform transforms, style directives, `measure()` (shared with `scripts/`) |
 | `app/config.js` | Platform definitions, statuses, built-in writing skills |
 | `app/state.js` | In-memory state, `localStorage`, IndexedDB image blobs, image compression |
 | `app/bridge.js` | Backend + File System Access bridges; article/image/sidecar file I/O; import |
 | `app/articles.js` | Article CRUD, templates, repurpose (linked variants), conflict banner |
 | `app/render.js` | Sidebar lanes, editor shell, inspector, checklist, variants, people directory |
+| `app/toolbar.js` | Format toolbar: selection wrapping, alphabet picker, glyph palette |
 | `app/agents.js` | Agent handoff (Codex/Claude/Grok), voice guide, writing skills, AI-assist, images |
-| `app/export.js` | Markdown preview, **live publish rail**, calendar, platform-ready export |
+| `app/export.js` | `esc`/`attr`, **live publish rail**, calendar, export modal (transforms live in `shared/platform.js`) |
 | `app/main.js` | Event wiring + boot sequence (**loads last**) |
+
+`shared/unicode.js` MUST load before `shared/platform.js` — the latter reads
+`window.Unicode` at load time.
 
 To re-split or move code, keep this load order and remember every function lives in
 one shared global namespace (no imports/exports).
@@ -28,7 +34,14 @@ one shared global namespace (no imports/exports).
 
 - **Focus mode (default):** two columns — article lanes · editor + **live publish rail**.
   The rail shows exactly what you'll paste for the current platform (Unicode for
-  LinkedIn, clean Markdown for Medium…). Toggle it with the `◫ Preview` button or `⌘.`.
+  LinkedIn, clean Markdown for Medium…). Toggle it with the `◫` button or `⌘.`.
+- **One header band.** Title + save state + budget meter on top, platform/status
+  and the icon actions below. Each column then owns a head bar — the write column's
+  holds the format toolbar, the rail's holds Copy and Publish.
+- **Styling is resolved at export, never stored.** The toolbar writes Markdown
+  (`**bold**`, `:script[…]`); `shared/platform.js` converts it to Unicode glyphs
+  only on the way out. That's what keeps drafts editable by agents — `𝗯𝘂𝗶𝗹𝘁`
+  never matches `built`. Pasted styled text is normalized back to Markdown on input.
 - **Details (`⋯ Details`):** reveals the inspector as a third column — Guidance,
   Images, Meta, People, Agents. `✨ Agent` jumps straight to the Agents tab.
 - **Everything edits in place.** The voice guide and writing skills are collapsible
