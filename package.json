@@ -6,7 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/frontmatter.test.js && node test/unicode.test.js && node test/platform.test.js && node test/checklist.test.js"
+    "test": "node test/frontmatter.test.js && node test/unicode.test.js && node test/platform.test.js && node test/checklist.test.js && node test/facets.test.js"
   },
   "engines": {
     "node": ">=16"

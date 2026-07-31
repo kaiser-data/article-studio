@@ -1,0 +1,181 @@
+{
+  "today": "2026-07-31",
+  "note": "Dates truncated to YYYY-MM-DD so counts are timezone-independent.",
+  "articles": [
+    {
+      "file": "blockchain-hackathon-linkedin.md",
+      "title": "Blockchain Hackathon — TODO: Ergebnis-Hook in die Headline",
+      "status": "drafting",
+      "platform": "linkedin",
+      "body": "<!-- ENTWURF — Gerüst. Alle TODO-Zeilen ersetzen oder löschen, dann Status auf \"ready\".\n     Sprache: Englisch gewählt analog zum Cognee-Hackathon-Post (internationales Dev-Publikum).\n     Auf Deutsch umstellen, falls die Zielgruppe primär DACH ist.\n     Vorbild-Struktur: articles/cognee-hackathon.md -->\n\n<!-- TODO HOOK (≤ 210 Zeichen, erste 2 Zeilen entscheiden über \"mehr anzeigen\"):\n     Formel = konkretes Ergebnis + Spannung. Kein Backstory-Einstieg.\n     Beispiel-Muster: \"We built X that <überraschende Eigenschaft>. It <Ergebnis> at <Event>.\" -->\nTODO: Hook — ein Satz, was gebaut wurde und was dabei herauskam.\n\nTODO: Zweite Zeile — das Ergebnis/Platzierung als eigener Absatz. 🔗\n\n**The event**\n\nTODO: Event-Name, Veranstalter, Ort, Datum, Motto/Track.\nTODO: Warum dieser Hackathon — welches Problem stellte der Track?\n\n**The problem we went after**\n\nTODO: Das konkrete Problem in 3–4 kurzen Sätzen.\nTODO: Warum bestehende Lösungen daran scheitern (der \"quiet failure mode\").\n\n**What we built**\n\nTODO: Projektname + ein Satz Positionierung.\n\n- TODO: Feature 1 — was es tut, nicht wie es gebaut ist\n- TODO: Feature 2\n- TODO: Feature 3\n- TODO: Feature 4\n\n**Stack & on-chain part**\n\nTODO: Chain / Netzwerk (z. B. Testnet), Smart-Contract-Sprache, Tooling.\nTODO: Was bewusst on-chain lief und was off-chain — und warum.\n\n**The result**\n\nTODO: Messbares Ergebnis — Platzierung, Demo-Metrik, was live funktioniert hat.\nTODO: Eine ehrliche Einschränkung (was der Prototyp noch NICHT kann).\n\n<!-- TODO BILDER: Screenshots/Teamfoto nach articles/images/ legen, im Frontmatter unter\n     images: eintragen und hier als ![alt](images/datei.png) einbetten.\n     Alt-Text ≤125 Zeichen — der \"Alt text\"-Agent-Task kann das übernehmen. -->\n\n**Team & credits**\n\nTODO: Teammitglieder namentlich + wer was beigetragen hat.\nTODO: Organisator:innen danken — Namen in articles/people.json ergänzen, damit sie taggbar sind.\n\n**Takeaway**\n\nTODO: Der eine Satz, den Leser:innen mitnehmen sollen — keine Zusammenfassung, eine These.\n\nTODO: Abschlussfrage an die Community (echte Frage, keine rhetorische).\n\n<!-- TODO ERSTER KOMMENTAR (LinkedIn straft Links im Body ab):\n     Repo-Link, Demo-Link, Devpost/Submission-Link hier NICHT einbauen,\n     sondern über den ⤴ Export in den \"first comment\" ziehen. -->\n\n#Blockchain #Hackathon #Web3 #BuildInPublic\n",
+      "publishDate": null,
+      "created": "2026-07-23",
+      "updated": "2026-07-23",
+      "images": [],
+      "tags": [
+        "blockchain",
+        "hackathon",
+        "web3",
+        "buildinpublic"
+      ],
+      "summary": "Recap eines Blockchain-Hackathons: was wir gebaut haben, was funktioniert hat, was der Prototyp beweist. TODO: Event-Name, Datum, Team, Ergebnis."
+    },
+    {
+      "file": "brm-clubabend-ankuendigung.md",
+      "title": "BRM — Rückblick letzter Clubabend + TODO: Ankündigung",
+      "status": "drafting",
+      "platform": "linkedin",
+      "body": "<!-- ENTWURF — Gerüst. Alle TODO-Zeilen ersetzen oder löschen, dann Status auf \"ready\".\n     Ton & Formatierung analog zum bestehenden BRM-Post (articles/brm-sommerfest.md, \"BRM Sommerfest\"):\n     kurze Zeilen, fette Zwischenüberschriften, Emoji-Zeilen für Ort/Datum/Zeit.\n     Zwei Bewegungen: erst Rückblick (Beleg, dass es gut ist), dann Ankündigung (Einladung). -->\n\n<!-- TODO HOOK (≤ 210 Zeichen): ein konkretes Bild vom letzten Abend, keine Vereinsmeldung.\n     Muster: \"<Beobachtung vom Abend>. <Was das über den Club sagt>.\" -->\nTODO: Hook — ein Moment vom letzten Clubabend, der hängengeblieben ist.\n\nTODO: Zweite Zeile — die Brücke zur Ankündigung.\n\n## Rückblick: unser letzter Clubabend\n\nTODO: Datum des letzten Clubabends.\n\n**Die Reden**\nTODO: Redner:in 1 — Thema, ein Satz, was daran stark war.\nTODO: Redner:in 2 — Thema, ein Satz.\nTODO: Weitere Rollen (Stegreif, Evaluation), falls erwähnenswert.\n\n**Was den Abend ausgemacht hat**\nTODO: 2–3 Sätze — Atmosphäre, Gäste, ein besonderer Moment.\nTODO: Falls Gäste da waren: was sie mitgenommen haben.\n\n<!-- TODO BILDER: Fotos vom Clubabend nach articles/images/ legen, im Frontmatter unter\n     images: eintragen und hier einbetten. Abgebildete Personen über die People-Directory\n     auf dem Foto taggen (landet in imageTags:) — vorher Einverständnis klären. -->\n\n## Ankündigung: TODO — Titel des nächsten Termins\n\nTODO: Worum geht es? (Clubabend, Workshop, Sonderformat, Gästeabend?)\n\n**Das erwartet dich**\nTODO: Programmpunkt 1 — was passiert, wer moderiert.\nTODO: Programmpunkt 2.\nTODO: Programmpunkt 3.\n\n**Für wen?**\nFür Toastmasters-Mitglieder, Gäste, Freunde, Rhetorik-Interessierte —\nTODO: und die spezifische Zielgruppe dieses Termins.\n\n📍 TODO: Ort\n📅 TODO: Datum\n🕕 TODO: Ankommen\n🎤 TODO: Beginn Programm\n\n## Links\n\n<!-- TODO: LinkedIn straft Links im Body ab — beim ⤴ Export in den ersten Kommentar ziehen. -->\n🎤 Club: https://www.brm-toastmasters.de/\n💬 WhatsApp: TODO — aktuellen Einladungslink prüfen\n📅 TODO: Anmelde-/Event-Link, falls vorhanden\n\nTODO: Abschluss-Call-to-Action — eine direkte Frage (\"Kommst du am … vorbei?\").\n\n#Toastmasters #Rhetorik #Berlin #PublicSpeaking\n",
+      "publishDate": null,
+      "created": "2026-07-23",
+      "updated": "2026-07-23",
+      "images": [],
+      "tags": [
+        "toastmasters",
+        "rhetorik",
+        "berlin",
+        "publicspeaking"
+      ],
+      "summary": "Zwei Teile in einem Post: kurzer Rückblick auf den letzten Clubabend der Berliner Rhetorikmeister und die Ankündigung des nächsten Termins. TODO: Daten, Redner:innen, Ankündigungsthema."
+    },
+    {
+      "file": "brm-sommerfest.md",
+      "title": "BRM Sommerfest",
+      "status": "idea",
+      "platform": "linkedin",
+      "body": "Neue Menschen. Echter Austausch. Ein Sommerabend im Park.\n\nAm 29. Juni laden die Berliner Rhetorikmeister zum Sommerfest im Preußenpark ein.\n\nOffenes Parkevent mit Bühne.\nProgramm rund um Kommunikation, persönliche Entwicklung und gemeinsames Wachstum.\n\nIm Mittelpunkt stehen die Menschen:\nneue Kontakte, ehrlicher Austausch, Inspiration und ein starkes Netzwerk.\n\n## Das erwartet dich\n\n**Menschen kennenlernen und vernetzen**\nTriff offene, neugierige und engagierte Menschen aus ganz Berlin.\nTausche dich aus. Entdecke neue Perspektiven. Knüpfe Kontakte, die bleiben.\n\n**Eröffnung durch Shuying Lu**\nShuying Lu, unsere VP Mitglieder, organisiert das Sommerfest.\nAls Präsidentin des Tages eröffnet sie das Bühnenprogramm.\n\n**Überraschungsredner**\nEine kurze Rede von einem der besten Redner aus der Berliner Toastmasters-Community.\n\n**Mini-Workshop mit Friederike Galland**\nFriederike ist Europameisterin bei Toastmasters und Rhetorik-Trainerin.\nIn 15 Minuten gibt sie Impulse, die du sofort anwenden kannst.\n\n**Spontan ans Mikro – Stegreifrede XXL**\nModeriert von Michael Okada, Deutscher Meister 2026 bei Toastmasters und Autor.\n\nDu bekommst eine spontane Frage.\nDann 1–2 Minuten auf der Bühne – ohne Vorbereitung, ohne Skript.\n\nLocker. Lebendig. Auch für Einsteiger.\nBis zu 30 Redeplätze in 60 Minuten.\nWer will, spricht. Niemand muss.\n\n## Ablauf\n\n**18:00** – Ankommen und Kennenlernen\nBegegnungen, Gespräche, entspanntes Netzwerken im Park.\n\n**19:00** – Beginn des Bühnenprogramms\n- Eröffnung durch Shuying Lu, Präsidentin des Tages\n- Überraschungsredner\n- Mini-Workshop mit Friederike Galland\n- Pause\n- Spontan ans Mikro – Stegreifrede XXL\n\nDanach: gemeinsamer Ausklang, weitere Gespräche und neue Kontakte.\n\n## Für wen?\n\nFür Toastmasters-Mitglieder, Gäste, Freunde, Rhetorik-Interessierte –\nund alle, die Lust auf Austausch, Wachstum und ein inspirierendes Netzwerk haben.\n\n📍 Preußenpark, Berlin\n📅 29. Juni\n🕕 Ankommen: 18:00 Uhr\n🎤 Bühnenprogramm: 19:00 Uhr\n\n## Links\n\n☀️ Sommerfest: https://brm-sommerfest-2026.netlify.app/\n🎤 Club: https://www.brm-toastmasters.de/\n💬 WhatsApp: https://chat.whatsapp.com/KoGk3ISnoDV5zbrmx1IG8U?mode=gi_t\n\nLerne Menschen kennen. Wachse mit uns. Feiere den Sommer im Park.\n\nKommst du am 29. Juni vorbei?\n",
+      "publishDate": null,
+      "created": "2026-06-28",
+      "updated": "2026-07-23",
+      "images": [],
+      "tags": [],
+      "summary": ""
+    },
+    {
+      "file": "clickhouse-trigger-hackathon.md",
+      "title": "We built an AI research agent that refuses to hallucinate — ClickHouse × Trigger.dev Hackathon",
+      "status": "ready",
+      "platform": "linkedin",
+      "body": "\nMost AI research tools hand you a confident wall of text and quietly hope you won't check it. We built the opposite: a research agent where **every claim shows its receipts — or it never appears on screen.**\n\nIt's called **Agent Multiverse**, and it shipped to production during the ClickHouse × Trigger.dev Summer Hackathon. 🔗\n\n**The event**\n\nThe first-ever **ClickHouse × Trigger.dev Virtual Summer Hackathon 2026** — one week, one theme: *build a chat agent that changes how people interact with information.* The rules were sharp on purpose: **both** ClickHouse and Trigger.dev had to do real work, not sit in the README. Trigger.dev owns orchestration and background jobs; ClickHouse owns the real-time data layer underneath.\n\n**The problem we went after**\n\nAsk any AI assistant a research question and you hit three quiet failure modes:\n\n- The grounded sentence and the hallucinated one look *identical*.\n- Even when it's right, there's no provenance — you can't verify without re-reading everything.\n- Prose flattens structure: comparisons, timelines, and contradictions across sources all collapse into one paragraph.\n\nFor real research work, \"trust me\" isn't an answer.\n\n**What we built**\n\n**Agent Multiverse** — a visual research notebook. Drop in articles or PDFs, ask a question across the whole library, and get back a structured, **explorable canvas** instead of a chat blob:\n\n- 🗂️ A synthesized **answer card**\n- 🕸️ A **relationship graph** of how concepts connect across sources\n- 📅 A **timeline**, ⚖️ a **contradiction matrix**, 📈 a **trend chart**\n- ✅ And the core rule: **every component cites the exact source chunks it came from.** If a claim can't be verified against the retrieved evidence, it gets *pruned* — you're never shown an unsupported statement dressed up as fact.\n\nThe hardest part turned out to be real-world PDFs: line-wrap hyphenation and ligatures break naive citation checks. So validation happens in two layers — de-hyphenation at ingestion, and tolerant matching at verification — which is what turns a brittle \"evidence check failed\" fallback into a rich, fully-cited canvas.\n\n**The stack — and how both tools earn their keep**\n\n- **Trigger.dev** runs two durable tasks: `ingest-source` (extract → chunk → embed) and `answer-question` (retrieve → generate canvas → validate every citation → retry → prune), with live run status streamed into the UI via Realtime.\n- **ClickHouse** is the engine: it stores the chunk corpus *and* runs the vector search (`cosineDistance` over Voyage embeddings) that finds evidence in milliseconds — while doubling as the analytical sink for the transactional data in Postgres. **OLTP + OLAP in one flow.**\n- Frontend: Next.js 16 + React 19. Generation: Nebius open models with Anthropic as a drop-in fallback.\n\n**The result**\n\n- ✅ Deployed to production on Trigger.dev, live on a public URL\n- ✅ 65 automated tests green, TypeScript clean\n- ✅ Real cross-paper demo: one question → a 4-component cited canvas pulling evidence from multiple sources, zero unsupported claims\n\nHonest limitation: it's a hackathon build — retrieval quality scales with how well the sources chunk, and the citation pruning is deliberately strict, so on messy inputs you sometimes get *less* canvas rather than a wrong one. That was the trade we wanted.\n\n**Takeaway**\n\nGrounding shouldn't be a citation you *add* to an answer — it should be the *precondition* for the answer existing at all. Build the pipeline so trust is enforced, not requested.\n\nHow are you handling provenance and hallucination in the agents you're shipping?\n\n<!-- FIRST COMMENT (LinkedIn penalizes links in the body — move these to the first comment via ⤴ export):\nRepo: https://github.com/kaiser-data/agent-multiverse\nLive demo (token-gated): https://clickhouse-theta.vercel.app/?key=YOUR_TOKEN\n-->\n\n#ClickHouse #TriggerDev #AI #RAG #BuildInPublic\n",
+      "publishDate": null,
+      "created": "2026-07-24",
+      "updated": "2026-07-24",
+      "images": [
+        {
+          "name": "hero-clickhouse-hack.png",
+          "path": "images/hero-clickhouse-hack.png"
+        }
+      ],
+      "tags": [
+        "clickhouse",
+        "triggerdev",
+        "ai",
+        "rag",
+        "hackathon",
+        "buildinpublic"
+      ],
+      "summary": "Recap of the ClickHouse × Trigger.dev Summer Hackathon: we built Agent Multiverse, a research agent that turns documents into an explorable, fully-cited canvas — every claim traced to its source or pruned. Stack, results, and what shipped."
+    },
+    {
+      "file": "cognee-hackathon.md",
+      "title": "We Built a Company Brain That Refuses to Hide Disagreement — Top 7 at the Cognee Cloud Hackathon 🧠",
+      "status": "ready",
+      "platform": "linkedin",
+      "body": "We built a Company Brain that refuses to hide disagreement.\n\nIt took a top-7 finish at Cognee's Cloud hackathon in Berlin. 🧠\n\nA few weeks back: Build Your Company Brain, at their Kreuzberg HQ.\n\nCompany Brain isn't event branding — it's on YC's Summer 2026 startup wishlist: company knowledge structured so agents can execute against it. Every company will need one. The layer doesn't exist yet.\n\nThe premise came from an idea Andrej Karpathy popularized: don't retrieve from raw docs at query time — keep a persistent wiki that ingests, queries, self-improves and lints.\n\nResult: Cognost — a self-improving brain for stakeholder alignment.\n\nThe original idea came from Maria Beiner, who also built the dataset — a realistic corpus seeded with deliberate contradictions and edge cases.\n\nMost of the build was done with Claude Code.\n\nBig thanks to Rozy and Santosh, whom I know from the scene, for the discussions and for getting the submission over the line. 👏\n\n𝗧𝗵𝗲 𝗽𝗿𝗼𝗯𝗹𝗲𝗺\n\nEvery product org has the same quiet failure mode.\n\nThe PRD says one thing. The roadmap has drifted. Sales promised something that contradicts it. Design shipped a feature the spec marked \"Won't have.\"\n\nThe truth is knowable — just scattered across a dozen documents and seven stakeholders. A normal \"chat with your docs\" bot papers over that and answers with false confidence.\n\nCognost does the opposite.\n\nIt preserves the contradiction, cites both sides, and tells you which version is current.\n\n𝗪𝗵𝗮𝘁 𝗶𝘁 𝗱𝗼𝗲𝘀\n\n• Answers with provenance — every claim cites its source document and date\n• Surfaces disagreement — when sources conflict, it shows both instead of picking a winner\n• Lints the knowledge base — contradictions, superseded decisions, metric drift, ownership orphans\n• Improves itself — it scores its own answers and adopts the rule that would have fixed each failure\n\n𝗧𝗵𝗲 𝗿𝗲𝘀𝘂𝗹𝘁\n\nOn the same set of questions, changing only the learned skill took average answer quality from 1.3/10 to 10/10.\n\nLive on Cognee Cloud against a 42-document needle-in-a-haystack, it surfaced 8/8 stakeholder conflicts with citations — and correctly left 3/3 decoys alone.\n\nZero false positives.\n\n𝗢𝗻 𝗖𝗼𝗴𝗻𝗲𝗲 𝗶𝘁𝘀𝗲𝗹𝗳\n\nCognee's two-tier memory and native skill API made the self-improvement loop map onto the platform cleanly. 🚀\n\n𝗧𝗮𝗸𝗲𝗮𝘄𝗮𝘆\n\nThe most valuable thing an AI memory system can do isn't sounding confident. It's being honest about where your organization disagrees with itself.\n\nOnce agents act on that memory instead of answering from it, an averaged-away contradiction isn't a vague paragraph. It's a shipped mistake with a citation attached.\n\nThanks to Vasilije Markovic and the Cognee team for a sharp, well-run event at their Kreuzberg HQ.\n\nHow does your organization surface where its own documents disagree — or does the loudest source win?\n\nRepo and dataset are in the first comment. 👇\n\n#Cognee #AIMemory #KnowledgeGraph #Hackathon",
+      "publishDate": "2026-08-04",
+      "created": "2026-07-16",
+      "updated": "2026-07-31",
+      "images": [
+        {
+          "name": "we-built-a-company-brain-that-refuses-to-hide-disagreement-t-ms8w7q2n-cognost-team.jpg",
+          "path": "images/we-built-a-company-brain-that-refuses-to-hide-disagreement-t-ms8w7q2n-cognost-team.jpg"
+        },
+        {
+          "name": "cognost-architecture.png",
+          "path": "images/cognost-architecture.png"
+        },
+        {
+          "name": "cognost-loop.png",
+          "path": "images/cognost-loop.png"
+        },
+        {
+          "name": "cognost-results.png",
+          "path": "images/cognost-results.png"
+        }
+      ],
+      "tags": [
+        "cognee",
+        "aimemory",
+        "knowledgegraph",
+        "hackathon"
+      ],
+      "summary": "Cognost, a self-improving stakeholder-alignment Company Brain built at Cognee's Build Your Company Brain hackathon in Berlin — top-7 finish, 8/8 conflicts surfaced with zero false positives."
+    },
+    {
+      "file": "toastmasters-pr-coordinator.md",
+      "title": "PR Coordinator bei Toastmasters — TODO: Hook mit konkretem Ergebnis",
+      "status": "drafting",
+      "platform": "linkedin",
+      "body": "<!-- ENTWURF — Gerüst. Alle TODO-Zeilen ersetzen oder löschen, dann Status auf \"ready\".\n     Offene Grundsatzentscheidung: Ist das (a) eine Antritts-/Amtsübernahme-Ankündigung,\n     (b) ein Rückblick auf die Amtszeit, oder (c) ein Erfahrungsbericht \"was die Rolle lehrt\"?\n     Das Gerüst unten ist auf (c) ausgelegt — funktioniert für LinkedIn am besten, weil es\n     auch für Nicht-Toastmasters lesbar ist. Bei (a)/(b) die Abschnitte entsprechend kürzen. -->\n\n<!-- TODO HOOK (≤ 210 Zeichen): NICHT mit \"Ich freue mich, bekannt zu geben…\" starten.\n     Muster: \"<Ehrenamtliche Rolle> hat mir <beruflich relevante Fähigkeit> beigebracht — <Wendung>.\" -->\nTODO: Hook — was die Rolle wirklich ist, entgegen der Erwartung.\n\nTODO: Zweite Zeile — die Spannung/Wendung, die zum Weiterlesen bringt.\n\n**Was ein PR Coordinator bei Toastmasters eigentlich macht**\n\nTODO: Die Rolle in 2–3 Sätzen für Menschen ohne Toastmasters-Kontext erklären.\nTODO: Zeitraum & Ebene der eigenen Rolle (Club / Area / Division / District) — konkret benennen.\n\nDie Aufgaben in der Praxis:\n\n- TODO: Aufgabe 1 (z. B. Sichtbarkeit des Clubs — Kanäle, Frequenz)\n- TODO: Aufgabe 2 (z. B. Gästegewinnung / Event-Kommunikation)\n- TODO: Aufgabe 3 (z. B. Website, Newsletter, Social Media)\n- TODO: Aufgabe 4 (z. B. Zusammenarbeit mit VP Membership / Vorstand)\n\n**Was daran schwieriger war als gedacht**\n\nTODO: Eine ehrliche Reibung — knappe Ressourcen, Ehrenamt neben Job, Reichweite aufbauen.\nTODO: Wie du damit umgegangen bist. Das ist der Teil, der den Post glaubwürdig macht.\n\n**Was messbar passiert ist**\n\nTODO: Konkrete Zahlen statt Adjektiven — Gästezahlen, Reichweite, neue Mitglieder,\n      Website-Relaunch, Postfrequenz. Auch kleine Zahlen wirken, wenn sie echt sind.\n\n<!-- TODO BILDER: Screenshot der Club-Website/Kanäle oder ein Foto vom Clubabend nach\n     articles/images/ legen, im Frontmatter unter images: eintragen und hier einbetten. -->\n\n**Was ich beruflich davon mitnehme**\n\nTODO: Die Brücke vom Ehrenamt zum Job — das ist der eigentliche Grund, warum\n      der Post auf LinkedIn steht. 2–3 übertragbare Erkenntnisse.\n\n**Für alle, die überlegen, eine Vorstandsrolle zu übernehmen**\n\nTODO: Ein konkreter Rat, nicht \"trau dich einfach\".\n\nTODO: Abschlussfrage — z. B. nach ehrenamtlichen Rollen, die beruflich etwas verändert haben.\n\n<!-- TODO ERSTER KOMMENTAR: Club-Website, Toastmasters-International-Link und\n     Kontaktmöglichkeit über den ⤴ Export in den ersten Kommentar ziehen. -->\n\n#Toastmasters #PR #Kommunikation #Ehrenamt\n",
+      "publishDate": null,
+      "created": "2026-07-23",
+      "updated": "2026-07-23",
+      "images": [],
+      "tags": [
+        "toastmasters",
+        "pr",
+        "kommunikation",
+        "ehrenamt"
+      ],
+      "summary": "Die Rolle des PR Coordinators bei Toastmasters: was sie umfasst, was sie beruflich zurückgibt. TODO: eigener Amtszeit-Zeitraum, Club/Area/Division, konkrete Ergebnisse."
+    },
+    {
+      "file": "toastmasters-tga-workshop-webseite.md",
+      "title": "Toastmasters TGA — Workshop-Tag und die Webseite dahinter (TODO: Titel schärfen)",
+      "status": "drafting",
+      "platform": "linkedin",
+      "body": "<!-- ENTWURF — Gerüst. Alle TODO-Zeilen ersetzen oder löschen, dann Status auf \"ready\".\n\n     OFFEN — bitte im Text auflösen: \"TGA\" ist laut Briefing eine Workshopveranstaltung\n     von Toastmasters (\"Toastmasters Tag\"). Die Abkürzung muss im Post einmal ausgeschrieben\n     werden, sonst versteht sie außerhalb des Clubs niemand.\n\n     OFFEN — Schwerpunkt entscheiden. Ein LinkedIn-Post trägt nur EINEN Schwerpunkt:\n       (A) Event-Ankündigung, Webseite als Nebensatz  → für Toastmasters-Publikum\n       (B) Technischer Werkstattbericht über die Webseite, Event als Aufhänger → für Dev-Publikum\n     Das Gerüst hält beide Stränge getrennt — den nicht gewählten Teil radikal kürzen\n     oder über den ⤳ Repurpose-Button als verlinkte Variante ausgliedern. -->\n\n<!-- TODO HOOK (≤ 210 Zeichen): je nach Schwerpunkt entweder das Versprechen des Workshoptags\n     oder die überraschende technische Entscheidung. -->\nTODO: Hook.\n\nTODO: Zweite Zeile — Spannung halten.\n\n## Der Workshoptag\n\nTODO: TGA einmal ausschreiben und in einem Satz erklären, was der Tag ist.\nTODO: Datum, Ort, Veranstalter (welcher Club / welche Area / welches District).\nTODO: Für wen ist der Tag gedacht — Mitglieder, Gäste, offen für alle?\n\n**Das Programm**\n- TODO: Workshop 1 — Thema, Leitung, was Teilnehmende mitnehmen\n- TODO: Workshop 2\n- TODO: Workshop 3\n- TODO: Rahmenprogramm / Networking\n\n📍 TODO: Ort\n📅 TODO: Datum\n🕘 TODO: Uhrzeit\n🎟️ TODO: Anmeldung\n\n## Die Webseite dazu\n\nTODO: Warum überhaupt eine eigene Seite — was der bestehende Club-Auftritt nicht leisten konnte.\n\n**Anforderungen**\n- TODO: Anforderung 1 (z. B. Anmeldung ohne externes Tool)\n- TODO: Anforderung 2 (z. B. Programm mehrsprachig / mobil zuerst)\n- TODO: Anforderung 3 (z. B. wartbar von Ehrenamtlichen ohne Dev-Skills)\n- TODO: Anforderung 4 (z. B. Kosten nahe null, kein Server-Betrieb)\n\n**Architektur & Stack**\nTODO: Statisch oder dynamisch? Generator/Framework? Hosting (Netlify o. ä. —\n      der BRM-Sommerfest-Auftritt lief auf Netlify, siehe articles/brm-sommerfest.md)?\nTODO: Wie kommen Inhalte rein — Markdown im Repo, CMS, Formular?\nTODO: Anmeldung/Ticketing — eigenes Formular oder externer Dienst?\nTODO: Was bewusst NICHT gebaut wurde und warum (das ist der interessanteste Absatz).\n\n**Was ich anders machen würde**\nTODO: Eine ehrliche Lektion. Ohne diesen Absatz ist es Werbung statt Erfahrungsbericht.\n\n<!-- TODO BILDER: Screenshot der Seite (Desktop + mobil) und/oder Fotos vom Workshoptag\n     nach articles/images/ legen, im Frontmatter unter images: eintragen und hier einbetten.\n     Alt-Text ≤125 Zeichen — \"Alt text\"-Agent-Task nutzen. -->\n\n**Takeaway**\n\nTODO: Der eine übertragbare Satz — für Vereine/Ehrenamtsteams, die vor derselben Frage stehen.\n\nTODO: Abschlussfrage.\n\n<!-- TODO ERSTER KOMMENTAR: Event-URL, Anmeldelink, ggf. Repo über den ⤴ Export\n     in den ersten Kommentar ziehen — nicht in den Body. -->\n\n#Toastmasters #Workshop #Webentwicklung #Event\n",
+      "publishDate": null,
+      "created": "2026-07-23",
+      "updated": "2026-07-23",
+      "images": [],
+      "tags": [
+        "toastmasters",
+        "workshop",
+        "webentwicklung",
+        "event"
+      ],
+      "summary": "Der TGA-Workshoptag von Toastmasters und die Architektur der Event-Webseite dazu: Aufbau, Stack, was für ein Ehrenamts-Team tragfähig ist. TODO: Auflösung von TGA, Termin, Stack."
+    },
+    {
+      "file": "untitled.md",
+      "title": "BRM Sommerfest",
+      "status": "idea",
+      "platform": "linkedin",
+      "body": "Du möchtest neue Menschen kennenlernen, dich mit Gleichgesinnten austauschen und einen inspirierenden Sommerabend erleben?\nDann komm zum Sommerfest der Berliner Rhetorikmeister am 29. Juni im Preußenpark.\nUnser Sommerfest ist ein offenes Parkevent mit Bühne und einem abwechslungsreichen Programm rund um Kommunikation, persönliche Entwicklung und gemeinsames Wachstum.\nIm Mittelpunkt stehen die Menschen: neue Kontakte, ehrlicher Austausch, gegenseitige Inspiration und ein starkes Netzwerk.\n\n## Das erwartet dich\n\n### Menschen kennenlernen und vernetzen\n\nTriff offene, neugierige und engagierte Menschen aus ganz Berlin. Tausche dich aus, entdecke neue Perspektiven und knüpfe wertvolle Kontakte.\n\n### Eröffnung durch Shuying Lu\n\nShuying Lu, unsere VP Mitglieder, organisiert das Sommerfest und eröffnet als Präsidentin des Tages das Bühnenprogramm.\n\n### Überraschungsredner\n\nErlebe eine kurze Rede von einem der besten Redner aus der Berliner Toastmasters-Community.\n\n### Mini-Workshop mit Friederike Galland\n\nFriederike ist Europameisterin bei Toastmasters und Rhetorik-Trainerin. In ihrem 15-minütigen Workshop gibt sie kompakte und direkt anwendbare Impulse.\n\n### Spontan ans Mikro – Stegreifrede XXL\n\nModeriert von Michael Okada, Deutscher Meister 2026 bei Toastmasters und Autor.\nDu bekommst eine spontane Frage und kannst dazu eine Rede von 1–2 Minuten auf der Bühne halten – ohne Vorbereitung und ohne Skript.\nDas Format ist locker, lebendig und auch für Einsteiger geeignet. Innerhalb von 60 Minuten gibt es bis zu 30 Redeplätze.\nJeder kann teilnehmen, wenn er will. Niemand wird zum Reden verpflichtet.\n\n## Ablauf\n\n18:00 Uhr – Ankommen und Kennenlernen\nBegegnungen, Gespräche und entspanntes Netzwerken im Park\n19:00 Uhr – Beginn des Bühnenprogramms\n\nEröffnung durch Shuying Lu, Präsidentin des Tages\nÜberraschungsredner\nMini-Workshop mit Friederike Galland\nPause\nSpontan ans Mikro – Stegreifrede XXL\nDanach: gemeinsamer Ausklang, weitere Gespräche und neue Kontakte.\n\n## Für wen ist die Veranstaltung geeignet?\n\nFür Toastmasters-Mitglieder, Gäste, Freunde, Rhetorik-Interessierte und alle Menschen, die Lust auf Austausch, persönliche Entwicklung und ein inspirierendes Netzwerk haben.\n📍 Ort: Preußenpark, Berlin\n📅 Datum: 29. Juni\n🕕 Ankommen und Kennenlernen: 18:00 Uhr\n🎤 Beginn des Bühnenprogramms: 19:00 Uhr\n\n## Links und Kontakt\n\n☀️ Sommerfest-Website:\nhttps://brm-sommerfest-2026.netlify.app/\n🎤 Informationen über unseren Club:\nhttps://www.brm-toastmasters.de/\n💬 WhatsApp-Gruppe für Austausch und aktuelle Informationen:\nhttps://chat.whatsapp.com/KoGk3ISnoDV5zbrmx1IG8U?mode=gi_t\nLerne Menschen kennen. Wachse gemeinsam mit uns. Und feiere einen besonderen Sommerabend im Park.@cognee ",
+      "publishDate": null,
+      "created": "2026-06-28",
+      "updated": "2026-07-31",
+      "images": [],
+      "tags": [],
+      "summary": ""
+    },
+    {
+      "file": "welcome-linkedin-post.md",
+      "title": "Welcome — your first LinkedIn draft",
+      "status": "drafting",
+      "platform": "linkedin",
+      "body": "Most engineers think their next promotion is a technical problem.\n\nIt isn't. It's a *speaking* problem.\n\nI spent years assuming better code spoke for itself. Then I joined Toastmasters — and watched my ideas finally land in the rooms where decisions get made.\n\nHere's what carried over from the lectern to the standup:\n\n▸ **Open with the result, not the backstory.** Your audience decides in two lines whether to keep listening.\n▸ **One idea per breath.** Dense slides and dense sentences fail for the same reason.\n▸ **End with the ask.** A talk without a call to action is just noise with good production values.\n\nIf you write IT for a living, the multiplier isn't another framework. It's being understood.\n\nWhat's one thing speaking taught you about your day job?\n\n#Toastmasters #PublicSpeaking #IT\n",
+      "publishDate": null,
+      "created": "2026-06-27",
+      "updated": "2026-06-27",
+      "images": [],
+      "tags": [
+        "toastmasters",
+        "publicspeaking",
+        "it"
+      ],
+      "summary": "A sample article showing the front-matter format the app and Claude Code share."
+    }
+  ]
+}
