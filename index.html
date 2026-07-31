@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Article Studio · Agents</title>
+<!-- Inline so the browser's automatic /favicon.ico request can't 404 into the console. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23ff8a3d'/%3E%3Ccircle cx='11' cy='11' r='6' fill='%23ffb27a'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -96,7 +98,9 @@
               <button class="btn primary sm" id="railCopy" title="Copy the exact text to paste">⧉ Copy</button>
               <button class="btn ghost sm" id="railPublish" title="Format options + first comment + .ics" aria-label="Publish options">⤴</button>
             </div>
-            <div class="rail-body md" id="railBody"></div>
+            <!-- no `md` class: the rail renders platform-ready text, not markdown
+                 HTML, and `.md pre` would re-box it. -->
+            <div class="rail-body" id="railBody"></div>
           </aside>
         </div>
       </div>
