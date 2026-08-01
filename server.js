@@ -224,6 +224,7 @@ async function handleListArticles(req, res) {
     people: readJsonSidecar("people.json", []),
     tagsets: readJsonSidecar("tagsets.json", []),
     customSkills: readJsonSidecar("writing-skills.json", []),
+    collections: readJsonSidecar("index.json", { version: 1, collections: [] }),
     voice: readTextSidecar("voice.md", "")
   });
 }
@@ -259,13 +260,13 @@ async function handleArticleFile(req, res, url) {
 async function handleMetaFile(req, res, url) {
   if (req.method !== "PUT") return sendText(res, 405, "Method not allowed");
   const name = path.basename(decodeURIComponent(url.pathname.slice("/api/meta/".length)));
-  const allowed = new Set(["people.json", "tagsets.json", "writing-skills.json", "voice.md"]);
+  const allowed = new Set(["people.json", "tagsets.json", "writing-skills.json", "voice.md", "index.json"]);
   if (!allowed.has(name)) return sendJson(res, 400, { error: "Unsupported metadata file." });
   const payload = await readJson(req);
   fs.mkdirSync(ARTICLES_DIR, { recursive: true });
   const full = path.join(ARTICLES_DIR, name);
   const text = name.endsWith(".json")
-    ? JSON.stringify(Array.isArray(payload.value) ? payload.value : [], null, 2)
+    ? JSON.stringify(coerceSidecar(name, payload.value), null, 2)
     : String(payload.text || "");
   fs.writeFileSync(full, text, "utf8");
   sendJson(res, 200, { ok: true });
@@ -469,12 +470,30 @@ function articlePath(fileName) {
   return normalized;
 }
 
+// Sidecars that are objects, not arrays. The array coercion below is a safety
+// net against persisting garbage; without this set it would silently write []
+// over index.json and destroy every collection.
+const OBJECT_SIDECARS = new Set(["index.json"]);
+
 function readJsonSidecar(name, fallback) {
   try {
     const full = path.join(ARTICLES_DIR, name);
     const value = JSON.parse(fs.readFileSync(full, "utf8"));
+    if (OBJECT_SIDECARS.has(name)) {
+      return (value && typeof value === "object" && !Array.isArray(value)) ? value : fallback;
+    }
     return Array.isArray(value) ? value : fallback;
   } catch (e) { return fallback; }
+}
+
+// Object sidecars keep their shape; everything else stays array-only.
+function coerceSidecar(name, value) {
+  if (OBJECT_SIDECARS.has(name)) {
+    return (value && typeof value === "object" && !Array.isArray(value))
+      ? value
+      : { version: 1, collections: [] };
+  }
+  return Array.isArray(value) ? value : [];
 }
 
 function readTextSidecar(name, fallback) {

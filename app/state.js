@@ -1,5 +1,7 @@
 /* ---------------- state ---------------- */
-let state = { articles: [], people: [] };
+// collections = articles/index.json: grouping, order and archive membership only.
+// Anything intrinsic to an article stays in its front-matter, so the two can't disagree.
+let state = { articles: [], people: [], collections: { version: 1, collections: [] } };
 let currentId = null;
 let backendBridge = false;     // localhost backend bridge, scoped to articles/
 let dirHandle = null;          // FileSystemDirectoryHandle fallback bridge
@@ -51,6 +53,7 @@ function loadLocal() {
   if (!state.customSkills) state.customSkills = [];
   if (!state.selectedWritingSkill) state.selectedWritingSkill = "official:none";
   if (typeof state.voice !== "string") state.voice = "";
+  state.collections = Collections.parse(state.collections);
 }
 
 /* ---------------- IndexedDB (image blobs, browser-only fallback) ---------------- */

@@ -96,6 +96,35 @@ async function loadPeopleFile() {
 }
 function savePeople() { saveLocal(); writePeopleFile(); }
 
+/* index.json mirrored to articles/ so grouping survives a reload and agents can
+   see it. Grouping and order ONLY — never per-article state, which lives in
+   front-matter so the two can't disagree.
+   Note this is an object sidecar: server.js coerces sidecar JSON to arrays
+   unless the name is in OBJECT_SIDECARS. */
+async function saveCollections() {
+  const idx = state.collections || Collections.EMPTY;
+  if (backendBridge) {
+    try { await apiJson("/api/meta/index.json", { method: "PUT", body: JSON.stringify({ value: idx }) }); }
+    catch (e) { toast("Save collections failed: " + e.message, "bad"); }
+    return;
+  }
+  if (!dirHandle) return;
+  try {
+    const fh = await dirHandle.getFileHandle("index.json", { create: true });
+    const w = await fh.createWritable();
+    await w.write(JSON.stringify(idx, null, 2));
+    await w.close();
+  } catch (e) { toast("Could not save collections.", "bad"); }
+}
+async function loadCollectionsFile() {
+  if (backendBridge) return;                       // arrives with /api/articles
+  if (!dirHandle) return;
+  try {
+    const fh = await dirHandle.getFileHandle("index.json");
+    state.collections = Collections.parse(await (await fh.getFile()).text());
+  } catch (e) { /* no file yet */ }
+}
+
 /* hashtag sets mirrored to articles/tagsets.json so agents can reuse your tag bundles */
 async function writeTagsetsFile() {
   if (backendBridge) {
@@ -179,6 +208,7 @@ async function importFromFolder(opts = {}) {
   await loadTagsetsFile();
   await loadSkillsFile();
   await loadVoiceFile();
+  await loadCollectionsFile();
   // collect handles, then read all files in parallel (fast even with hundreds of files)
   const handles = [];
   for await (const [name, handle] of dirHandle.entries()) {
@@ -208,6 +238,7 @@ async function importFromBackendData(data, opts = {}) {
   if (Array.isArray(data.tagsets)) state.tagsets = data.tagsets;
   if (Array.isArray(data.customSkills)) state.customSkills = data.customSkills.filter(s => s && s.id && s.name);
   if (typeof data.voice === "string") state.voice = data.voice;
+  if (data.collections) state.collections = Collections.parse(data.collections);
   const found = (data.articles || []).map(item => {
     const a = parseArticle(item.text || "", uid());
     a._file = item.file;
