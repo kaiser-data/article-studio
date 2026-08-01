@@ -520,6 +520,12 @@
   .toast { background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text); padding: 9px 16px; border-radius: 9px; font-size: 13px; box-shadow: 0 8px 30px -8px #000; animation: pop .2s; }
   .toast.good { border-color: var(--ready); }
   .toast.bad { border-color: var(--danger); }
+  .toast-action {
+    background: transparent; border: 1px solid var(--accent); color: var(--accent);
+    border-radius: 6px; padding: 2px 9px; font-size: 12px; font-weight: 600;
+    margin-left: 10px; cursor: pointer;
+  }
+  .toast-action:hover { background: var(--accent); color: #221200; }
   @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
 
   /* modal */

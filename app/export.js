@@ -91,6 +91,24 @@ function toast(msg, kind) {
   setTimeout(() => { t.style.opacity = "0"; t.style.transition = ".3s"; }, 2600);
   setTimeout(() => t.remove(), 3000);
 }
+/* A toast with one action. Used for reversible destructive steps, where a
+   confirm dialog would be friction and a plain toast would be a dead end.
+   Longer-lived than a plain toast — an undo you cannot reach is not an undo. */
+function toastUndo(msg, onUndo) {
+  const t = document.createElement("div");
+  t.className = "toast";
+  const span = document.createElement("span");
+  span.textContent = msg;
+  t.appendChild(span);
+  const b = document.createElement("button");
+  b.className = "toast-action";
+  b.textContent = "Undo";
+  b.onclick = () => { t.remove(); onUndo(); };
+  t.appendChild(b);
+  $("#toasts").appendChild(t);
+  setTimeout(() => { t.style.opacity = "0"; t.style.transition = ".3s"; }, 6000);
+  setTimeout(() => t.remove(), 6400);
+}
 function fileToDataUrl(file) { return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); }); }
 function closeMenu() { $("#menuModal").classList.remove("show"); }
 

@@ -29,6 +29,16 @@ function openEditor() {
       ? "Polish or rewrite with Codex / Claude / Grok"
       : "Start the local backend (serve.command) to use agents";
   }
+
+  // 🗑 means archive on an active article and permanent deletion on an
+  // archived one — say which, so the icon is never ambiguous.
+  const del = $("#deleteBtn");
+  if (del) {
+    const archived = isArchived(a);
+    del.title = archived ? "Delete permanently (no backups)" : "Archive this article";
+    del.textContent = archived ? "🗑" : "📥";
+    del.setAttribute("aria-label", archived ? "Delete article permanently" : "Archive article");
+  }
 }
 function closeEditor() {
   $("#placeholder").style.display = "flex";

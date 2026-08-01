@@ -1,6 +1,9 @@
 /* ---------------- CRUD ---------------- */
 function newArticle(tpl) {
-  const platform = (tpl && tpl.platform) || (filterPlatform !== "all" ? filterPlatform : "linkedin");
+  // Follow the filter only when it names exactly one platform — with several
+  // selected there is no "current" platform to inherit.
+  const filtered = filters.platform.length === 1 ? filters.platform[0] : null;
+  const platform = (tpl && tpl.platform) || filtered || "linkedin";
   const a = {
     id: uid(), title: (tpl && tpl.title) || "", platform,
     status: "idea", tags: (tpl && tpl.tags) ? tpl.tags.slice() : [], summary: "", publishDate: "", group: "",
@@ -84,17 +87,51 @@ async function repurposeTo(platform) {
   toast(`Created a ${(PLATFORMS[platform] || PLATFORMS.blog).label} variant — adapt it here.`, "good");
 }
 
-function deleteCurrent() {
+/* 🗑 archives an active article and hard-deletes an already-archived one.
+   articles/ is gitignored with no backups, so destruction takes two
+   deliberate steps. */
+async function deleteCurrent() {
   const a = current();
   if (!a) return;
-  if (!confirm(`Delete "${a.title || "Untitled"}"? This also removes its .md file from the folder.`)) return;
+  if (isArchived(a)) await destroyArticle(a);
+  else await archiveArticle(a);
+}
+
+async function archiveArticle(a) {
+  let file = a._file;
+  if (!file) {                       // never saved — give it a file first
+    await writeArticleFile(a);
+    file = a._file;
+    if (!file) return toast("Could not archive: article has no file yet.", "bad");
+  }
+  state.collections = Collections.archive(state.collections || Collections.EMPTY, file);
+  await saveCollections();
+  saveLocal();
+  currentId = null;
+  renderSidebar();
+  closeEditor();
+  toastUndo(`Archived “${a.title || "Untitled"}”.`, async () => {
+    state.collections = Collections.unarchive(state.collections, file);
+    await saveCollections();
+    saveLocal();
+    renderSidebar();
+    toast("Restored.", "good");
+  });
+}
+
+async function destroyArticle(a) {
+  const name = a.title || "Untitled";
+  if (!confirm(`Permanently delete “${name}”?\n\nThis removes ${a._file || "its file"} from disk. There are no backups.`)) return;
   deleteArticleFile(a);
   state.articles = state.articles.filter(x => x.id !== a.id);
+  state.collections = Collections.prune(state.collections || Collections.EMPTY,
+    state.articles.map(x => x._file).filter(Boolean));
+  await saveCollections();
   currentId = null;
   saveLocal();
-  renderAll();
+  renderSidebar();
   closeEditor();
-  toast("Deleted.");
+  toast("Deleted permanently.");
 }
 
 function markSaved(saved) {
