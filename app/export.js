@@ -62,7 +62,7 @@ async function syncAll() {
   if (!bridgeConnected()) { toast("Connect the backend or a folder first.", "bad"); return; }
   let n = 0;
   for (const a of state.articles) { if (await writeArticleFile(a)) n++; }
-  saveLocal(); renderLanes(); closeMenu();
+  saveLocal(); renderSidebar(); closeMenu();
   toast(`Saved ${n} article${n!==1?"s":""} to ${bridgeName()}/`, "good");
 }
 
@@ -166,7 +166,7 @@ function renderCalendar() {
   $$("#calModal [data-cal-id]").forEach(el => el.onclick = () => {
     currentId = el.dataset.calId;
     closeCalendar();
-    renderLanes();
+    renderSidebar();
     openEditor();
   });
 }

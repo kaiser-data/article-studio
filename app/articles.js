@@ -136,7 +136,7 @@ async function commitSave(opts = {}) {
     a._dirty = false;
   }
   markSaved(true);
-  renderLanes();
+  renderSidebar();
 }
 
 /* ---------------- conflict banner ---------------- */

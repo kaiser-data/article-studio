@@ -30,10 +30,15 @@
   <div class="body">
     <!-- ---- SIDEBAR / PIPELINE ---- -->
     <aside class="sidebar">
+      <div class="side-tabs" id="sideTabs" role="tablist" aria-label="Article views">
+        <button data-tab="focus" role="tab" aria-selected="true">Focus</button>
+        <button data-tab="all" role="tab" aria-selected="false">All</button>
+        <button data-tab="archive" role="tab" aria-selected="false">Archive</button>
+      </div>
       <div class="side-head">
         <input class="sb-search" id="search" placeholder="Search articles…" aria-label="Search articles" />
       </div>
-      <div class="filters" id="platformFilters"></div>
+      <div class="filter-panel" id="filterPanel"></div>
       <div class="lanes" id="lanes"></div>
     </aside>
 
@@ -213,6 +218,7 @@
 <script src="app/bridge.js"></script>
 <script src="app/articles.js"></script>
 <script src="app/render.js"></script>
+<script src="app/sidebar.js"></script>
 <script src="app/toolbar.js"></script>
 <script src="app/agents.js"></script>
 <script src="app/export.js"></script>

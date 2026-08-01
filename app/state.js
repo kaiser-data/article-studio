@@ -17,7 +17,11 @@ let variantPickerOpen = false; // inline platform picker in the Meta tab
 let backendStatus = { checked: false, ok: false, codex: false, claude: false, grok: false, error: "" };
 let aiAssistBusy = false;
 let aiAssistResult = null;
-let filterPlatform = "all";
+// Sidebar navigation. Filters are in-memory only and reset on reload, so a
+// filter set last night can never hide this morning's work.
+let activeTab = "focus";                       // "focus" | "all" | "archive"
+let filters = { status: [], when: [], needs: [], platform: [], collection: [] };
+let filtersOpen = localStorage.getItem("articleStudio.filtersOpen") === "1";
 let searchText = "";
 let saveTimer = null;
 

@@ -1,28 +1,10 @@
 /* ---------------- rendering ---------------- */
-function renderAll() { renderPlatformFilters(); renderLanes(); renderInspector(); }
+function renderAll() { renderSidebar(); renderInspector(); }
 
-function renderPlatformFilters() {
-  const wrap = $("#platformFilters");
-  const items = [["all", "All"]].concat(Object.entries(PLATFORMS).map(([k, v]) => [k, v.label]));
-  wrap.innerHTML = items.map(([k, lbl]) =>
-    `<button class="chip ${filterPlatform===k?"active":""}" data-pf="${k}">${lbl}</button>`).join("");
-  $$("#platformFilters .chip").forEach(c => c.onclick = () => { filterPlatform = c.dataset.pf; renderAll(); });
-}
-
-function visibleArticles() {
-  return state.articles.filter(a => {
-    if (filterPlatform !== "all" && a.platform !== filterPlatform) return false;
-    if (searchText) {
-      const hay = (a.title + " " + a.body + " " + (a.tags||[]).join(" ")).toLowerCase();
-      if (!hay.includes(searchText)) return false;
-    }
-    return true;
-  });
-}
-
+/* Lane rendering: tabs, filtering and card markup live in app/sidebar.js. */
 function renderLanes() {
   const lanes = $("#lanes");
-  const arts = visibleArticles();
+  const arts = sidebarArticles();
   let html = "";
   for (const st of STATUSES) {
     const inLane = arts.filter(a => a.status === st.key);
@@ -45,7 +27,7 @@ function renderLanes() {
     html += `<div class="empty-hint">No articles yet.<br/>Hit <b>+ New article</b> to start your pipeline.</div>`;
   }
   lanes.innerHTML = html;
-  $$("#lanes .card").forEach(c => c.onclick = () => { currentId = c.dataset.id; renderLanes(); openEditor(); });
+  $$("#lanes .card").forEach(c => c.onclick = () => { currentId = c.dataset.id; renderSidebar(); openEditor(); });
 }
 
 /* ---------------- editor ---------------- */
@@ -343,12 +325,12 @@ function wireMeta() {
     scheduleSave(); renderInspector();
   };
   const pd = $("#metaPublishDate");
-  if (pd) pd.onchange = () => { a.publishDate = pd.value; scheduleSave(); renderLanes(); };
+  if (pd) pd.onchange = () => { a.publishDate = pd.value; scheduleSave(); renderSidebar(); };
   const td = $("#metaDateToday");
-  if (td) td.onclick = () => { a.publishDate = todayKey(); scheduleSave(); renderInspector(); renderLanes(); };
+  if (td) td.onclick = () => { a.publishDate = todayKey(); scheduleSave(); renderInspector(); renderSidebar(); };
   const dc = $("#metaDateClear");
-  if (dc) dc.onclick = () => { a.publishDate = ""; scheduleSave(); renderInspector(); renderLanes(); };
-  $$("[data-variant-id]").forEach(row => row.onclick = () => { currentId = row.dataset.variantId; renderLanes(); openEditor(); });
+  if (dc) dc.onclick = () => { a.publishDate = ""; scheduleSave(); renderInspector(); renderSidebar(); };
+  $$("[data-variant-id]").forEach(row => row.onclick = () => { currentId = row.dataset.variantId; renderSidebar(); openEditor(); });
 
   const createVar = $("#createVariantBtn");
   if (createVar) createVar.onclick = () => { variantPickerOpen = !variantPickerOpen; renderInspector(); };

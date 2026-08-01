@@ -54,7 +54,7 @@ $("#jsonFile").onchange = e => { if (e.target.files[0]) importJson(e.target.file
 $("#syncAllBtn").onclick = syncAll;
 $("#helpBtn").onclick = () => { closeMenu(); showHelp(); };
 
-$("#search").oninput = e => { searchText = e.target.value.toLowerCase(); renderLanes(); };
+$("#search").oninput = e => { searchText = e.target.value.toLowerCase(); renderSidebar(); };
 
 $("#edTitle").oninput = () => { const a = current(); if (a) { a.title = $("#edTitle").value; scheduleSave(); } };
 $("#mdInput").oninput = () => { const a = current(); if (a) { a.body = $("#mdInput").value; updateCounter(); if (railOpen) renderRail(); scheduleSave(); } };
@@ -71,8 +71,8 @@ $("#mdInput").addEventListener("paste", e => {
   syncFromTextarea();
   toast("Pasted styling converted to Markdown.", "good");
 });
-$("#edPlatform").onchange = () => { const a = current(); if (a) { a.platform = $("#edPlatform").value; updateCounter(); if (railOpen) renderRail(); renderInspector(); renderLanes(); scheduleSave(); } };
-$("#edStatus").onchange = () => { const a = current(); if (a) { a.status = $("#edStatus").value; renderLanes(); scheduleSave(); } };
+$("#edPlatform").onchange = () => { const a = current(); if (a) { a.platform = $("#edPlatform").value; updateCounter(); if (railOpen) renderRail(); renderInspector(); renderSidebar(); scheduleSave(); } };
+$("#edStatus").onchange = () => { const a = current(); if (a) { a.status = $("#edStatus").value; renderSidebar(); scheduleSave(); } };
 $("#deleteBtn").onclick = deleteCurrent;
 
 /* Reveal the Details panel on the Agents tab, optionally expanding a config
@@ -90,6 +90,8 @@ function openAgentSection(section = "", focusSel = "") {
 $("#askAgentBtn").onclick = () => openAgentSection(agentSection, "#agentPrompt");
 
 $$("#inspTabs button").forEach(b => b.onclick = () => { inspTab = b.dataset.tab; renderInspector(); });
+
+$$("#sideTabs button").forEach(b => b.onclick = () => { activeTab = b.dataset.tab; renderSidebar(); });
 
 document.addEventListener("keydown", e => {
   if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); commitSave(); toast("Saved."); }
