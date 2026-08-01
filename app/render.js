@@ -1,34 +1,7 @@
 /* ---------------- rendering ---------------- */
 function renderAll() { renderSidebar(); renderInspector(); }
 
-/* Lane rendering: tabs, filtering and card markup live in app/sidebar.js. */
-function renderLanes() {
-  const lanes = $("#lanes");
-  const arts = sidebarArticles();
-  let html = "";
-  for (const st of STATUSES) {
-    const inLane = arts.filter(a => a.status === st.key);
-    html += `<div class="lane-head"><span class="swatch" style="background:${st.color}"></span>${st.label}<span class="count">${inLane.length}</span></div>`;
-    for (const a of inLane) {
-      const p = PLATFORMS[a.platform] || PLATFORMS.blog;
-      const sch = scheduleChip(a);
-      html += `<div class="card ${a.id===currentId?"sel":""}" data-id="${a.id}">
-        <div class="c-title">${esc(a.title) || '<span style="color:var(--text-dim2)">Untitled</span>'}</div>
-        <div class="c-meta">
-          <span class="pill" style="border-color:${p.color};color:${p.color}">${p.label}</span>
-          <span>${wordCount(a.body)} words</span>
-          ${a._file ? '<span title="synced to folder">💾</span>' : ''}
-          ${sch ? `<span class="sch-chip ${sch.cls}">${sch.label}</span>` : ''}
-        </div>
-      </div>`;
-    }
-  }
-  if (!arts.length) {
-    html += `<div class="empty-hint">No articles yet.<br/>Hit <b>+ New article</b> to start your pipeline.</div>`;
-  }
-  lanes.innerHTML = html;
-  $$("#lanes .card").forEach(c => c.onclick = () => { currentId = c.dataset.id; renderSidebar(); openEditor(); });
-}
+/* Tabs, filtering, lanes and card markup live in app/sidebar.js. */
 
 /* ---------------- editor ---------------- */
 function openEditor() {

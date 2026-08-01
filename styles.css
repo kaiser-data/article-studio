@@ -91,19 +91,48 @@
     color: var(--text); border-radius: 8px; padding: 7px 10px; font-size: 13px;
   }
   .sb-search:focus { outline: none; border-color: var(--accent); }
-  /* One scrolling row instead of three wrapped ones — the sidebar's vertical
-     space belongs to the article lanes. */
-  .filters {
-    display: flex; flex-wrap: nowrap; gap: 6px; padding: 10px 14px 8px;
-    overflow-x: auto; scrollbar-width: none;
+  /* ---------- sidebar tabs ---------- */
+  .side-tabs { display: flex; border-bottom: 1px solid var(--line); }
+  .side-tabs button {
+    flex: 1; background: transparent; border: none; color: var(--text-dim);
+    padding: 10px 4px; font-size: 12px; font-weight: 600; border-bottom: 2px solid transparent;
+    cursor: pointer;
   }
-  .filters::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: 0 0 auto;
-    font-size: 11px; padding: 4px 9px; border-radius: 20px;
-    border: 1px solid var(--line-2); color: var(--text-dim); background: transparent;
+  .side-tabs button:hover { color: var(--text); }
+  .side-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+
+  /* ---------- filter panel ---------- */
+  .filter-panel:not(:empty) { border-bottom: 1px solid var(--line); }
+  .filter-head {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    background: transparent; border: none; color: var(--text-dim);
+    padding: 8px 14px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .5px; cursor: pointer;
   }
-  .chip.active { background: var(--panel-2); color: var(--text); border-color: var(--accent); }
+  .filter-head:hover { color: var(--text); }
+  .filter-head .fcount {
+    background: var(--accent); color: #221200; border-radius: 10px;
+    padding: 0 6px; font-size: 10px;
+  }
+  .filter-head .fcaret { margin-left: auto; }
+  .frows { padding: 0 14px 10px; }
+  .fhint { font-size: 10px; color: var(--text-dim2); margin-bottom: 8px; }
+  .frow { margin-bottom: 9px; }
+  .frow-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .5px;
+    color: var(--text-dim2); font-weight: 700; margin-bottom: 4px;
+  }
+  .frow-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .fchip {
+    font-size: 11px; padding: 3px 8px; border-radius: 20px; background: transparent;
+    border: 1px solid var(--line-2); color: var(--text-dim); transition: .12s; cursor: pointer;
+  }
+  .fchip b { color: var(--text-dim2); font-weight: 700; margin-left: 2px; }
+  .fchip:hover:not([disabled]) { border-color: var(--accent); color: var(--text); }
+  .fchip.on { background: var(--panel-2); color: var(--text); border-color: var(--accent); }
+  .fchip.on b { color: var(--accent); }
+  .fchip.dead { opacity: .32; cursor: default; }
+  .fclear { width: 100%; margin-top: 4px; }
 
   .lanes { overflow-y: auto; padding: 6px 10px 30px; flex: 1; min-height: 0; }
   .lane-head {
@@ -122,7 +151,28 @@
   .card:hover { border-color: var(--line-2); transform: translateY(-1px); }
   .card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .card .c-title { font-weight: 600; font-size: 13px; margin-bottom: 5px; line-height: 1.35; }
-  .card .c-meta { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-dim2); }
+  /* wraps: a card can carry a platform pill, word count, schedule chip, a
+     severity badge and a dupe marker at once */
+  .card .c-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; font-size: 11px; color: var(--text-dim2); }
+
+  /* ---------- card badges ---------- */
+  .badge {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 20px;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .b-block { color: var(--danger); border-color: var(--danger); }
+  .b-todo  { color: var(--draft); border-color: var(--draft); }
+  .b-stale { color: var(--text-dim2); border-color: var(--line-2); }
+  .b-ok    { color: var(--ready); border-color: var(--ready); }
+  .b-dupe  { color: var(--idea); border-color: var(--idea); }
+  .c-needs { font-size: 10.5px; color: var(--text-dim2); margin-top: 5px; line-height: 1.4; }
+  .lane-head.over { color: var(--danger); }
+  .lane-more {
+    display: block; width: calc(100% - 4px); margin: 8px 2px; padding: 7px;
+    background: transparent; border: 1px dashed var(--line-2); border-radius: 8px;
+    color: var(--text-dim2); font-size: 11.5px; cursor: pointer;
+  }
+  .lane-more:hover { border-color: var(--accent); color: var(--text); }
   .pill {
     font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px;
     padding: 2px 7px; border-radius: 20px; border: 1px solid var(--line-2);
