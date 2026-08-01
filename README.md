@@ -103,6 +103,34 @@ Three things worth knowing:
   draft never ends up holding glyphs an agent cannot edit. `⤓ Normalize` does the
   same for a whole draft on demand.
 
+## Finding your way around
+
+**Focus** answers "what do I publish next": overdue first, then the next seven days, then
+ready-but-undated, then drafts ordered by how close they are to passing their gates. Each
+card names what is blocking it. Posted and archived work never appears, and the filter rows
+deliberately do not apply — a filter silently hiding an overdue article would defeat the tab.
+
+**All** is everything, grouped by status, with filter rows that combine — within a row any,
+across rows all. Every chip shows a live count, and chips matching nothing are dimmed.
+Rows appear only when they can discriminate: the platform row stays hidden until you have
+a second platform.
+
+**NEEDS WORK** is computed, not stored:
+
+| Chip | Means |
+|---|---|
+| ⛔ Blocked | Over 3000 characters, or a URL that survives into the body |
+| ⚠ TODO | Unfinished `<!-- TODO … -->` scaffolding |
+| 💤 Stale | Untouched for 7+ days |
+| ✓ Postable | Every gate passes and no scaffolding remains |
+
+Cards also mark `⧉ dupe` when another article shares the exact title, and show **exported**
+word counts — what actually publishes, not what the draft file contains.
+
+**Archive** holds cleared work. 📥 on an active article archives it (with Undo); permanent
+deletion is only offered inside Archive, because `articles/` has no backups. Membership
+lives in `articles/index.json`, so it survives a reload and the agents can see it.
+
 ## Features
 
 - **Format toolbar** — `B` / `I` (⌘B / ⌘I), an alphabet picker for the other 16
@@ -121,7 +149,8 @@ Three things worth knowing:
   reads and writes only this repo's `articles/` folder through localhost API
   endpoints. No browser folder permission is needed, and paths are sanitized on
   the server.
-- **Pipeline board** — Idea → Drafting → Ready → Posted, filtered by platform.
+- **Pipeline board** — Idea → Drafting → Ready → Posted, with multi-select facet
+  filters (see *Finding your way around* below).
 - **Content calendar & scheduling** — give each article a `publishDate` (Meta tab),
   see a full month calendar (📅 button) with posts colored by platform, plus
   overdue/today/upcoming chips on cards and an upcoming list. Dates round-trip in

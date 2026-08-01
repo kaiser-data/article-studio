@@ -14,18 +14,31 @@ scope and `main.js` wires everything on load, so it must come last:
 | `shared/frontmatter.js` | YAML front-matter ↔ article serialization (shared with `server.js`) |
 | `shared/unicode.js` | Unicode style alphabets + hole substitutions; `toStyle`/`fromStyle`/`normalizeToMarkdown` |
 | `shared/platform.js` | Markdown → platform transforms, style directives, `measure()` (shared with `scripts/`) |
+| `shared/checklist.js` | Pre-publish gates, shared by the Guidance tab, facets and ranking |
+| `shared/facets.js` | Derived properties: blocked / todo / stale / postable / duplicate |
+| `shared/ranking.js` | Focus bucket assignment and order |
+| `shared/collections.js` | `articles/index.json` — grouping, order, archive membership |
 | `app/config.js` | Platform definitions, statuses, built-in writing skills |
 | `app/state.js` | In-memory state, `localStorage`, IndexedDB image blobs, image compression |
 | `app/bridge.js` | Backend + File System Access bridges; article/image/sidecar file I/O; import |
 | `app/articles.js` | Article CRUD, templates, repurpose (linked variants), conflict banner |
-| `app/render.js` | Sidebar lanes, editor shell, inspector, checklist, variants, people directory |
+| `app/render.js` | Editor shell, inspector, checklist, variants, people directory |
+| `app/sidebar.js` | Tabs (Focus / All / Archive), filter rows, lanes, card rendering |
 | `app/toolbar.js` | Format toolbar: selection wrapping, alphabet picker, glyph palette |
 | `app/agents.js` | Agent handoff (Codex/Claude/Grok), voice guide, writing skills, AI-assist, images |
 | `app/export.js` | `esc`/`attr`, **live publish rail**, calendar, export modal (transforms live in `shared/platform.js`) |
 | `app/main.js` | Event wiring + boot sequence (**loads last**) |
 
+Load order:
+
+```
+frontmatter → unicode → platform → checklist → facets → ranking → collections
+→ config → state → bridge → articles → render → sidebar → toolbar → agents → export → main
+```
+
 `shared/unicode.js` MUST load before `shared/platform.js` — the latter reads
-`window.Unicode` at load time.
+`window.Unicode` at load time. `checklist → facets → ranking` is likewise fixed:
+facets need the gates for `postable`, and ranking orders by gate score.
 
 To re-split or move code, keep this load order and remember every function lives in
 one shared global namespace (no imports/exports).
@@ -60,6 +73,13 @@ The layout is not free-form; `server.js` dictates it:
 - **Images live in `articles/images/`.** The upload endpoint writes there; articles
   reference them as relative paths (`images/foo.png`) in front-matter `images:`.
 - **Sidecars stay in `articles/`.** Only `people.json`, `tagsets.json`,
-  `writing-skills.json`, and `voice.md` are whitelisted for read/write there.
+  `writing-skills.json`, `index.json` and `voice.md` are whitelisted for read/write there.
+- **`index.json` is an object sidecar.** Unlike the other sidecars it is
+  `{version, collections}`, not an array. `server.js` keeps object shape for names in
+  `OBJECT_SIDECARS`; array coercion still applies to everything else — writing an object
+  through the array path would silently persist `[]` and destroy every collection.
+- **Grouping lives in `index.json`, never in front-matter, and vice versa.** Status,
+  platform and publish date belong to the article; membership and order belong to the
+  index. Mirroring either into the other is how the two start disagreeing.
 
 Keep new content within these rules and the folder stays sorted automatically.
