@@ -5,6 +5,7 @@ const os = require("os");
 const path = require("path");
 const { spawn, spawnSync } = require("child_process");
 const FM = require("./shared/frontmatter.js");   // single source of truth for article <-> Markdown
+const Collections = require("./shared/collections.js");   // collection ops applied server-side
 
 const ROOT = __dirname;
 const ARTICLES_DIR = path.join(ROOT, "articles");
@@ -258,8 +259,23 @@ async function handleArticleFile(req, res, url) {
 }
 
 async function handleMetaFile(req, res, url) {
+  const rest = decodeURIComponent(url.pathname.slice("/api/meta/".length));
+
+  /* Item-level collection edits. The server re-reads the file and applies the
+     operation here, so a client working from a stale copy can no longer revert
+     another client's change by writing its whole document back. */
+  if (rest === "index.json/op") {
+    if (req.method !== "POST") return sendText(res, 405, "Method not allowed");
+    const payload = await readJson(req);
+    const current = Collections.parse(readJsonSidecar("index.json", Collections.EMPTY));
+    const next = Collections.applyOp(current, payload && payload.op);
+    fs.mkdirSync(ARTICLES_DIR, { recursive: true });
+    fs.writeFileSync(path.join(ARTICLES_DIR, "index.json"), JSON.stringify(next, null, 2), "utf8");
+    return sendJson(res, 200, { ok: true, value: next });
+  }
+
   if (req.method !== "PUT") return sendText(res, 405, "Method not allowed");
-  const name = path.basename(decodeURIComponent(url.pathname.slice("/api/meta/".length)));
+  const name = path.basename(rest);
   const allowed = new Set(["people.json", "tagsets.json", "writing-skills.json", "voice.md", "index.json"]);
   if (!allowed.has(name)) return sendJson(res, 400, { error: "Unsupported metadata file." });
   const payload = await readJson(req);
