@@ -91,4 +91,52 @@ check("the shape is an object, not an array", () => {
   assert.ok(Array.isArray(idx.collections));
 });
 
+/* ---------------- operations, not documents ----------------
+   Writing the whole index back is how a stale tab reverts another tab's
+   change. An operation can be applied to whatever is currently on disk. */
+
+check("applyOp archives a file", () => {
+  const out = Col.applyOp(Col.EMPTY, { type: "archive", file: "a.md" });
+  assert.deepStrictEqual(Col.membership(out, "a.md"), ["_archive"]);
+});
+
+check("applyOp unarchives a file", () => {
+  const start = Col.archive(Col.EMPTY, "a.md");
+  const out = Col.applyOp(start, { type: "unarchive", file: "a.md" });
+  assert.deepStrictEqual(Col.membership(out, "a.md"), []);
+});
+
+check("applyOp adds to a named collection", () => {
+  const out = Col.applyOp(Col.EMPTY, { type: "addTo", collectionId: "series", file: "a.md", label: "Series" });
+  assert.deepStrictEqual(Col.membership(out, "a.md"), ["series"]);
+});
+
+check("applyOp removes from a named collection", () => {
+  const start = Col.addTo(Col.EMPTY, "series", "a.md", "Series");
+  const out = Col.applyOp(start, { type: "removeFrom", collectionId: "series", file: "a.md" });
+  assert.deepStrictEqual(Col.membership(out, "a.md"), []);
+});
+
+check("applyOp ignores an unknown or malformed op", () => {
+  const start = Col.archive(Col.EMPTY, "a.md");
+  assert.deepStrictEqual(Col.applyOp(start, { type: "bogus", file: "a.md" }), start);
+  assert.deepStrictEqual(Col.applyOp(start, null), start);
+  assert.deepStrictEqual(Col.applyOp(start, { type: "archive" }), start);
+});
+
+check("applyOp does NOT mutate the input", () => {
+  const start = Col.archive(Col.EMPTY, "a.md");
+  const snapshot = JSON.stringify(start);
+  Col.applyOp(start, { type: "unarchive", file: "a.md" });
+  assert.strictEqual(JSON.stringify(start), snapshot);
+});
+
+check("an op applied to a CHANGED document keeps the other change", () => {
+  // The whole point: a stale client's op must not revert someone else's edit.
+  const onDisk = Col.archive(Col.EMPTY, "written-by-someone-else.md");
+  const out = Col.applyOp(onDisk, { type: "archive", file: "mine.md" });
+  assert.deepStrictEqual(Col.membership(out, "written-by-someone-else.md"), ["_archive"]);
+  assert.deepStrictEqual(Col.membership(out, "mine.md"), ["_archive"]);
+});
+
 console.log(`\n${passed} checks passed.\n`);

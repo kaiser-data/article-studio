@@ -88,6 +88,21 @@
 
   const userCollections = idx => idx.collections.filter(c => c.id !== ARCHIVE_ID);
 
+  /* An operation, not a document. Sending "archive this file" instead of the
+     whole index lets the writer apply it to whatever is currently on disk, so
+     a client working from a stale copy cannot revert someone else's change.
+     Unknown ops return the index untouched rather than throwing — a caller
+     that cannot understand an op must not be able to destroy the index. */
+  function applyOp(idx, op) {
+    if (!op || typeof op !== "object" || typeof op.file !== "string" || !op.file) return idx;
+    if (op.type === "archive") return archive(idx, op.file);
+    if (op.type === "unarchive") return unarchive(idx, op.file);
+    if (typeof op.collectionId !== "string" || !op.collectionId) return idx;
+    if (op.type === "addTo") return addTo(idx, op.collectionId, op.file, op.label);
+    if (op.type === "removeFrom") return removeFrom(idx, op.collectionId, op.file);
+    return idx;
+  }
+
   return { parse, archive, unarchive, isArchived, membership, prune, userCollections,
-           addTo, removeFrom, ARCHIVE_ID, VERSION, EMPTY };
+           addTo, removeFrom, applyOp, ARCHIVE_ID, VERSION, EMPTY };
 });
