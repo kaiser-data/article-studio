@@ -130,9 +130,15 @@ function renderCalendar() {
   const label = new Date(calYear, calMonth, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" });
   $("#calMonthLabel").textContent = label;
 
+  /* Archived articles are hidden from the sidebar, so showing them here made
+     the same article look scheduled in one panel and missing from the other —
+     which reads as data loss rather than as an archive. Filtered once, for the
+     grid and both lists below. */
+  const active = state.articles.filter(a => !isArchived(a));
+
   // group scheduled articles by date key
   const byDate = {};
-  for (const a of state.articles) {
+  for (const a of active) {
     if (!a.publishDate) continue;
     (byDate[a.publishDate] = byDate[a.publishDate] || []).push(a);
   }
@@ -167,11 +173,11 @@ function renderCalendar() {
   $("#calBody").innerHTML = html;
 
   // upcoming list (next scheduled, not yet posted)
-  const upcoming = state.articles
+  const upcoming = active
     .filter(a => a.publishDate && a.status !== "posted" && a.publishDate >= today)
     .sort((x, y) => x.publishDate.localeCompare(y.publishDate))
     .slice(0, 6);
-  const overdue = state.articles
+  const overdue = active
     .filter(a => a.publishDate && a.status !== "posted" && a.publishDate < today)
     .sort((x, y) => x.publishDate.localeCompare(y.publishDate));
   let up = "";
@@ -221,6 +227,59 @@ function toICS(a) {
     "END:VEVENT", "END:VCALENDAR"
   ].join("\r\n");
 }
+/* ---------------- shareable review artefacts ----------------
+   PDF and .docx are pre-publication review copies — something to send a friend
+   before the post goes out — not publishing targets. That is why neither runs
+   through platformReady(): the Unicode bold that LinkedIn needs is wrong in a
+   document, where it breaks font substitution, search and spellcheck. Both
+   walk the structural model in shared/doc-model.js instead. */
+
+// Print-to-PDF rather than a generated .pdf blob: zero dependencies, selectable
+// text, live links, and print CSS controls the page breaks. The cost is that
+// the user picks "Save as PDF" themselves.
+function printPdf() {
+  const a = current();
+  if (!a) return toast("Open an article first.", "bad");
+
+  const frame = document.createElement("iframe");
+  // Off-screen rather than display:none — a hidden frame has no layout, and a
+  // frame with no layout prints blank in WebKit.
+  frame.setAttribute("aria-hidden", "true");
+  frame.style.cssText = "position:fixed;right:0;bottom:0;width:210mm;height:297mm;border:0;opacity:0;pointer-events:none";
+  frame.srcdoc = DocHtml.buildHtmlDoc(a);
+
+  frame.onload = () => {
+    try {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    } catch (e) {
+      toast("Could not open the print dialog.", "bad");
+    }
+    // Outlives the dialog: removing the frame while the print sheet is still
+    // open cancels the job in some browsers.
+    setTimeout(() => frame.remove(), 60000);
+  };
+  document.body.appendChild(frame);
+  toast("Opening print dialog — choose “Save as PDF”.", "good");
+}
+
+// A real OOXML .docx, built in shared/docx.js. Mirrors the .ics download path.
+const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+function downloadDocx() {
+  const a = current();
+  if (!a) return toast("Open an article first.", "bad");
+  try {
+    const blob = new Blob([Docx.buildDocx(a)], { type: DOCX_MIME });
+    const url = URL.createObjectURL(blob);
+    const el = document.createElement("a");
+    el.href = url; el.download = (slugify(a.title) || "article") + ".docx"; el.click();
+    URL.revokeObjectURL(url);
+    toast("Downloaded .docx — editable in Word, Pages and Google Docs.", "good");
+  } catch (e) {
+    toast("Could not build the .docx file.", "bad");
+  }
+}
+
 function copyPlatformReady() {
   const a = current();
   if (!a) return toast("Open an article first.", "bad");

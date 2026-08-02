@@ -79,12 +79,54 @@
   .btn.danger:hover { border-color: var(--danger); color: var(--danger); }
 
   /* ---------- 3-col body ---------- */
-  .body { display: grid; grid-template-columns: 280px 1fr; height: 100%; min-height: 0; }
-  .app.details-open .body { grid-template-columns: 280px 1fr 340px; }
+  /* Column tracks are custom properties so app/layout.js never has to write a
+     grid-template-columns string — it sets two numbers and the rules compose. */
+  .app { --sidebar-w: 280px; --inspector-w: 340px; --side-rail-w: 36px; }
+  .body { display: grid; grid-template-columns: var(--sidebar-w) 1fr; height: 100%; min-height: 0; }
+  .app.details-open .body { grid-template-columns: var(--sidebar-w) 1fr var(--inspector-w); }
+  .app.sidebar-rail .body { grid-template-columns: var(--side-rail-w) 1fr; }
+  .app.sidebar-rail.details-open .body { grid-template-columns: var(--side-rail-w) 1fr var(--inspector-w); }
+
+  /* ---------- drag handles ---------- */
+  /* Absolutely positioned inside their own panel, so the grid keeps its column
+     count and there is no extra track to juggle. */
+  .drag-handle {
+    position: absolute; top: 0; bottom: 0; width: 9px; z-index: 6;
+    cursor: col-resize; background: transparent; transition: background .12s;
+  }
+  .drag-handle:hover, .drag-handle.dragging { background: var(--accent); opacity: .55; }
+  .sidebar > .drag-handle { right: -4px; }
+  .inspector > .drag-handle, .publish-rail > .drag-handle { left: -4px; }
+  .app.sidebar-rail .sidebar > .drag-handle { display: none; }   /* nothing to resize at 36px */
+  .ed-main.rail-off .publish-rail > .drag-handle { display: none; }
 
   /* sidebar */
-  .sidebar { background: var(--bg-2); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  .sidebar { position: relative; background: var(--bg-2); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  .side-full { display: flex; flex-direction: column; min-height: 0; flex: 1; }
   .sidebar .side-head { padding: 12px 14px 8px; }
+
+  /* ---------- collapsed sidebar: the 36px icon rail ---------- */
+  .side-rail { display: none; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; }
+  .app.sidebar-rail .side-rail { display: flex; }
+  .app.sidebar-rail .side-full {
+    display: none; position: absolute; left: var(--side-rail-w); top: 0; bottom: 0;
+    width: var(--sidebar-w); z-index: 30; background: var(--bg-2);
+    border-right: 1px solid var(--line); box-shadow: 12px 0 28px -12px rgba(0,0,0,.6);
+  }
+  /* Peek overlays the editor instead of pushing it, so the write column never
+     reflows when the pointer drifts left mid-sentence. */
+  .app.sidebar-rail.sidebar-peek .side-full { display: flex; }
+  .srail-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    width: 30px; padding: 6px 0; border: none; border-radius: 7px;
+    background: transparent; color: var(--text-dim); cursor: pointer; line-height: 1;
+  }
+  .srail-btn:hover { background: var(--panel-2); color: var(--text); }
+  .srail-btn.on { background: var(--panel-2); color: var(--accent); }
+  .srail-glyph { font-size: 13px; }
+  .srail-count { font-size: 9px; font-variant-numeric: tabular-nums; opacity: .75; }
+  .srail-expand, .srail-search { font-size: 12px; }
+  .srail-search { margin-top: 6px; }
   .sb-row { display: flex; gap: 8px; }
   .sb-search {
     width: 100%; background: var(--panel); border: 1px solid var(--line);
@@ -253,9 +295,13 @@
   }
   .md-input:focus { outline: none; }
 
+  /* The split is a percentage so it survives a window resize; min-width is gone
+     because the clamp in shared/layout-state.js already bounds it, and a
+     min-width here would fight the drag. */
+  .ed-main { --rail-pct: 45%; }
   .publish-rail {
-    flex: 1 1 45%; min-width: 300px; max-width: 560px;
-    display: flex; flex-direction: column; min-height: 0;
+    position: relative; flex: 0 0 var(--rail-pct);
+    display: flex; flex-direction: column; min-height: 0; min-width: 0;
     border-left: 1px solid var(--line); background: var(--bg-2);
   }
   .ed-main.rail-off .publish-rail { display: none; }
@@ -297,9 +343,11 @@
   .placeholder-stage .big { font-size: 40px; }
 
   /* right panel */
-  .inspector { display: none; background: var(--bg-2); border-left: 1px solid var(--line); flex-direction: column; min-height: 0; }
+  .inspector { position: relative; display: none; background: var(--bg-2); border-left: 1px solid var(--line); flex-direction: column; min-height: 0; }
   .app.details-open .inspector { display: flex; }
-  #detailsBtn.active, #focusToggle.active { color: var(--text); border-color: var(--accent); background: var(--panel-2); }
+  #detailsBtn.active, #focusToggle.active, #sidebarToggle.active { color: var(--text); border-color: var(--accent); background: var(--panel-2); }
+  /* A panel the window forced shut reads as unavailable, not as broken. */
+  #detailsBtn:disabled, #focusToggle:disabled { opacity: .35; cursor: not-allowed; }
   .insp-tabs { display: flex; border-bottom: 1px solid var(--line); }
   .insp-tabs button { flex: 1; background: transparent; border: none; color: var(--text-dim); padding: 11px 4px; font-size: 12px; font-weight: 600; border-bottom: 2px solid transparent; }
   .insp-tabs button.active { color: var(--text); border-bottom-color: var(--accent); }

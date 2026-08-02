@@ -199,7 +199,24 @@ function renderSidebar() {
   lanes.innerHTML = activeTab === "focus" ? focusHtml(today) : listHtml(today);
   $$("#lanes .card").forEach(c => c.onclick = () => { currentId = c.dataset.id; renderSidebar(); openEditor(); });
   const ideas = $("#focusIdeas");
-  if (ideas) ideas.onclick = () => { activeTab = "all"; filters.status = ["idea"]; renderSidebar(); };
+  if (ideas) ideas.onclick = () => {
+    setLayout({ sideTab: "all" });
+    filters.status = ["idea"];
+    renderSidebar();
+  };
+}
+
+/* Counts for the collapsed 36px rail (app/layout.js). Focus counts what the
+   Focus tab would actually show, not every active article — the rail badge has
+   to mean the same thing the tab does. */
+function sidebarCounts() {
+  const today = todayISO();
+  const active = state.articles.filter(a => !isArchived(a));
+  return {
+    focus: Ranking.focus(active, today).reduce((n, b) => n + b.items.length, 0),
+    all: active.length,
+    archive: state.articles.length - active.length
+  };
 }
 
 function focusHtml(today) {

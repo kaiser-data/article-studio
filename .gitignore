@@ -16,9 +16,15 @@ articles/*.md
 # Your people directory (real contacts) and hashtag sets:
 articles/people.json
 articles/tagsets.json
+# Collection/archive membership for your local drafts:
+articles/index.json
+articles/writing-skills.json
 # Task-note dirs from older versions (feature removed, dirs may still exist locally):
 articles/.codex-tasks/
 articles/.claude-tasks/
 
 # graphify knowledge-graph output (generated tooling artifacts, local only)
 graphify-out/
+
+# Generated paste-ready exports (regenerate with scripts/measure-post.js)
+exports/

@@ -6,8 +6,8 @@ let currentId = null;
 let backendBridge = false;     // localhost backend bridge, scoped to articles/
 let dirHandle = null;          // FileSystemDirectoryHandle fallback bridge
 let imagesDirHandle = null;
-let railOpen = true;   // live publish rail visible (the always-on "what you'll paste" view)
-let inspTab = "tips";
+/* railOpen and inspTab moved to app/layout.js — they are now read-only mirrors
+   of the persisted panel layout. Write them through setLayout(). */
 let agentTarget = "codex";
 let agentTask = "polish";
 let editingSkillId = null;
@@ -17,9 +17,9 @@ let variantPickerOpen = false; // inline platform picker in the Meta tab
 let backendStatus = { checked: false, ok: false, codex: false, claude: false, grok: false, error: "" };
 let aiAssistBusy = false;
 let aiAssistResult = null;
-// Sidebar navigation. Filters are in-memory only and reset on reload, so a
-// filter set last night can never hide this morning's work.
-let activeTab = "focus";                       // "focus" | "all" | "archive"
+// Sidebar navigation. activeTab is a mirror owned by app/layout.js (it persists
+// with the rest of the layout). Filters stay in-memory only and reset on reload,
+// so a filter set last night can never hide this morning's work.
 let filters = { status: [], when: [], needs: [], platform: [], collection: [] };
 let filtersOpen = localStorage.getItem("articleStudio.filtersOpen") === "1";
 let searchText = "";

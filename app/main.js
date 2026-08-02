@@ -16,12 +16,9 @@ $("#tplClose").onclick = closeTemplateModal;
 $("#tplModal").onclick = e => { if (e.target.id === "tplModal") closeTemplateModal(); };
 $("#railPublish").onclick = openExport;
 $("#railCopy").onclick = copyPlatformReady;
-$("#focusToggle").onclick = () => { railOpen = !railOpen; applyRail(); };
-$("#detailsBtn").onclick = () => {
-  const app = document.querySelector(".app");
-  const open = app.classList.toggle("details-open");
-  $("#detailsBtn").classList.toggle("active", open);
-};
+$("#focusToggle").onclick = toggleRail;
+$("#detailsBtn").onclick = toggleInspector;
+$("#sidebarToggle").onclick = toggleSidebar;
 $("#exportClose").onclick = closeExport;
 $("#exportModal").onclick = e => { if (e.target.id === "exportModal") closeExport(); };
 $$("#exportSeg button").forEach(b => b.onclick = () => { exportFormat = b.dataset.fmt; renderExport(); });
@@ -35,6 +32,8 @@ $("#exportDownload").onclick = () => {
   URL.revokeObjectURL(url);
   toast("Downloaded .ics", "good");
 };
+$("#exportPdf").onclick = printPdf;
+$("#exportDocx").onclick = downloadDocx;
 $("#calendarBtn").onclick = openCalendar;
 $("#calClose").onclick = closeCalendar;
 $("#calPrev").onclick = () => calShift(-1);
@@ -45,9 +44,9 @@ $("#menuBtn").onclick = () => $("#menuModal").classList.add("show");
 $("#closeMenu").onclick = closeMenu;
 $("#menuModal").onclick = e => { if (e.target.id === "menuModal") closeMenu(); };
 
-// Voice guide + writing skills now live in the Agents tab (wired by wireAgentConfig).
-$("#voiceBtn").onclick = () => { closeMenu(); openAgentSection("voice", "#voiceOut"); };
-$("#skillsBtn").onclick = () => { closeMenu(); openAgentSection("skills", "#skillName"); };
+/* Voice guide and Writing skills are reached from the Agents tab itself
+   (wireAgentConfig) — the menu no longer duplicates them, so the ⋯ modal is
+   file actions only. */
 $("#exportJsonBtn").onclick = exportJson;
 $("#importJsonBtn").onclick = () => $("#jsonFile").click();
 $("#jsonFile").onchange = e => { if (e.target.files[0]) importJson(e.target.files[0]); };
@@ -78,9 +77,7 @@ $("#deleteBtn").onclick = deleteCurrent;
 /* Reveal the Details panel on the Agents tab, optionally expanding a config
    section (voice guide / writing skills) and focusing something inside it. */
 function openAgentSection(section = "", focusSel = "") {
-  document.querySelector(".app").classList.add("details-open");
-  $("#detailsBtn").classList.add("active");
-  inspTab = "agents";
+  setLayout({ inspector: true, inspTab: "agents" });
   agentSection = section;
   renderInspector();
   if (focusSel) setTimeout(() => { const el = $(focusSel); if (el) el.focus(); }, 30);
@@ -89,14 +86,16 @@ function openAgentSection(section = "", focusSel = "") {
 // ✨ Agent opens Details on the Agents tab, cursor in the prompt
 $("#askAgentBtn").onclick = () => openAgentSection(agentSection, "#agentPrompt");
 
-$$("#inspTabs button").forEach(b => b.onclick = () => { inspTab = b.dataset.tab; renderInspector(); });
+$$("#inspTabs button").forEach(b => b.onclick = () => { setLayout({ inspTab: b.dataset.tab }); renderInspector(); });
 
-$$("#sideTabs button").forEach(b => b.onclick = () => { activeTab = b.dataset.tab; renderSidebar(); });
+$$("#sideTabs button").forEach(b => b.onclick = () => { setLayout({ sideTab: b.dataset.tab }); renderSidebar(); });
 
 document.addEventListener("keydown", e => {
   if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); commitSave(); toast("Saved."); }
   if ((e.metaKey || e.ctrlKey) && e.key === "n" && !e.shiftKey) { e.preventDefault(); newArticle(); }
-  if ((e.metaKey || e.ctrlKey) && e.key === ".") { e.preventDefault(); railOpen = !railOpen; applyRail(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === ".") { e.preventDefault(); toggleRail(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === "\\") { e.preventDefault(); toggleSidebar(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === "/") { e.preventDefault(); toggleInspector(); }
   if ((e.metaKey || e.ctrlKey) && e.key === "b") { e.preventDefault(); wrapSelection("**", "**"); }
   if ((e.metaKey || e.ctrlKey) && e.key === "i") { e.preventDefault(); wrapSelection("*", "*"); }
 });
@@ -122,9 +121,9 @@ function showHelp() {
 /* ---------------- boot ---------------- */
 loadLocal();
 if (!bridgeConnected()) setFolderState(null);
+initLayout();          // restores the persisted panel layout before the first paint
 renderAll();
 renderToolbar();
-applyRail();
 checkBackend(false);
 // open most recent if any
 if (state.articles.length) { currentId = state.articles[0].id; openEditor(); }

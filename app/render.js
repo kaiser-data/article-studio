@@ -18,7 +18,7 @@ function openEditor() {
   updateCounter();
   renderInspector();
   renderConflict();
-  applyRail();
+  if (railOpen) renderRail();
 
   // Optimize: only enable agent button when backend is available
   const askBtn = $("#askAgentBtn");
@@ -48,13 +48,8 @@ function buildPlatformSelect() {
   $("#edPlatform").innerHTML = Object.entries(PLATFORMS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
 }
 
-function applyRail() {
-  const main = $("#edMain");
-  if (main) main.classList.toggle("rail-off", !railOpen);
-  const t = $("#focusToggle");
-  if (t) t.classList.toggle("active", railOpen);
-  if (railOpen) renderRail();
-}
+/* Rail visibility moved to app/layout.js (applyLayout) — it is one panel among
+   three now, and they share one persisted state. */
 
 function updateCounter() {
   const a = current(); if (!a) return;
@@ -157,7 +152,7 @@ function wireChecklist() {
     e.preventDefault();                       // don't toggle the surrounding label's checkbox
     agentTask = btn.dataset.chkFix;
     aiAssistResult = null;
-    inspTab = "agents";
+    setLayout({ inspTab: "agents" });
     renderInspector();
   });
 }
