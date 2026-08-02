@@ -36,7 +36,14 @@ function openEditor() {
   if (del) {
     const archived = isArchived(a);
     del.title = archived ? "Delete permanently (no backups)" : "Archive this article";
+    // Built as icon + label span, matching the other header buttons. textContent
+    // would drop the span, so the whole thing is rewritten each time.
     del.textContent = archived ? "🗑" : "📥";
+    const lbl = document.createElement("span");
+    lbl.className = "btn-label";
+    lbl.textContent = archived ? "Delete" : "Archive";
+    del.appendChild(lbl);
+    del.classList.toggle("danger", archived);
     del.setAttribute("aria-label", archived ? "Delete article permanently" : "Archive article");
   }
 }

@@ -292,6 +292,15 @@ function mergeImportedArticles(found, opts = {}, sourceLabel = "folder") {
 }
 
 async function writeArticleFile(a, { force = false } = {}) {
+  /* A tab open from before the folder migration still holds a flat _file in
+     localStorage, and writing it back re-creates articles/<slug>.md beside the
+     real folder — an older duplicate that then shows up twice in the sidebar.
+     Observed 2026-08-02. Upgrading the path on write means the stale tab
+     saves into the right place instead of forking the article. */
+  if (a._file && !ArticlePath.isFoldered(a._file)) {
+    a._file = ArticlePath.draftPath(a._file.replace(/\.md$/, ""));
+    a._mtime = 0;                    // different file — the old mtime is meaningless
+  }
   const fname = a._file || ArticlePath.draftPath(slugify(a.title));
   a._file = fname;
   if (backendBridge) {

@@ -76,6 +76,24 @@ check("safeRelPath caps the depth", () => {
   assert.strictEqual(P.safeRelPath("a/b/c/d/e.md"), null);
 });
 
+/* A tab open from before the migration holds a flat _file in localStorage.
+   writeArticleFile upgrades it rather than writing articles/<slug>.md back
+   beside the real folder, which forked an article into a visible duplicate on
+   2026-08-02. The upgrade is one expression; it is pinned here. */
+const upgrade = f => (f && !P.isFoldered(f)) ? P.draftPath(f.replace(/\.md$/, "")) : f;
+
+check("a stale flat _file upgrades to the foldered path", () => {
+  assert.strictEqual(upgrade("bilt-mobile-hackathon.md"), "bilt-mobile-hackathon/article.md");
+});
+
+check("an already-foldered _file is left alone", () => {
+  assert.strictEqual(upgrade("bilt-mobile-hackathon/article.md"), "bilt-mobile-hackathon/article.md");
+});
+
+check("upgrading is idempotent", () => {
+  assert.strictEqual(upgrade(upgrade("welcome.md")), "welcome/article.md");
+});
+
 /* The server deletes an article's whole folder. That is a recursive delete, so
    the guard deciding WHICH directory qualifies is reproduced here exactly as
    server.js applies it. It must accept only articles/<slug>/ — never
