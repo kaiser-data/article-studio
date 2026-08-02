@@ -36,3 +36,10 @@ exports/
 
 # Migration backups (your drafts — local only, never commit)
 articles-backup-*/
+
+# Personal writing that is not code — this repo is public.
+# Article drafts kept outside articles/, per-article checklists, and the
+# writing/editorial handoff all name real people and hold unpublished text.
+docs/drafts/
+CHECKLIST-*.md
+HANDOFF-articles.md
