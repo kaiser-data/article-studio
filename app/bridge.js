@@ -101,20 +101,40 @@ function savePeople() { saveLocal(); writePeopleFile(); }
    front-matter so the two can't disagree.
    Note this is an object sidecar: server.js coerces sidecar JSON to arrays
    unless the name is in OBJECT_SIDECARS. */
-async function saveCollections() {
-  const idx = state.collections || Collections.EMPTY;
+/* Sends the OPERATION, not the document. The backend re-reads index.json and
+   applies the op there, so a stale tab can no longer revert another tab's
+   change — the bug that silently re-archived a restored article on
+   2026-08-02. The folder-picker path has no server to merge in, so it
+   re-reads the file immediately before writing, closing the same window for
+   everything but genuinely simultaneous writes. */
+async function sendCollectionOp(op) {
   if (backendBridge) {
-    try { await apiJson("/api/meta/index.json", { method: "PUT", body: JSON.stringify({ value: idx }) }); }
-    catch (e) { toast("Save collections failed: " + e.message, "bad"); }
-    return;
+    try {
+      const data = await apiJson("/api/meta/index.json/op", {
+        method: "POST", body: JSON.stringify({ op })
+      });
+      if (data && data.value) state.collections = Collections.parse(data.value);
+      return true;
+    } catch (e) { toast("Save collections failed: " + e.message, "bad"); return false; }
   }
-  if (!dirHandle) return;
+  if (!dirHandle) {
+    state.collections = Collections.applyOp(state.collections || Collections.EMPTY, op);
+    return true;
+  }
   try {
+    let onDisk = Collections.EMPTY;
+    try {
+      const fh = await dirHandle.getFileHandle("index.json");
+      onDisk = Collections.parse(await (await fh.getFile()).text());
+    } catch (e) { /* no file yet — start from empty */ }
+    const next = Collections.applyOp(onDisk, op);
     const fh = await dirHandle.getFileHandle("index.json", { create: true });
     const w = await fh.createWritable();
-    await w.write(JSON.stringify(idx, null, 2));
+    await w.write(JSON.stringify(next, null, 2));
     await w.close();
-  } catch (e) { toast("Could not save collections.", "bad"); }
+    state.collections = next;
+    return true;
+  } catch (e) { toast("Could not save collections.", "bad"); return false; }
 }
 async function loadCollectionsFile() {
   if (backendBridge) return;                       // arrives with /api/articles

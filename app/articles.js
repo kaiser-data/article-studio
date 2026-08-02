@@ -104,15 +104,13 @@ async function archiveArticle(a) {
     file = a._file;
     if (!file) return toast("Could not archive: article has no file yet.", "bad");
   }
-  state.collections = Collections.archive(state.collections || Collections.EMPTY, file);
-  await saveCollections();
+  await sendCollectionOp({ type: "archive", file });
   saveLocal();
   currentId = null;
   renderSidebar();
   closeEditor();
   toastUndo(`Archived “${a.title || "Untitled"}”.`, async () => {
-    state.collections = Collections.unarchive(state.collections, file);
-    await saveCollections();
+    await sendCollectionOp({ type: "unarchive", file });
     saveLocal();
     renderSidebar();
     toast("Restored.", "good");
@@ -123,10 +121,12 @@ async function destroyArticle(a) {
   const name = a.title || "Untitled";
   if (!confirm(`Permanently delete “${name}”?\n\nThis removes ${a._file || "its file"} from disk. There are no backups.`)) return;
   deleteArticleFile(a);
+  const gone = a._file;
   state.articles = state.articles.filter(x => x.id !== a.id);
-  state.collections = Collections.prune(state.collections || Collections.EMPTY,
-    state.articles.map(x => x._file).filter(Boolean));
-  await saveCollections();
+  // "forget this one file" rather than prune-to-known: a prune computed from a
+  // stale article list would drop collection entries for articles another tab
+  // just created.
+  if (gone) await sendCollectionOp({ type: "forget", file: gone });
   currentId = null;
   saveLocal();
   renderSidebar();

@@ -131,6 +131,17 @@ check("applyOp does NOT mutate the input", () => {
   assert.strictEqual(JSON.stringify(start), snapshot);
 });
 
+check("applyOp forget removes a file from EVERY collection", () => {
+  // What a permanent delete needs. unarchive would leave the dead file
+  // sitting in every named collection.
+  let idx = Col.archive(Col.EMPTY, "a.md");
+  idx = Col.addTo(idx, "series", "a.md", "Series");
+  idx = Col.addTo(idx, "series", "keep.md", "Series");
+  const out = Col.applyOp(idx, { type: "forget", file: "a.md" });
+  assert.deepStrictEqual(Col.membership(out, "a.md"), []);
+  assert.deepStrictEqual(Col.membership(out, "keep.md"), ["series"], "must not touch other files");
+});
+
 check("an op applied to a CHANGED document keeps the other change", () => {
   // The whole point: a stale client's op must not revert someone else's edit.
   const onDisk = Col.archive(Col.EMPTY, "written-by-someone-else.md");
