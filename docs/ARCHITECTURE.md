@@ -18,8 +18,10 @@ scope and `main.js` wires everything on load, so it must come last:
 | `shared/facets.js` | Derived properties: blocked / todo / stale / postable / duplicate |
 | `shared/ranking.js` | Focus bucket assignment and order |
 | `shared/collections.js` | `articles/index.json` — grouping, order, archive membership |
+| `shared/layout-state.js` | Panel layout: intent vs. effective, clamping, responsive breakpoints |
 | `app/config.js` | Platform definitions, statuses, built-in writing skills |
 | `app/state.js` | In-memory state, `localStorage`, IndexedDB image blobs, image compression |
+| `app/layout.js` | Panel toggles, drag handles, layout persistence, collapsed sidebar rail |
 | `app/bridge.js` | Backend + File System Access bridges; article/image/sidecar file I/O; import |
 | `app/articles.js` | Article CRUD, templates, repurpose (linked variants), conflict banner |
 | `app/render.js` | Editor shell, inspector, checklist, variants, people directory |
@@ -32,13 +34,16 @@ scope and `main.js` wires everything on load, so it must come last:
 Load order:
 
 ```
-frontmatter → unicode → platform → checklist → facets → ranking → collections
-→ config → state → bridge → articles → render → sidebar → toolbar → agents → export → main
+frontmatter → unicode → platform → checklist → facets → ranking → collections → layout-state
+→ config → state → layout → bridge → articles → render → sidebar → toolbar → agents → export → main
 ```
 
 `shared/unicode.js` MUST load before `shared/platform.js` — the latter reads
 `window.Unicode` at load time. `checklist → facets → ranking` is likewise fixed:
 facets need the gates for `postable`, and ranking orders by gate score.
+`app/layout.js` MUST precede every file that reads `railOpen`, `inspTab` or
+`activeTab` — it declares them, and a `let` read before its declaration runs is
+a TDZ throw, not `undefined`.
 
 To re-split or move code, keep this load order and remember every function lives in
 one shared global namespace (no imports/exports).
@@ -48,6 +53,14 @@ one shared global namespace (no imports/exports).
 - **Focus mode (default):** two columns — article lanes · editor + **live publish rail**.
   The rail shows exactly what you'll paste for the current platform (Unicode for
   LinkedIn, clean Markdown for Medium…). Toggle it with the `◫` button or `⌘.`.
+- **Panel layout is yours and it persists.** `◧`/`⌘\` sidebar, `◫`/`⌘.` rail,
+  `⋯`/`⌘/` inspector; drag any divider to resize, double-click it to reset.
+  Everything is stored under `articleStudio.layout`.
+  What you choose is *intent*; what renders is *effective* = intent resolved
+  against the window width (`shared/layout-state.js`). Narrow windows may only
+  collapse, never open, and never write back — so widening restores exactly what
+  you had. Collapsed, the sidebar becomes a 36px icon rail with live counts that
+  peeks on hover after 250ms.
 - **One header band.** Title + save state + budget meter on top, platform/status
   and the icon actions below. Each column then owns a head bar — the write column's
   holds the format toolbar, the rail's holds Copy and Publish.
