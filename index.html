@@ -82,9 +82,9 @@
               <option value="posted">Posted</option>
             </select>
             <span class="grow"></span>
-            <button class="btn ghost sm" id="focusToggle" title="Show or hide the publish preview (⌘.)" aria-label="Toggle publish preview">◫</button>
-            <button class="btn ghost sm" id="askAgentBtn" title="Polish or rewrite with an agent" aria-label="Ask an agent">✨</button>
-            <button class="btn ghost sm" id="detailsBtn" title="Meta, images, people, guidance" aria-label="Toggle details panel">⋯</button>
+            <button class="btn ghost sm" id="focusToggle" title="Show or hide the publish preview (⌘.)" aria-label="Toggle publish preview">◫<span class="btn-label">Preview</span></button>
+            <button class="btn ghost sm" id="askAgentBtn" title="Polish or rewrite with an agent" aria-label="Ask an agent">✨<span class="btn-label">Agent</span></button>
+            <button class="btn ghost sm" id="detailsBtn" title="Meta, images, people, guidance (⌘/)" aria-label="Toggle details panel">⋯<span class="btn-label">Details</span></button>
             <button class="btn ghost sm danger" id="deleteBtn" title="Delete this article" aria-label="Delete article">🗑</button>
           </div>
         </div>
@@ -108,7 +108,7 @@
               <span class="rail-title" id="railPlatform">Preview</span>
               <span class="grow"></span>
               <button class="btn primary sm" id="railCopy" title="Copy the exact text to paste">⧉ Copy</button>
-              <button class="btn ghost sm" id="railPublish" title="Format options + first comment + .ics" aria-label="Publish options">⤴</button>
+              <button class="btn ghost sm" id="railPublish" title="Other formats, first comment, PDF and Word copies" aria-label="Export and share options">⤴ Export</button>
             </div>
             <!-- no `md` class: the rail renders platform-ready text, not markdown
                  HTML, and `.md pre` would re-box it. -->
@@ -143,7 +143,7 @@
     <div style="display:flex; flex-direction:column; gap:8px;">
       <button class="btn" id="exportJsonBtn">⬇ Export backup (.json)</button>
       <button class="btn" id="importJsonBtn">⬆ Import backup (.json)</button>
-      <button class="btn" id="syncAllBtn">💾 Save all to folder (.md)</button>
+      <button class="btn" id="syncAllBtn">💾 Save all to folder</button>
       <button class="btn ghost" id="helpBtn">？ How the agent bridge works</button>
     </div>
     <div class="row">
@@ -203,11 +203,17 @@
     <div id="exportExtra"></div>
     <div class="row" style="margin-top:12px">
       <button class="btn ghost" id="exportDownload" style="display:none">⬇ Download .ics</button>
-      <!-- Review artefacts: shown for every format on purpose. Sending a draft
-           to a friend is orthogonal to which platform it will be posted on. -->
-      <button class="btn ghost" id="exportPdf" title="Print to PDF — a read-only copy that looks finished">🖨 PDF</button>
-      <button class="btn ghost" id="exportDocx" title="Download a Word document your reader can edit and send back">⬇ Word .docx</button>
       <button class="btn primary" id="exportCopy">⧉ Copy to clipboard</button>
+    </div>
+    <!-- Review artefacts, in their own row on purpose: they are NOT scoped to
+         the platform tabs above. Sending a draft to a friend is orthogonal to
+         where it will eventually be posted. -->
+    <div class="export-share">
+      <div class="export-sub">Send a copy to someone — PDF to read, Word to edit</div>
+      <div class="row">
+        <button class="btn ghost" id="exportPdf" title="Opens the print dialog — choose “Save as PDF”">🖨 Save as PDF</button>
+        <button class="btn ghost" id="exportDocx" title="Downloads a .docx they can edit in Word, Pages or Google Docs">⬇ Word .docx</button>
+      </div>
     </div>
   </div>
 </div>
@@ -223,6 +229,7 @@
 <script src="shared/ranking.js"></script>
 <script src="shared/collections.js"></script>
 <script src="shared/layout-state.js"></script>
+<script src="shared/article-path.js"></script>
 <!-- doc-model parses Markdown once; both renderers below walk that tree, so a
      PDF and a .docx can never disagree. Order: model before its renderers. -->
 <script src="shared/doc-model.js"></script>

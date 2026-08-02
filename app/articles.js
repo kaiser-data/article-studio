@@ -104,15 +104,13 @@ async function archiveArticle(a) {
     file = a._file;
     if (!file) return toast("Could not archive: article has no file yet.", "bad");
   }
-  state.collections = Collections.archive(state.collections || Collections.EMPTY, file);
-  await saveCollections();
+  await sendCollectionOp({ type: "archive", file });
   saveLocal();
   currentId = null;
   renderSidebar();
   closeEditor();
   toastUndo(`Archived “${a.title || "Untitled"}”.`, async () => {
-    state.collections = Collections.unarchive(state.collections, file);
-    await saveCollections();
+    await sendCollectionOp({ type: "unarchive", file });
     saveLocal();
     renderSidebar();
     toast("Restored.", "good");
@@ -121,12 +119,18 @@ async function archiveArticle(a) {
 
 async function destroyArticle(a) {
   const name = a.title || "Untitled";
-  if (!confirm(`Permanently delete “${name}”?\n\nThis removes ${a._file || "its file"} from disk. There are no backups.`)) return;
+  // Say what actually goes: a foldered article takes its images with it.
+  const target = a._file && ArticlePath.isFoldered(a._file)
+    ? `the folder articles/${ArticlePath.articleDir(a._file)}/ and everything in it (draft, images, sources)`
+    : (a._file || "its file");
+  if (!confirm(`Permanently delete “${name}”?\n\nThis removes ${target} from disk. There are no backups.`)) return;
   deleteArticleFile(a);
+  const gone = a._file;
   state.articles = state.articles.filter(x => x.id !== a.id);
-  state.collections = Collections.prune(state.collections || Collections.EMPTY,
-    state.articles.map(x => x._file).filter(Boolean));
-  await saveCollections();
+  // "forget this one file" rather than prune-to-known: a prune computed from a
+  // stale article list would drop collection entries for articles another tab
+  // just created.
+  if (gone) await sendCollectionOp({ type: "forget", file: gone });
   currentId = null;
   saveLocal();
   renderSidebar();
@@ -201,7 +205,8 @@ async function resolveConflict(mode) {
         fresh = parseArticle(data.text, a.id);
         mtime = data.mtime;
       } else {
-        const fh = await dirHandle.getFileHandle(a._file);
+        const fh = await fileHandleFor(a._file);
+        if (!fh) throw new Error("File not found in the connected folder.");
         const file = await fh.getFile();
         fresh = parseArticle(await file.text(), a.id);
         mtime = file.lastModified;

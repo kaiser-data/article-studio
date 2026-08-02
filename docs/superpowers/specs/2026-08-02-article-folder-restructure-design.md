@@ -211,3 +211,46 @@ and silently skips anything not listed.
 
 Steps 2 and 3 are inert — they add tested code that nothing calls yet, so the risky
 moment is step 4 alone.
+
+---
+
+## Implementation record (2026-08-02)
+
+Built and migrated the same day, on branch `feat/per-article-folders`. Seven commits,
+224 checks passing (up from 188).
+
+### What the build changed from this design
+
+1. **A `forget` op was added.** The plan said `destroyArticle` should send `unarchive`.
+   Wrong: that only clears archive membership, leaving a permanently deleted file in
+   every *named* collection. `forget` drops it from all of them, and unlike the old
+   `prune(known)` it merges correctly — a prune computed from a stale article list would
+   delete entries for articles another tab just created.
+2. **`resolveImageSrc` needed the article passed in.** It had no article in scope, and
+   `im.path` is only meaningful relative to one.
+3. **Image uploads key off `ArticlePath.articleDir(a._file)`, not `slugify(a.title)`.**
+   A title edited after creation would otherwise write images into a folder nothing reads.
+4. **`fileHandleFor` was added.** The File System Access API takes one name per call, so
+   `getFileHandle`/`removeEntry` could not see into a folder at all.
+5. **Delete now removes the article's folder**, images included, guarded to
+   `articles/<slug>/` — never `articles/` itself. The confirm dialog says so.
+6. **A shadowed local was found.** `handleAgentRun` had a local `articlePath` hiding the
+   module-level function of the same name; a later read in that handler was already
+   resolving to the function.
+7. **The main PUT path never created the folder** — only the agent-run path did. Found by
+   probing the live server after migration, not by any test.
+
+### Verified
+
+- Traversal: 7/7 payloads blocked, no content leak, legitimate nested and flat paths pass.
+- Migration: 10 drafts moved **byte-identical**, 5 images placed with their articles,
+  1 orphan left untouched, `index.json` rewritten, full backup retained.
+- Live server: lists 10 foldered articles, serves images from their new locations (HTTP
+  200), full create → upload → delete cycle works.
+
+### Not verified — needs a browser
+
+The Chrome automation was unavailable at cutover. Unverified in a real browser: the
+Images tab rendering, and a clean console on load. The client computes
+`articles/cognee-hackathon/images/cognost-loop.png`, which is confirmed to serve, so this
+is expected to work — but it has not been *seen* working.

@@ -65,6 +65,17 @@
     return next;
   }
 
+  /* Drops one file from every collection. Same shape as prune(), but keyed on
+     the file that went away rather than on the set that remains — which is
+     what a delete knows, and what merges correctly as an operation. */
+  function forget(idx, file) {
+    const next = clone(idx);
+    next.collections = next.collections
+      .map(c => ({ id: c.id, label: c.label, items: c.items.filter(f => f !== file) }))
+      .filter(c => c.id !== ARCHIVE_ID || c.items.length);
+    return next;
+  }
+
   const archive   = (idx, file) => addTo(idx, ARCHIVE_ID, file, "Archive");
   const unarchive = (idx, file) => removeFrom(idx, ARCHIVE_ID, file);
   const isArchived = (idx, file) => membership(idx, file).indexOf(ARCHIVE_ID) !== -1;
@@ -88,6 +99,24 @@
 
   const userCollections = idx => idx.collections.filter(c => c.id !== ARCHIVE_ID);
 
+  /* An operation, not a document. Sending "archive this file" instead of the
+     whole index lets the writer apply it to whatever is currently on disk, so
+     a client working from a stale copy cannot revert someone else's change.
+     Unknown ops return the index untouched rather than throwing — a caller
+     that cannot understand an op must not be able to destroy the index. */
+  function applyOp(idx, op) {
+    if (!op || typeof op !== "object" || typeof op.file !== "string" || !op.file) return idx;
+    if (op.type === "archive") return archive(idx, op.file);
+    if (op.type === "unarchive") return unarchive(idx, op.file);
+    // A permanently deleted file must leave every collection, not just the
+    // archive, or its name lingers in named collections forever.
+    if (op.type === "forget") return forget(idx, op.file);
+    if (typeof op.collectionId !== "string" || !op.collectionId) return idx;
+    if (op.type === "addTo") return addTo(idx, op.collectionId, op.file, op.label);
+    if (op.type === "removeFrom") return removeFrom(idx, op.collectionId, op.file);
+    return idx;
+  }
+
   return { parse, archive, unarchive, isArchived, membership, prune, userCollections,
-           addTo, removeFrom, ARCHIVE_ID, VERSION, EMPTY };
+           addTo, removeFrom, applyOp, forget, ARCHIVE_ID, VERSION, EMPTY };
 });

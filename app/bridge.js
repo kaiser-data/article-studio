@@ -101,20 +101,40 @@ function savePeople() { saveLocal(); writePeopleFile(); }
    front-matter so the two can't disagree.
    Note this is an object sidecar: server.js coerces sidecar JSON to arrays
    unless the name is in OBJECT_SIDECARS. */
-async function saveCollections() {
-  const idx = state.collections || Collections.EMPTY;
+/* Sends the OPERATION, not the document. The backend re-reads index.json and
+   applies the op there, so a stale tab can no longer revert another tab's
+   change — the bug that silently re-archived a restored article on
+   2026-08-02. The folder-picker path has no server to merge in, so it
+   re-reads the file immediately before writing, closing the same window for
+   everything but genuinely simultaneous writes. */
+async function sendCollectionOp(op) {
   if (backendBridge) {
-    try { await apiJson("/api/meta/index.json", { method: "PUT", body: JSON.stringify({ value: idx }) }); }
-    catch (e) { toast("Save collections failed: " + e.message, "bad"); }
-    return;
+    try {
+      const data = await apiJson("/api/meta/index.json/op", {
+        method: "POST", body: JSON.stringify({ op })
+      });
+      if (data && data.value) state.collections = Collections.parse(data.value);
+      return true;
+    } catch (e) { toast("Save collections failed: " + e.message, "bad"); return false; }
   }
-  if (!dirHandle) return;
+  if (!dirHandle) {
+    state.collections = Collections.applyOp(state.collections || Collections.EMPTY, op);
+    return true;
+  }
   try {
+    let onDisk = Collections.EMPTY;
+    try {
+      const fh = await dirHandle.getFileHandle("index.json");
+      onDisk = Collections.parse(await (await fh.getFile()).text());
+    } catch (e) { /* no file yet — start from empty */ }
+    const next = Collections.applyOp(onDisk, op);
     const fh = await dirHandle.getFileHandle("index.json", { create: true });
     const w = await fh.createWritable();
-    await w.write(JSON.stringify(idx, null, 2));
+    await w.write(JSON.stringify(next, null, 2));
     await w.close();
-  } catch (e) { toast("Could not save collections.", "bad"); }
+    state.collections = next;
+    return true;
+  } catch (e) { toast("Could not save collections.", "bad"); return false; }
 }
 async function loadCollectionsFile() {
   if (backendBridge) return;                       // arrives with /api/articles
@@ -272,7 +292,16 @@ function mergeImportedArticles(found, opts = {}, sourceLabel = "folder") {
 }
 
 async function writeArticleFile(a, { force = false } = {}) {
-  const fname = a._file || (slugify(a.title) + ".md");
+  /* A tab open from before the folder migration still holds a flat _file in
+     localStorage, and writing it back re-creates articles/<slug>.md beside the
+     real folder — an older duplicate that then shows up twice in the sidebar.
+     Observed 2026-08-02. Upgrading the path on write means the stale tab
+     saves into the right place instead of forking the article. */
+  if (a._file && !ArticlePath.isFoldered(a._file)) {
+    a._file = ArticlePath.draftPath(a._file.replace(/\.md$/, ""));
+    a._mtime = 0;                    // different file — the old mtime is meaningless
+  }
+  const fname = a._file || ArticlePath.draftPath(slugify(a.title));
   a._file = fname;
   if (backendBridge) {
     try {
@@ -325,7 +354,28 @@ async function deleteArticleFile(a) {
     return;
   }
   if (!dirHandle || !a._file) return;
-  try { await dirHandle.removeEntry(a._file); } catch (e) {}
+  // A foldered article owns its folder, so the folder goes — images and all.
+  // A flat one is still just a file.
+  try {
+    if (ArticlePath.isFoldered(a._file)) {
+      await dirHandle.removeEntry(ArticlePath.articleDir(a._file), { recursive: true });
+    } else {
+      await dirHandle.removeEntry(a._file);
+    }
+  } catch (e) {}
+}
+
+/* The File System Access API takes one name per call, not a path, so a
+   nested "<slug>/article.md" has to be walked. Returns null rather than
+   throwing when any segment is missing — callers treat that as "not there". */
+async function fileHandleFor(relPath, opts) {
+  if (!dirHandle || !relPath) return null;
+  const parts = String(relPath).split("/");
+  let dir = dirHandle;
+  try {
+    for (const seg of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(seg, opts);
+    return await dir.getFileHandle(parts[parts.length - 1], opts);
+  } catch (e) { return null; }
 }
 
 async function writeImageFile(slug, blob, name) {
@@ -341,10 +391,18 @@ async function writeImageFile(slug, blob, name) {
       return data.path;
     } catch (e) { toast("Image save failed: " + e.message, "bad"); return null; }
   }
-  if (!imagesDirHandle) return null;
+  if (!dirHandle && !imagesDirHandle) return null;
   const safe = slug + "-" + Date.now().toString(36) + "-" + (name || "image").replace(/[^\w.\-]/g, "_");
   try {
-    const fh = await imagesDirHandle.getFileHandle(safe, { create: true });
+    // Per-article images/ folder, created on first use. Falls back to the old
+    // shared handle only if the folder cannot be opened.
+    let base = imagesDirHandle;
+    if (dirHandle && slug) {
+      const folder = await dirHandle.getDirectoryHandle(slug, { create: true });
+      base = await folder.getDirectoryHandle("images", { create: true });
+    }
+    if (!base) return null;
+    const fh = await base.getFileHandle(safe, { create: true });
     const w = await fh.createWritable();
     await w.write(blob);
     await w.close();
@@ -352,16 +410,25 @@ async function writeImageFile(slug, blob, name) {
   } catch (e) { toast("Image save failed: " + e.message, "bad"); return null; }
 }
 
-async function resolveImageSrc(im) {
+// Takes the article because im.path ("images/<name>") is relative to the
+// article's folder, so only the base it resolves against is known here.
+async function resolveImageSrc(im, a) {
   if (im.dataUrl) return im.dataUrl;                 // legacy inline images
   const key = cacheKey(im);
   if (key && urlCache.has(key)) return urlCache.get(key);   // reuse — no leak
   let blob = null;
   if (im.path && backendBridge) {
-    return "articles/" + im.path;
-  } else if (im.path && imagesDirHandle) {
+    // Pre-migration articles have a flat _file and their images still live in
+    // articles/images/, so assetPath resolves both layouts correctly.
+    return "articles/" + (a && a._file ? ArticlePath.assetPath(a._file, im.path) : im.path);
+  } else if (im.path && dirHandle) {
     try {
-      const fh = await imagesDirHandle.getFileHandle(im.path.split("/").pop());
+      const folder = a && a._file ? ArticlePath.articleDir(a._file) : null;
+      const base = folder
+        ? await (await dirHandle.getDirectoryHandle(folder)).getDirectoryHandle("images")
+        : imagesDirHandle;
+      if (!base) return null;
+      const fh = await base.getFileHandle(im.path.split("/").pop());
       blob = await fh.getFile();
     } catch (e) { return null; }
   } else if (im.idbKey) {

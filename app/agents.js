@@ -450,14 +450,16 @@ async function renderImages(body, a) {
     <div class="dropzone" id="dropzone">
       <div style="font-size:22px;margin-bottom:6px">🖼️</div>
       Drag images here or <b>click to pick</b>.<br/>
-      ${bridgeConnected() ? `Saved into <code>articles/images/</code> via ${backendBridge ? "backend" : "folder"}.` : "Stored locally — connect the backend or a folder to save real files."}
+      ${bridgeConnected()
+          ? `Saved into <code>articles/${esc(ArticlePath.articleDir(a._file || ""))}/images/</code> via ${backendBridge ? "backend" : "folder"} — this article's own folder.`
+          : "Stored locally — connect the backend or a folder to save real files."}
     </div>
     <input type="file" id="imgInput" accept="image/*" multiple style="display:none" />
     <div class="img-grid" id="imgGrid"></div>`;
   const grid = $("#imgGrid");
   for (const im of (a.images || [])) {
     if (!im.people) im.people = [];
-    const src = await resolveImageSrc(im);
+    const src = await resolveImageSrc(im, a);
     const cell = document.createElement("div");
     cell.className = "img-cell";
     const people = state.people || [];
@@ -507,7 +509,9 @@ function wireImages() {
 }
 async function handleFiles(files) {
   const a = current(); if (!a) return;
-  const slug = slugify(a.title);
+  // The article's actual folder, not slugify(title) — a title edited after the
+  // file was created would otherwise send images to a folder nothing reads.
+  const slug = a._file ? ArticlePath.articleDir(a._file) : slugify(a.title);
   let savedBytes = 0;
   for (const file of files) {
     if (!file.type.startsWith("image/")) continue;

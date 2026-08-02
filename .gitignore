@@ -10,8 +10,13 @@ articles/images/*
 !articles/images/.gitkeep
 
 # Personal content stays local — public repo is code only.
-# Your article drafts (keep only the welcome sample as documentation):
+# Your article drafts (keep only the welcome sample as documentation).
+# Articles live in per-article folders now — articles/<slug>/article.md plus
+# its images/ and sources/ — so the whole folder is ignored, not just the .md.
+# The bare *.md rule stays for anything not yet migrated.
 articles/*.md
+articles/*/
+!articles/welcome-linkedin-post/
 !articles/welcome-linkedin-post.md
 # Your people directory (real contacts) and hashtag sets:
 articles/people.json
@@ -28,3 +33,6 @@ graphify-out/
 
 # Generated paste-ready exports (regenerate with scripts/measure-post.js)
 exports/
+
+# Migration backups (your drafts — local only, never commit)
+articles-backup-*/
