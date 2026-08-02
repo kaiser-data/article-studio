@@ -6,6 +6,7 @@ const path = require("path");
 const { spawn, spawnSync } = require("child_process");
 const FM = require("./shared/frontmatter.js");   // single source of truth for article <-> Markdown
 const Collections = require("./shared/collections.js");   // collection ops applied server-side
+const ArticlePath = require("./shared/article-path.js");  // layout + traversal defence
 
 const ROOT = __dirname;
 const ARTICLES_DIR = path.join(ROOT, "articles");
@@ -161,11 +162,14 @@ async function handleRun(req, res) {
 
   const article = payload.article || {};
   const prompt = payload.prompt || "";
-  const fileName = safeArticleFile(article.file || article._file || `${FM.slugify(article.title)}.md`);
-  const articlePath = path.join(ARTICLES_DIR, fileName);
+  const fileName = safeArticleFile(
+    article.file || article._file || ArticlePath.draftPath(FM.slugify(article.title)));
+  // Named articleFullPath, not articlePath: the old local shadowed the
+  // module-level articlePath() function, which matters now that paths nest.
+  const articleFullPath = path.join(ARTICLES_DIR, fileName);
 
-  fs.mkdirSync(ARTICLES_DIR, { recursive: true });
-  fs.writeFileSync(articlePath, FM.toFrontmatter({ ...article, file: fileName }), "utf8");
+  fs.mkdirSync(path.dirname(articleFullPath), { recursive: true });
+  fs.writeFileSync(articleFullPath, FM.toFrontmatter({ ...article, file: fileName }), "utf8");
 
   // The author's voice guide (articles/voice.md), if present, is prepended so
   // polishing keeps their style instead of flattening it.
@@ -189,7 +193,7 @@ async function handleRun(req, res) {
   ].join("\n");
 
   const run = await runEngine(engineKey, fullPrompt);
-  const updated = FM.parseFrontmatter(fs.readFileSync(articlePath, "utf8"), article.id);
+  const updated = FM.parseFrontmatter(fs.readFileSync(articleFullPath, "utf8"), article.id);
   updated._file = fileName;
 
   sendJson(res, 200, {
@@ -208,12 +212,22 @@ async function handleRun(req, res) {
 async function handleListArticles(req, res) {
   fs.mkdirSync(ARTICLES_DIR, { recursive: true });
   fs.mkdirSync(path.join(ARTICLES_DIR, "images"), { recursive: true });
-  const names = fs.readdirSync(ARTICLES_DIR)
-    .filter(name => {
-      const lower = name.toLowerCase();
-      return lower.endsWith(".md") && lower !== "readme.md" && lower !== "voice.md";
-    })
-    .sort((a, b) => a.localeCompare(b));
+  /* One level down: articles/<slug>/article.md. Top-level .md files are still
+     listed so a half-migrated tree, or an article dropped in by hand, is never
+     invisible in the sidebar. */
+  const names = [];
+  for (const entry of fs.readdirSync(ARTICLES_DIR, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (entry.name === "images") continue;
+      if (fs.existsSync(path.join(ARTICLES_DIR, entry.name, ArticlePath.DRAFT))) {
+        names.push(`${entry.name}/${ArticlePath.DRAFT}`);
+      }
+      continue;
+    }
+    const lower = entry.name.toLowerCase();
+    if (lower.endsWith(".md") && lower !== "readme.md" && lower !== "voice.md") names.push(entry.name);
+  }
+  names.sort((a, b) => a.localeCompare(b));
   const articles = names.map(file => {
     const full = articlePath(file);
     const stat = fs.statSync(full);
@@ -289,7 +303,13 @@ async function handleMetaFile(req, res, url) {
 }
 
 async function handleImageUpload(req, res, url) {
-  const imagesDir = path.join(ARTICLES_DIR, "images");
+  // Images belong to their article now. The slug is the folder name; a request
+  // without a usable one falls back to the shared pile rather than failing an
+  // upload and losing the file the user just dropped.
+  const folder = ArticlePath.safeRelPath(url.searchParams.get("slug") || "");
+  const imagesDir = folder && folder.indexOf("/") === -1
+    ? path.join(ARTICLES_DIR, folder, "images")
+    : path.join(ARTICLES_DIR, "images");
   fs.mkdirSync(imagesDir, { recursive: true });
   const slug = (url.searchParams.get("slug") || "article").replace(/[^\w.\-]/g, "-").slice(0, 80) || "article";
   const original = (url.searchParams.get("name") || "image").replace(/[^\w.\-]/g, "_");
@@ -473,10 +493,17 @@ function readBuffer(req, maxBytes) {
   });
 }
 
+/* Was path.basename(), which was safe only because the layout was flat — under
+   folders it would silently collapse "slug/article.md" to "article.md" and
+   open the wrong file. ArticlePath.safeRelPath rejects rather than sanitises;
+   test/article-path.test.js covers the traversal payloads. */
 function safeArticleFile(name) {
-  const base = path.basename(name || "untitled.md");
-  const clean = base.replace(/[^\w.\-]/g, "-");
-  return clean.endsWith(".md") ? clean : `${clean}.md`;
+  const rel = ArticlePath.safeRelPath(name || "untitled.md");
+  if (!rel) throw new Error("Invalid article path.");
+  const parts = rel.split("/").map(p => p.replace(/[^\w.\-]/g, "-"));
+  const last = parts[parts.length - 1];
+  if (!last.endsWith(".md")) parts[parts.length - 1] = `${last}.md`;
+  return parts.join("/");
 }
 
 function articlePath(fileName) {
