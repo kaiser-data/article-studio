@@ -172,7 +172,10 @@ async function commitSave(opts = {}) {
   if (bridgeConnected()) {
     const r = await writeArticleFile(a, opts);
     if (r === "conflict") { markSaved(true); return; }   // banner shown; edits kept locally
-    if (r === true) a._dirty = false;
+    if (r === true) {
+      a._dirty = false;
+      saveLocal();           // persist the clean flag and the write's new mtime
+    }
   } else {
     a._dirty = false;
   }
@@ -219,4 +222,3 @@ async function resolveConflict(mode) {
   renderConflict();
   openEditor();
 }
-
