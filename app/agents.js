@@ -450,7 +450,9 @@ async function renderImages(body, a) {
     <div class="dropzone" id="dropzone">
       <div style="font-size:22px;margin-bottom:6px">🖼️</div>
       Drag images here or <b>click to pick</b>.<br/>
-      ${bridgeConnected() ? `Saved into <code>articles/images/</code> via ${backendBridge ? "backend" : "folder"}.` : "Stored locally — connect the backend or a folder to save real files."}
+      ${bridgeConnected()
+          ? `Saved into <code>articles/${esc(ArticlePath.articleDir(a._file || ""))}/images/</code> via ${backendBridge ? "backend" : "folder"} — this article's own folder.`
+          : "Stored locally — connect the backend or a folder to save real files."}
     </div>
     <input type="file" id="imgInput" accept="image/*" multiple style="display:none" />
     <div class="img-grid" id="imgGrid"></div>`;

@@ -198,8 +198,8 @@ function renderMeta(a) {
     ${renderTagsets(a)}
     ${renderVariants(a)}
     <div class="meta-field">
-      <label>File</label>
-      <input value="${esc(a._file || (slugify(a.title)+'.md (on save)'))}" readonly aria-label="File name" style="color:var(--text-dim)" />
+      <label>Folder</label>
+      <input value="${esc(a._file ? "articles/" + a._file : ArticlePath.draftPath(slugify(a.title)) + " (on save)")}" readonly aria-label="File path" style="color:var(--text-dim)" />
     </div>
     <div class="meta-field">
       <label>Timeline</label>

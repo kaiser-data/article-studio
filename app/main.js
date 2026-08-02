@@ -108,12 +108,12 @@ function showHelp() {
     <p>This app, Codex, Claude Code, and Grok Build can share the same files.</p>
     <ol style="font-size:13px;color:var(--text-dim);line-height:1.7;padding-left:18px">
       <li>Click <b>🔗 Connect articles folder</b> (or start with <code>serve.command</code> for the backend).</li>
-      <li>Every article is saved as a <kbd>.md</kbd> file with YAML front-matter (title, platform, status, tags, images).</li>
+      <li>Every article gets its own folder — <kbd>articles/&lt;slug&gt;/article.md</kbd> for the draft, with <kbd>images/</kbd> alongside it. The draft is Markdown with YAML front-matter (title, platform, status, tags, images).</li>
       <li>Use the <b>Agents</b> tab (right panel) to pick <b>Codex</b>, <b>Claude Code</b>, or <b>Grok Build</b>, then polish, rewrite hooks, or generate alt text. Run directly or copy the prompt.</li>
       <li>Hit <b>↻ Reload</b> to pull agent edits into the app.</li>
       <li>The <b>◫ Preview</b> rail always shows exactly what you'll paste — Unicode for LinkedIn, clean Markdown for Medium. Toggle it with <kbd>⌘.</kbd></li>
     </ol>
-    <p style="margin-top:14px;font-size:12px">Copy from the rail, or hit <b>⤴ Publish…</b> for every format plus the first-comment block and <kbd>.ics</kbd> download.</p>
+    <p style="margin-top:14px;font-size:12px">Copy from the rail, or hit <b>⤴ Export</b> for every platform format, the first-comment block, the <kbd>.ics</kbd> file — and a <b>PDF</b> or editable <b>Word</b> copy to send someone before you publish.</p>
     <div class="row"><button class="btn primary" onclick="document.getElementById('menuModal').classList.remove('show')">Got it</button></div>`;
   m.querySelector(".btn.primary").onclick = closeMenu;
 }
