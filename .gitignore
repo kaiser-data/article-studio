@@ -28,3 +28,6 @@ graphify-out/
 
 # Generated paste-ready exports (regenerate with scripts/measure-post.js)
 exports/
+
+# Migration backups (your drafts — local only, never commit)
+articles-backup-*/
