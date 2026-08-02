@@ -461,6 +461,11 @@
   .export-out:focus { outline: none; border-color: var(--accent); }
   .export-out.sm { min-height: 90px; margin-top: 4px; font-size: 12.5px; }
   .export-sub { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-dim2); font-weight: 700; margin: 12px 0 2px; }
+  /* Review artefacts sit below a rule so they read as a separate action from
+     the platform tabs above — they are not scoped to the selected platform. */
+  .export-share { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .export-share .row { gap: 8px; margin-top: 6px; justify-content: stretch; }
+  .export-share .btn { flex: 1 1 0; min-width: 0; justify-content: center; }
 
   /* template picker */
   .tpl-modal { width: 640px; max-width: 96vw; }

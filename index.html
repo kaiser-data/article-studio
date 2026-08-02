@@ -108,7 +108,7 @@
               <span class="rail-title" id="railPlatform">Preview</span>
               <span class="grow"></span>
               <button class="btn primary sm" id="railCopy" title="Copy the exact text to paste">⧉ Copy</button>
-              <button class="btn ghost sm" id="railPublish" title="Format options + first comment + .ics" aria-label="Publish options">⤴</button>
+              <button class="btn ghost sm" id="railPublish" title="Other formats, first comment, PDF and Word copies" aria-label="Export and share options">⤴ Export</button>
             </div>
             <!-- no `md` class: the rail renders platform-ready text, not markdown
                  HTML, and `.md pre` would re-box it. -->
@@ -203,11 +203,17 @@
     <div id="exportExtra"></div>
     <div class="row" style="margin-top:12px">
       <button class="btn ghost" id="exportDownload" style="display:none">⬇ Download .ics</button>
-      <!-- Review artefacts: shown for every format on purpose. Sending a draft
-           to a friend is orthogonal to which platform it will be posted on. -->
-      <button class="btn ghost" id="exportPdf" title="Print to PDF — a read-only copy that looks finished">🖨 PDF</button>
-      <button class="btn ghost" id="exportDocx" title="Download a Word document your reader can edit and send back">⬇ Word .docx</button>
       <button class="btn primary" id="exportCopy">⧉ Copy to clipboard</button>
+    </div>
+    <!-- Review artefacts, in their own row on purpose: they are NOT scoped to
+         the platform tabs above. Sending a draft to a friend is orthogonal to
+         where it will eventually be posted. -->
+    <div class="export-share">
+      <div class="export-sub">Send a copy to someone — PDF to read, Word to edit</div>
+      <div class="row">
+        <button class="btn ghost" id="exportPdf" title="Opens the print dialog — choose “Save as PDF”">🖨 Save as PDF</button>
+        <button class="btn ghost" id="exportDocx" title="Downloads a .docx they can edit in Word, Pages or Google Docs">⬇ Word .docx</button>
+      </div>
     </div>
   </div>
 </div>

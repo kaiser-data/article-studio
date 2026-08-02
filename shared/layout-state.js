@@ -34,10 +34,16 @@
     sideTab: "focus"
   });
 
+  /* railPct is the PREVIEW column's share of the editor row, so its upper
+     bound is what stops the writing column shrinking. 70% left the writing
+     side stuck at 30% — too wide when you want to read the styled preview and
+     only glance at the Markdown. 85% lets the writing column become a narrow
+     strip while staying wide enough to grab the drag handle back.
+     Use the rail toggle (⌘.) to hide the preview entirely. */
   const LIMITS = Object.freeze({
     sidebarW: [220, 420],
     inspectorW: [280, 520],
-    railPct: [20, 70]
+    railPct: [15, 85]
   });
 
   /* Below each width that panel cannot earn its space. The sidebar is the
