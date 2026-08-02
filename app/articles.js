@@ -119,7 +119,11 @@ async function archiveArticle(a) {
 
 async function destroyArticle(a) {
   const name = a.title || "Untitled";
-  if (!confirm(`Permanently delete “${name}”?\n\nThis removes ${a._file || "its file"} from disk. There are no backups.`)) return;
+  // Say what actually goes: a foldered article takes its images with it.
+  const target = a._file && ArticlePath.isFoldered(a._file)
+    ? `the folder articles/${ArticlePath.articleDir(a._file)}/ and everything in it (draft, images, sources)`
+    : (a._file || "its file");
+  if (!confirm(`Permanently delete “${name}”?\n\nThis removes ${target} from disk. There are no backups.`)) return;
   deleteArticleFile(a);
   const gone = a._file;
   state.articles = state.articles.filter(x => x.id !== a.id);
@@ -201,7 +205,8 @@ async function resolveConflict(mode) {
         fresh = parseArticle(data.text, a.id);
         mtime = data.mtime;
       } else {
-        const fh = await dirHandle.getFileHandle(a._file);
+        const fh = await fileHandleFor(a._file);
+        if (!fh) throw new Error("File not found in the connected folder.");
         const file = await fh.getFile();
         fresh = parseArticle(await file.text(), a.id);
         mtime = file.lastModified;

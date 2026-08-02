@@ -457,7 +457,7 @@ async function renderImages(body, a) {
   const grid = $("#imgGrid");
   for (const im of (a.images || [])) {
     if (!im.people) im.people = [];
-    const src = await resolveImageSrc(im);
+    const src = await resolveImageSrc(im, a);
     const cell = document.createElement("div");
     cell.className = "img-cell";
     const people = state.people || [];
@@ -507,7 +507,9 @@ function wireImages() {
 }
 async function handleFiles(files) {
   const a = current(); if (!a) return;
-  const slug = slugify(a.title);
+  // The article's actual folder, not slugify(title) — a title edited after the
+  // file was created would otherwise send images to a folder nothing reads.
+  const slug = a._file ? ArticlePath.articleDir(a._file) : slugify(a.title);
   let savedBytes = 0;
   for (const file of files) {
     if (!file.type.startsWith("image/")) continue;

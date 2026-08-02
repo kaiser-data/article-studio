@@ -76,4 +76,37 @@ check("safeRelPath caps the depth", () => {
   assert.strictEqual(P.safeRelPath("a/b/c/d/e.md"), null);
 });
 
+/* The server deletes an article's whole folder. That is a recursive delete, so
+   the guard deciding WHICH directory qualifies is reproduced here exactly as
+   server.js applies it. It must accept only articles/<slug>/ — never
+   articles/ itself, never a nested directory, never a non-draft file. */
+const path = require("path");
+const ARTICLES_DIR = "/repo/articles";
+function folderToRemove(full) {
+  const parent = path.dirname(full);
+  if (path.basename(full) === P.DRAFT &&
+      path.dirname(parent) === ARTICLES_DIR &&
+      parent !== ARTICLES_DIR) return parent;
+  return null;
+}
+
+check("delete removes the article's own folder", () => {
+  assert.strictEqual(folderToRemove("/repo/articles/slug/article.md"), "/repo/articles/slug");
+});
+
+check("delete NEVER removes articles/ itself", () => {
+  assert.strictEqual(folderToRemove("/repo/articles/article.md"), null);
+  assert.strictEqual(folderToRemove("/repo/articles/welcome.md"), null);
+});
+
+check("delete does not remove a folder for a non-draft file", () => {
+  assert.strictEqual(folderToRemove("/repo/articles/slug/images/a.png"), null);
+  assert.strictEqual(folderToRemove("/repo/articles/slug/notes.md"), null);
+});
+
+check("delete does not reach outside articles/", () => {
+  assert.strictEqual(folderToRemove("/repo/article.md"), null);
+  assert.strictEqual(folderToRemove("/repo/other/slug/article.md"), null);
+});
+
 console.log(`\n${passed} checks passed.\n`);

@@ -254,7 +254,9 @@ async function handleArticleFile(req, res, url) {
   }
   if (req.method === "PUT") {
     const payload = await readJson(req);
-    fs.mkdirSync(ARTICLES_DIR, { recursive: true });
+    // dirname, not ARTICLES_DIR: a new foldered article needs its own folder
+    // created before the first write. `full` is already containment-checked.
+    fs.mkdirSync(path.dirname(full), { recursive: true });
     if (!payload.force && payload.mtime && fs.existsSync(full)) {
       const stat = fs.statSync(full);
       if (stat.mtimeMs > Number(payload.mtime) + 500) {
@@ -267,6 +269,17 @@ async function handleArticleFile(req, res, url) {
   }
   if (req.method === "DELETE") {
     try { fs.unlinkSync(full); } catch (e) {}
+    /* A foldered article owns its folder, so its images and sources go with
+       it — otherwise deleting leaves an orphan directory behind forever.
+       Only ever the article's own folder: `full` has already passed
+       articlePath()'s containment check, and the parent is compared against
+       ARTICLES_DIR again here rather than trusted. */
+    const parent = path.dirname(full);
+    if (path.basename(full) === ArticlePath.DRAFT &&
+        path.dirname(parent) === ARTICLES_DIR &&
+        parent !== ARTICLES_DIR) {
+      try { fs.rmSync(parent, { recursive: true, force: true }); } catch (e) {}
+    }
     return sendJson(res, 200, { ok: true });
   }
   return sendText(res, 405, "Method not allowed");
