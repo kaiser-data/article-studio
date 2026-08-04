@@ -199,4 +199,21 @@ check("a very long headline does not overflow the canvas width", () => {
   for (const x of xs) assert.ok(x <= FORMATS.linkedin.w, `text anchored off-canvas at x=${x}`);
 });
 
+console.log("collage faces:");
+
+const F = require("../scripts/collage/faces.js");
+
+check("the cache sits next to the photo it describes", () => {
+  // The sidecar has to travel with the article folder, so it is a sibling of the image
+  // rather than a file in some central cache directory.
+  const p = F.cachePath("/tmp/nacht/images/gruppe.jpg");
+  assert.strictEqual(p, "/tmp/nacht/images/gruppe.jpg.faces.json");
+});
+
+check("detection on a missing file yields null, never a throw", () => {
+  // A render must survive a machine without Vision, so every failure path returns null
+  // and the caller falls back to the old behaviour.
+  assert.strictEqual(F.detect("/tmp/does-not-exist-4711.jpg"), null);
+});
+
 console.log(`\n${passed} checks passed.`);

@@ -43,3 +43,7 @@ articles-backup-*/
 docs/drafts/
 CHECKLIST-*.md
 HANDOFF-articles.md
+
+# Compiled face detector and its per-image cache (rebuilt on demand, machine-specific).
+scripts/collage/.bin/
+*.faces.json
