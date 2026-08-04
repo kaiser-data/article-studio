@@ -139,7 +139,7 @@ function main() {
 
     const dropped = spec.photos.length - plan.photos.length;
     const notes = [
-      `${plan.photos.length} Foto${plan.photos.length === 1 ? "" : "s"}`,
+      `${plan.photos.length} Foto${plan.photos.length === 1 ? "" : "s"} · ${plan.composition}`,
       plan.awardMode === "grid" ? "Sieger 2-spaltig" : "Sieger 1-spaltig",
     ];
     if (dropped > 0) notes.push(`${dropped} Foto ausgelassen (kein Platz in ${format.w}×${format.h})`);

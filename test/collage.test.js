@@ -120,18 +120,33 @@ for (const key of Object.keys(FORMATS)) {
     const plan = Layout.solve(spec(), format, LOGO_ASPECT);
     assert.ok(plan, "solver returned no plan");
 
-    const used = plan.header.height + plan.awards.height + plan.footer.height +
-      plan.heights.reduce((a, b) => a + b, 0);
-    const blocks = 2 + plan.photos.length;
+    const used = plan.header.height + plan.awards.height + plan.footer.height + plan.area.height;
+    const blocks = 3 + (plan.awards.height ? 1 : 0);
     const total = used + plan.gap * (blocks - 1) + plan.leftover + plan.m.margin * 2;
-    assert.ok(total <= format.h,
-      `layout needs ${total}px of ${format.h}px`);
+    assert.ok(total <= format.h, `layout needs ${total}px of ${format.h}px`);
   });
 
-  check(`${key}: photos never collapse into strips`, () => {
+  check(`${key}: no tile collapses into a strip`, () => {
     const plan = Layout.solve(spec(), format, LOGO_ASPECT);
-    for (const h of plan.heights) {
-      assert.ok(h >= plan.contentW / 2.25, `photo is ${h}px tall — too thin to read`);
+    for (const t of plan.tiles) {
+      assert.ok(t.h >= t.w / 2.9, `tile is ${t.w}x${t.h} — too thin to read`);
+      assert.ok(t.w >= plan.contentW * 0.26, `tile is only ${t.w}px wide`);
+    }
+  });
+
+  check(`${key}: tiles stay inside the photo block and do not overlap`, () => {
+    const plan = Layout.solve(spec(), format, LOGO_ASPECT);
+    for (const t of plan.tiles) {
+      assert.ok(t.x >= plan.m.margin - 1, `tile left of the margin: ${t.x}`);
+      assert.ok(t.x + t.w <= format.w - plan.m.margin + 1, `tile past the right margin`);
+      assert.ok(t.y + t.h <= format.h, `tile past the bottom of the canvas`);
+    }
+    for (let i = 0; i < plan.tiles.length; i++) {
+      for (let j = i + 1; j < plan.tiles.length; j++) {
+        const a = plan.tiles[i], b = plan.tiles[j];
+        const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
+        assert.ok(apart, `tiles ${i} and ${j} overlap`);
+      }
     }
   });
 
@@ -155,10 +170,15 @@ for (const key of Object.keys(FORMATS)) {
 
 check("the tighter 4:5 canvas drops to a denser composition than 9:16", () => {
   // This is the whole point of solving: LinkedIn must not inherit WhatsApp's plan.
+  // Two landscapes stack full-width on 9:16 and go side by side on 4:5 — same photos,
+  // different arrangement, which is a richer answer than dropping one.
   const wide = Layout.solve(spec(), FORMATS.whatsapp, LOGO_ASPECT);
   const tall = Layout.solve(spec(), FORMATS.linkedin, LOGO_ASPECT);
-  const denser = tall.photos.length < wide.photos.length || tall.awardMode !== wide.awardMode;
-  assert.ok(denser, "the 4:5 layout must compress relative to 9:16");
+  const denser =
+    tall.photos.length < wide.photos.length ||
+    tall.awardMode !== wide.awardMode ||
+    tall.composition !== wide.composition;
+  assert.ok(denser, `both canvases got ${wide.composition} — 4:5 must compress`);
 });
 
 check("a single-photo night still lays out", () => {
@@ -372,6 +392,51 @@ check("enrich does not mutate the spec it was given", () => {
   const input = nightSpec({ file: "/tmp/gruppe.jpg", people: ["A", "B", "C", "D", "E"] });
   A.enrich(input, { detect: fakeDetect(FACES) });
   assert.strictEqual(input.photos[0].crop, undefined, "the caller's spec was modified");
+});
+
+check("a four-photo night composes rather than stacks", () => {
+  // The whole point of Baustein 2: more photos become an arrangement, not a queue.
+  const many = spec({
+    photos: [
+      { file: LOGO, aspect: 1.6 },
+      { file: LOGO, aspect: 0.72 },
+      { file: LOGO, aspect: 1.5 },
+      { file: LOGO, aspect: 1.4 },
+    ],
+  });
+  const plan = Layout.solve(many, FORMATS.whatsapp, LOGO_ASPECT);
+  assert.ok(plan, "four photos must lay out somehow");
+  const sideBySide = plan.tiles.some((a) =>
+    plan.tiles.some((b) => a !== b && a.y === b.y && a.x !== b.x));
+  assert.ok(sideBySide, `nothing sits side by side — composition was ${plan.composition}`);
+});
+
+check("the hero keeps the largest tile", () => {
+  const many = spec({
+    photos: [
+      { file: LOGO, aspect: 1.6 },
+      { file: LOGO, aspect: 0.72 },
+      { file: LOGO, aspect: 1.5 },
+    ],
+  });
+  const plan = Layout.solve(many, FORMATS.whatsapp, LOGO_ASPECT);
+  const area = (t) => t.w * t.h;
+  const hero = plan.tiles.find((t) => t.photo === 0);
+  for (const t of plan.tiles) {
+    assert.ok(area(hero) >= area(t), `photo ${t.photo} outgrew the hero`);
+  }
+});
+
+check("badges land on the hero only", () => {
+  const many = spec({
+    photos: [
+      { file: LOGO, aspect: 1.6, badges: [{ award: "Beste Rede", x: 40, y: 60 }] },
+      { file: LOGO, aspect: 0.72, badges: [{ award: "Nebensache", x: 40, y: 60 }] },
+    ],
+  });
+  const svg = Layout.render(Layout.solve(many, FORMATS.whatsapp, LOGO_ASPECT));
+  assert.ok(svg.includes("BESTE REDE"), "the hero badge is missing");
+  assert.ok(!svg.includes("NEBENSACHE"), "a badge escaped onto a small tile");
 });
 
 console.log("collage composition:");

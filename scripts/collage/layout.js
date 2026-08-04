@@ -11,9 +11,8 @@
 const { COLORS, FONTS, SCALE } = require("./brand.js");
 const T = require("./text.js");
 const S = require("./svg.js");
+const C = require("./compose.js");
 
-const MIN_PHOTO_RATIO = 2.25; // photo box may not get thinner than contentW : this
-const LOOSE_PHOTO_RATIO = 2.9; // last resort before giving up entirely
 const MAX_STRETCH = 1.18; // a taller-than-natural box crops the sides; keep it mild
 const GAP_MIN = 20;
 const GAP_MAX = 72;
@@ -313,8 +312,8 @@ function buildFooter(spec, m, contentW) {
 
 // ---------------------------------------------------------------- solver
 
-/** Try one composition; return null when the photos would be squeezed below usable. */
-function attempt(spec, format, photos, awardMode, logoAspect, density = 1, minRatio = MIN_PHOTO_RATIO) {
+/** Try one composition at one density; null when it does not belong on this canvas. */
+function attempt(spec, format, entry, awardMode, logoAspect, density) {
   const { w, h } = format;
   const m = metricsFor(w, density);
   const contentW = w - m.margin * 2;
@@ -323,93 +322,114 @@ function attempt(spec, format, photos, awardMode, logoAspect, density = 1, minRa
   const awards = buildAwards(spec, m, contentW, awardMode);
   const footer = buildFooter(spec, m, contentW);
 
-  const blockCount = 2 + photos.length + (awards.height ? 1 : 0); // header, footer, photos, card
+  // Header, photo block, footer, and the award card when there is one.
+  const blockCount = 3 + (awards.height ? 1 : 0);
   const gapCount = blockCount - 1;
   const fixed = header.height + awards.height + footer.height;
-  const natural = photos.reduce((sum, p) => sum + contentW / p.aspect, 0);
 
   const avail = h - m.margin * 2 - fixed - gapCount * GAP_MIN;
   if (avail <= 0) return null;
 
-  // Photos take the space that is left. Growing a box past its natural height crops the
-  // sides, so that is allowed only mildly — a group shot loses people at the edges.
-  const scale = Math.min(MAX_STRETCH, avail / natural);
-  const heights = photos.map((p) => Math.round((contentW / p.aspect) * scale));
-  if (heights.some((ph) => ph < contentW / minRatio)) return null;
+  const laid = C.fit(entry, spec.photos, {
+    width: contentW,
+    maxHeight: avail,
+    gap: GAP_MIN,
+    stretch: MAX_STRETCH,
+  });
+  if (!laid) return null;
 
   // Whatever the photos did not use becomes breathing room, capped so gaps stay tidy.
-  const used = heights.reduce((a, b) => a + b, 0);
-  const slack = h - m.margin * 2 - fixed - used;
+  const slack = h - m.margin * 2 - fixed - laid.height;
   const gap = Math.max(GAP_MIN, Math.min(GAP_MAX, Math.floor(slack / gapCount)));
   const leftover = slack - gap * gapCount;
 
-  return { m, contentW, header, awards, footer, photos, heights, gap, leftover, format, awardMode };
+  return {
+    m, contentW, header, awards, footer, gap, leftover, format, awardMode, spec,
+    area: { height: laid.height },
+    composition: laid.name,
+    localTiles: laid.tiles,
+    photos: [...new Set(laid.tiles.map((t) => t.photo))].sort((a, b) => a - b).map((i) => spec.photos[i]),
+  };
 }
 
 /**
  * Lay out the richest composition the canvas can carry, stepping down until one fits.
- * Order matters: shed a photo before shrinking type, and shrink type before accepting a
- * thin photo. Returns null when even the last step fails — the caller must not paper
- * over that, because a plan built for a different canvas rasterises squashed.
+ * Order matters: try every arrangement of the full set before shedding a photo, and shed
+ * photos before shrinking type. Returns null when even the last step fails — the caller
+ * must not paper over that, because a plan built for a different canvas rasterises
+ * squashed.
  */
 function solve(spec, format, logoAspect) {
-  const all = spec.photos.map((p) => ({ ...p }));
-  const one = all.slice(0, 1);
-  const plans = [
-    [all, "list", 1, MIN_PHOTO_RATIO],
-    [all, "grid", 1, MIN_PHOTO_RATIO],
-    [one, "grid", 1, MIN_PHOTO_RATIO],
-    [all, "grid", 0.88, MIN_PHOTO_RATIO],
-    [one, "grid", 0.88, MIN_PHOTO_RATIO],
-    [one, "grid", 0.8, LOOSE_PHOTO_RATIO],
-  ];
-  for (const [photos, mode, density, minRatio] of plans) {
-    if (!photos.length) continue;
-    const laid = attempt(spec, format, photos, mode, logoAspect, density, minRatio);
-    if (laid) return laid;
+  const entries = C.catalog(spec.photos.length);
+
+  for (const density of [1, 0.88, 0.8]) {
+    for (const mode of ["list", "grid"]) {
+      const fitting = entries
+        .map((entry) => attempt(spec, format, entry, mode, logoAspect, density))
+        .filter(Boolean);
+      if (!fitting.length) continue;
+
+      // Among the compositions that fit, take the one using the most photos, and of
+      // those the one that fills the block. First-fit would hand two landscapes to a
+      // side-by-side row on a 9:16 canvas: legal, but it leaves a third of the height
+      // unused and shrinks both photos for nothing.
+      fitting.sort((a, b) => b.photos.length - a.photos.length || b.area.height - a.area.height);
+      return position(fitting[0]);
+    }
   }
   return null;
 }
 
+/**
+ * Move the composition's tiles from block-local coordinates onto the canvas. The block's
+ * own origin is not known until the header height and the leftover slack are settled, so
+ * compose() works from (0,0) and the offset is applied once, here.
+ */
+function position(plan) {
+  const x = plan.m.margin;
+  const y = plan.m.margin + plan.header.height + plan.gap + Math.max(0, plan.leftover);
+  return { ...plan, tiles: plan.localTiles.map((t) => ({ ...t, x: t.x + x, y: t.y + y })) };
+}
+
 function render(plan) {
-  const { m, contentW, header, awards, footer, photos, heights, gap, leftover, format } = plan;
+  const { m, header, awards, footer, tiles, area, gap, leftover, format } = plan;
   const x = m.margin;
-  // Push the spare pixels below the header so the headline keeps its top margin.
-  let y = m.margin;
 
   const parts = [S.backdrop(format.w, format.h)];
-  parts.push(header.render(x, y));
-  y += header.height + gap + Math.max(0, leftover);
+  parts.push(header.render(x, m.margin));
 
-  photos.forEach((p, i) => {
+  const specPhotos = plan.spec.photos;
+  tiles.forEach((tile, i) => {
+    const p = specPhotos[tile.photo];
     // Source pixels, or a stand-in with the right aspect when the file was not probed.
     const source = p.w && p.h ? { w: p.w, h: p.h } : { w: (p.aspect || 1) * 1000, h: 1000 };
-    const box = { x, y, w: contentW, h: heights[i], id: `photo${i}`, crop: p.crop, source };
+    const box = { x: tile.x, y: tile.y, w: tile.w, h: tile.h, id: `photo${i}`, crop: p.crop, source };
     const placed = S.photoCropped(p.file, box);
     parts.push(placed.markup);
 
-    if (p.badges?.length) {
-      parts.push(S.scrim({ x, y: y + heights[i] * 0.52, w: contentW, h: heights[i] * 0.48, id: `pscrim${i}` }));
+    // Badges only on the hero: on a small tile the label outgrows the face it points at.
+    if (tile.photo === 0 && p.badges?.length) {
+      parts.push(S.scrim({ x: tile.x, y: tile.y + tile.h * 0.52, w: tile.w, h: tile.h * 0.48, id: `pscrim${i}` }));
       parts.push(renderBadges(p.badges, placed.mapPoint, box, format.w));
     }
     if (p.pins?.length) {
       for (const mark of p.pins) {
         parts.push(
           S.pin(mark.n, {
-            cx: x + contentW * (mark.x / 100),
-            cy: y + heights[i] * (mark.y / 100),
+            cx: tile.x + tile.w * (mark.x / 100),
+            cy: tile.y + tile.h * (mark.y / 100),
             r: Math.round(format.w * 0.021),
           }),
         );
       }
     }
-    y += heights[i] + gap;
-    if (i === 0) {
-      parts.push(awards.render(x, y));
-      y += awards.height + gap;
-    }
   });
 
+  let y = m.margin + header.height + gap + Math.max(0, leftover) + area.height + gap;
+  if (awards.height) {
+    parts.push(awards.render(x, y));
+    y += awards.height + gap;
+  }
   parts.push(footer.render(x, y));
   return S.document(format.w, format.h, parts.join("\n"));
 }
