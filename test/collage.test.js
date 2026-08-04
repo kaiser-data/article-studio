@@ -439,6 +439,45 @@ check("badges land on the hero only", () => {
   assert.ok(!svg.includes("NEBENSACHE"), "a badge escaped onto a small tile");
 });
 
+check("a layout override picks the named composition", () => {
+  const many = spec({
+    layout: "stack",
+    photos: [{ file: LOGO, aspect: 1.6 }, { file: LOGO, aspect: 1.5 }],
+  });
+  const plan = Layout.solve(many, FORMATS.whatsapp, LOGO_ASPECT);
+  assert.ok(plan.composition.startsWith("stack"), `got ${plan.composition}`);
+});
+
+check("a layout override can differ per channel", () => {
+  // Both aspects are landscape on purpose: a portrait stacked under a landscape is
+  // rightly refused, and the test would then be accusing a working solver.
+  const many = spec({
+    layout: { whatsapp: "stack", linkedin: "heroSide" },
+    photos: [{ file: LOGO, aspect: 1.6 }, { file: LOGO, aspect: 1.5 }],
+  });
+  const wa = Layout.solve(many, FORMATS.whatsapp, LOGO_ASPECT);
+  const li = Layout.solve(many, FORMATS.linkedin, LOGO_ASPECT);
+  assert.ok(wa.composition.startsWith("stack"), `whatsapp got ${wa.composition}`);
+  assert.ok(li.composition.startsWith("heroSide"), `linkedin got ${li.composition}`);
+});
+
+check("an impossible override falls back rather than failing the render", () => {
+  // An override is a preference, not a contract — a blank image would be worse.
+  const many = spec({ layout: "heroTall", photos: [{ file: LOGO, aspect: 1.6 }] });
+  const plan = Layout.solve(many, FORMATS.linkedin, LOGO_ASPECT);
+  assert.ok(plan, "the render must still produce something");
+});
+
+check("a per-channel crop reaches the right format", () => {
+  const perChannel = spec({
+    photos: [{ file: LOGO, aspect: 1.6, crop: { linkedin: { x: 10, y: 10, w: 50, h: 50 } } }],
+  });
+  const li = Layout.solve(perChannel, FORMATS.linkedin, LOGO_ASPECT);
+  const wa = Layout.solve(perChannel, FORMATS.whatsapp, LOGO_ASPECT);
+  assert.deepStrictEqual(li.spec.photos[0].crop, { x: 10, y: 10, w: 50, h: 50 });
+  assert.strictEqual(wa.spec.photos[0].crop, undefined, "whatsapp must not inherit it");
+});
+
 console.log("collage composition:");
 
 const C = require("../scripts/collage/compose.js");

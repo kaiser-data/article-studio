@@ -359,21 +359,56 @@ function attempt(spec, format, entry, awardMode, logoAspect, density) {
  * must not paper over that, because a plan built for a different canvas rasterises
  * squashed.
  */
-function solve(spec, format, logoAspect) {
-  const entries = C.catalog(spec.photos.length);
+/**
+ * An override may be one value for every channel or a map keyed by channel. Both forms
+ * exist because most nights want neither and the odd one wants only 4:5 changed.
+ */
+function forChannel(value, key) {
+  if (!value || typeof value === "string") return value;
+  return key in value ? value[key] : undefined;
+}
+
+/** A spec whose per-channel overrides have been collapsed to this one channel's values. */
+function forFormat(spec, format) {
+  const photos = spec.photos.map((p) => {
+    const crop = p.crop && !("x" in p.crop) ? forChannel(p.crop, format.key) : p.crop;
+    if (crop === p.crop) return p;
+    // The layout sizes a box for the crop's shape, not the file's, so a channel-specific
+    // crop has to bring its own aspect with it.
+    const aspect = crop && p.w && p.h ? (p.w * crop.w) / (p.h * crop.h) : p.aspect;
+    return { ...p, crop, aspect };
+  });
+  return { ...spec, photos };
+}
+
+function solve(rawSpec, format, logoAspect) {
+  const spec = forFormat(rawSpec, format);
+  const want = forChannel(rawSpec.layout, format.key);
+  const all = C.catalog(spec.photos.length);
+  // An override is a preference: if nothing matching fits, the full catalog still runs,
+  // because a missing image is a worse outcome than an unhonoured hint.
+  const wanted = (entry) => (want && entry.name.startsWith(want) ? 1 : 0);
 
   for (const density of [1, 0.88, 0.8]) {
     for (const mode of ["list", "grid"]) {
-      const fitting = entries
-        .map((entry) => attempt(spec, format, entry, mode, logoAspect, density))
+      const fitting = all
+        .map((entry) => {
+          const laid = attempt(spec, format, entry, mode, logoAspect, density);
+          return laid && { ...laid, preferred: wanted(entry) };
+        })
         .filter(Boolean);
       if (!fitting.length) continue;
 
-      // Among the compositions that fit, take the one using the most photos, and of
-      // those the one that fills the block. First-fit would hand two landscapes to a
-      // side-by-side row on a 9:16 canvas: legal, but it leaves a third of the height
-      // unused and shrinks both photos for nothing.
-      fitting.sort((a, b) => b.photos.length - a.photos.length || b.area.height - a.area.height);
+      // The author's override leads. After that, the composition using the most photos,
+      // and of those the one that fills the block: first-fit would hand two landscapes
+      // to a side-by-side row on a 9:16 canvas — legal, but it leaves a third of the
+      // height unused and shrinks both photos for nothing.
+      fitting.sort(
+        (a, b) =>
+          b.preferred - a.preferred ||
+          b.photos.length - a.photos.length ||
+          b.area.height - a.area.height,
+      );
       return position(fitting[0]);
     }
   }
