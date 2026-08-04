@@ -216,4 +216,57 @@ check("detection on a missing file yields null, never a throw", () => {
   assert.strictEqual(F.detect("/tmp/does-not-exist-4711.jpg"), null);
 });
 
+/** Measured once against the real club photo; lets the suite run without Vision. */
+const FACES = [
+  { x: 22.88, y: 22.66, w: 5.21, h: 9.27 },  // Mirko Heilck
+  { x: 36.72, y: 31.22, w: 4.41, h: 7.83 },  // Gabi Becker
+  { x: 43.16, y: 22.85, w: 4.82, h: 8.57 },  // Markus Wagner
+  { x: 53.86, y: 24.47, w: 4.20, h: 7.47 },  // Kaso Schnell
+  { x: 66.36, y: 26.26, w: 4.79, h: 8.51 },  // Thorsten Beckers
+];
+
+check("the protected region encloses every face it was built from", () => {
+  // This is the whole promise of the region: whatever the layout does to the box, no
+  // face may fall outside what the crop declared worth keeping.
+  const r = F.protectedRegion(FACES);
+  for (const f of FACES) {
+    assert.ok(f.x >= r.x, `face at ${f.x} left of region ${r.x}`);
+    assert.ok(f.x + f.w <= r.x + r.w, `face at ${f.x + f.w} right of region`);
+    assert.ok(f.y >= r.y, `face at ${f.y} above region ${r.y}`);
+    assert.ok(f.y + f.h <= r.y + r.h, `face bottom below region`);
+  }
+});
+
+check("the protected region leaves head room and body, and stays in frame", () => {
+  const r = F.protectedRegion(FACES);
+  const topFace = Math.min(...FACES.map((f) => f.y));
+  const lowFace = Math.max(...FACES.map((f) => f.y + f.h));
+  assert.ok(r.y < topFace, "no room above the heads");
+  assert.ok(r.y + r.h > lowFace + 20, "the region stops at the chins instead of the bodies");
+  assert.ok(r.x >= 0 && r.y >= 0, "region starts outside the image");
+  assert.ok(r.x + r.w <= 100 && r.y + r.h <= 100, "region runs past the image edge");
+});
+
+check("the derived region lands close to the one measured by hand", () => {
+  // The config for 27.07. was crop x 17.7 / y 15.7 by hand. Detection has to reproduce
+  // that within a few points, or it is not a replacement for the author's eye.
+  const r = F.protectedRegion(FACES);
+  assert.ok(Math.abs(r.y - 15.7) < 6, `top edge ${r.y} drifted from the hand-set 15.7`);
+  assert.ok(Math.abs(r.x - 17.7) < 6, `left edge ${r.x} drifted from the hand-set 17.7`);
+});
+
+check("no faces means no region — the whole frame stays in play", () => {
+  assert.strictEqual(F.protectedRegion([]), null);
+});
+
+check("anchors sit in the middle of each face, in listed order", () => {
+  const a = F.anchors(FACES);
+  assert.strictEqual(a.length, 5);
+  assert.ok(Math.abs(a[1].x - 38.9) < 1.5, `Gabi anchor ${a[1].x} — hand-set was 38.3`);
+  assert.ok(Math.abs(a[4].x - 68.8) < 1.5, `Thorsten anchor ${a[4].x} — hand-set was 69.2`);
+  for (let i = 1; i < a.length; i++) {
+    assert.ok(a[i].x > a[i - 1].x, "anchors must stay left-to-right");
+  }
+});
+
 console.log(`\n${passed} checks passed.`);
