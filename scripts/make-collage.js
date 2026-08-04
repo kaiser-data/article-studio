@@ -24,6 +24,7 @@ const { execFileSync } = require("child_process");
 const { FORMATS } = require("./collage/brand.js");
 const Layout = require("./collage/layout.js");
 const Render = require("./collage/render.js");
+const Anchor = require("./collage/anchor.js");
 
 const REQUIRED = ["headline", "logo", "photos"];
 
@@ -99,7 +100,12 @@ function probeAspect(file) {
 
 function main() {
   const { configPath, opts } = parseArgs(process.argv.slice(2));
-  const { spec, base } = loadConfig(configPath);
+  const { spec: raw, base } = loadConfig(configPath);
+
+  // Measure before laying out: a named photo gets its crop and its badges from the faces
+  // in it, so the config never has to carry a coordinate.
+  const { spec, notes } = Anchor.enrich(raw);
+  for (const note of notes) console.log(`⚠ ${note}`);
 
   for (const photo of spec.photos) {
     Object.assign(photo, probeAspect(photo.file));

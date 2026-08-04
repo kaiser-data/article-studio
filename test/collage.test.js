@@ -269,4 +269,109 @@ check("anchors sit in the middle of each face, in listed order", () => {
   }
 });
 
+const A = require("../scripts/collage/anchor.js");
+
+/** Stands in for Vision: hands back the measured faces for any file. */
+const fakeDetect = (faces) => () => ({ w: 1920, h: 1080, faces });
+
+function nightSpec(photo) {
+  return {
+    awards: [
+      { award: "Beste Rede", winners: [{ name: "Gabi Becker" }] },
+      { award: "Beste Bewertung", winners: [{ name: "Thorsten Beckers" }] },
+      { award: "Top Toastmaster/in", winners: [{ name: "Kaso Schnell", role: "Stegreifmoderator" }] },
+    ],
+    photos: [photo],
+  };
+}
+
+check("naming people turns awards into badges on the right person", () => {
+  // The join is by name, not by coordinate — that is what removes the hand measuring.
+  const { spec: out } = A.enrich(
+    nightSpec({
+      file: "/tmp/gruppe.jpg",
+      people: ["Mirko Heilck", "Gabi Becker", "Markus Wagner", "Kaso Schnell", "Thorsten Beckers"],
+    }),
+    { detect: fakeDetect(FACES) },
+  );
+
+  const badges = out.photos[0].badges;
+  assert.strictEqual(badges.length, 3, "three of the five people won something");
+
+  const gabi = badges.find((b) => b.award === "Beste Rede");
+  assert.ok(Math.abs(gabi.x - 38.9) < 1.5, `Gabi badge at ${gabi.x}, hand-set was 38.3`);
+
+  const thorsten = badges.find((b) => b.award === "Beste Bewertung");
+  assert.ok(Math.abs(thorsten.x - 68.8) < 1.5, `Thorsten badge at ${thorsten.x}`);
+
+  assert.ok(!badges.some((b) => b.award.includes("Mirko")), "a non-winner gets no badge");
+});
+
+check("a derived crop appears when the config sets none", () => {
+  const { spec: out } = A.enrich(
+    nightSpec({ file: "/tmp/gruppe.jpg", people: ["A", "B", "C", "D", "E"] }),
+    { detect: fakeDetect(FACES) },
+  );
+  assert.ok(out.photos[0].crop, "no crop was derived");
+  assert.ok(Math.abs(out.photos[0].crop.y - 15.7) < 6);
+});
+
+check("a hand-set crop wins over the derived one", () => {
+  // The escape hatch has to actually work, or the author is stuck with the machine's taste.
+  const mine = { x: 5, y: 5, w: 90, h: 90 };
+  const { spec: out } = A.enrich(
+    nightSpec({
+      file: "/tmp/gruppe.jpg",
+      // Real names, because the badges are the second half of what this check asserts.
+      people: ["Mirko Heilck", "Gabi Becker", "Markus Wagner", "Kaso Schnell", "Thorsten Beckers"],
+      crop: mine,
+    }),
+    { detect: fakeDetect(FACES) },
+  );
+  assert.deepStrictEqual(out.photos[0].crop, mine);
+  assert.strictEqual(out.photos[0].badges.length, 3, "anchors survive a hand-set crop");
+});
+
+check("a count mismatch drops every badge and says so", () => {
+  // Guessing here would pin an award on the wrong member. Silence is the safer failure.
+  const { spec: out, notes } = A.enrich(
+    nightSpec({ file: "/tmp/gruppe.jpg", people: ["Gabi Becker", "Kaso Schnell"] }),
+    { detect: fakeDetect(FACES) },
+  );
+  assert.ok(!out.photos[0].badges, "badges must not be derived from a mismatched list");
+  assert.ok(notes.some((n) => n.includes("5") && n.includes("2")), `expected a warning, got: ${notes}`);
+});
+
+check("no detection at all leaves the photo exactly as configured", () => {
+  const original = { file: "/tmp/gruppe.jpg", people: ["A", "B"] };
+  const { spec: out } = A.enrich(nightSpec(original), { detect: () => null });
+  assert.strictEqual(out.photos[0].crop, undefined);
+  assert.strictEqual(out.photos[0].badges, undefined);
+});
+
+check("hand-written badges are never overwritten", () => {
+  const mine = [{ award: "Beste Rede", x: 10, y: 20 }];
+  const { spec: out } = A.enrich(
+    nightSpec({ file: "/tmp/gruppe.jpg", people: ["A", "B", "C", "D", "E"], badges: mine }),
+    { detect: fakeDetect(FACES) },
+  );
+  assert.deepStrictEqual(out.photos[0].badges, mine);
+});
+
+check("a photo without people is passed through untouched", () => {
+  const { spec: out, notes } = A.enrich(
+    nightSpec({ file: "/tmp/raum.jpg" }),
+    { detect: fakeDetect([]) },
+  );
+  assert.strictEqual(out.photos[0].badges, undefined);
+  assert.strictEqual(out.photos[0].crop, undefined);
+  assert.strictEqual(notes.length, 0, "silence is correct — nothing was asked for");
+});
+
+check("enrich does not mutate the spec it was given", () => {
+  const input = nightSpec({ file: "/tmp/gruppe.jpg", people: ["A", "B", "C", "D", "E"] });
+  A.enrich(input, { detect: fakeDetect(FACES) });
+  assert.strictEqual(input.photos[0].crop, undefined, "the caller's spec was modified");
+});
+
 console.log(`\n${passed} checks passed.`);
