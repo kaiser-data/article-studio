@@ -79,4 +79,99 @@ function place(node, photos, box, gap) {
   return tiles;
 }
 
-module.exports = { naturalHeight, subtreeAspect, place };
+// A tile may not fall below this share of the block width, nor be cropped much past its
+// own shape — both are the point at which a mosaic starts looking like an accident.
+const MIN_TILE_SHARE = 0.26;
+const MAX_TILE_SKEW = 1.7;
+const MAX_ROW = 3;
+
+const leafOf = (i) => ({ photo: i });
+
+// A split with one child is that child. Without this collapse the catalog grows twins —
+// col(hero, one) is literally the stack — and an override picks whichever came first.
+const splitOf = (kind, children) =>
+  children.length === 1 ? children[0] : { split: kind, children };
+const rowOf = (...children) => splitOf("row", children);
+const colOf = (...children) => splitOf("col", children);
+
+function chunk(list, size) {
+  const out = [];
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+  return out;
+}
+
+/**
+ * The compositions worth trying, richest first, degrading to the hero alone.
+ *
+ * A named catalog rather than free enumeration: the club should be recognisable across
+ * evenings, and the same photos should always give the same picture. The order is the
+ * priority — shed a photo only after every arrangement of the full set has been refused.
+ */
+function catalog(count) {
+  const entries = [];
+
+  for (let uses = count; uses >= 1; uses--) {
+    if (uses === 1) {
+      entries.push({ name: "solo", tree: leafOf(0), uses: 1 });
+      continue;
+    }
+    const rest = Array.from({ length: uses - 1 }, (_, i) => i + 1);
+    const rows = chunk(rest, MAX_ROW).map((r) => rowOf(...r.map(leafOf)));
+
+    // Hero on top, the rest justified beneath it. With a single other photo this is the
+    // plain stack, so it is left to the stack entry at the end rather than duplicated.
+    if (uses > 2) entries.push({ name: `heroRow${uses}`, tree: colOf(leafOf(0), ...rows), uses });
+
+    // Hero beside a column of the others — reads well when the rest are portraits.
+    entries.push({ name: `heroSide${uses}`, tree: rowOf(leafOf(0), colOf(...rest.map(leafOf))), uses });
+
+    // The mosaic: hero over a row of small tiles, one photo running the full height
+    // alongside. Needs at least three others to be worth the shape.
+    if (uses >= 4) {
+      const tall = rest[rest.length - 1];
+      const small = rest.slice(0, -1);
+      entries.push({
+        name: `heroTall${uses}`,
+        tree: rowOf(colOf(leafOf(0), rowOf(...small.map(leafOf))), leafOf(tall)),
+        uses,
+      });
+    }
+
+    // Plain stack last: always fits something, never surprises.
+    entries.push({ name: `stack${uses}`, tree: colOf(leafOf(0), ...rest.map(leafOf)), uses });
+  }
+  return entries;
+}
+
+/** True when no tile is squeezed below reading size or cropped past its own shape. */
+function acceptable(tiles, photos, width) {
+  for (const t of tiles) {
+    if (t.w < width * MIN_TILE_SHARE) return false;
+    if (t.h <= 0 || t.w <= 0) return false;
+    const skew = t.w / t.h / photos[t.photo].aspect;
+    if (skew > MAX_TILE_SKEW || skew < 1 / MAX_TILE_SKEW) return false;
+  }
+  return true;
+}
+
+/**
+ * Lay a catalog entry into a block of the given width and at most the given height.
+ * Returns null when it does not belong there, which is the signal to try the next entry.
+ */
+function fit(entry, photos, { width, maxHeight, gap, stretch = 1 }) {
+  const natural = naturalHeight(entry.tree, photos, width, gap);
+  if (natural <= 0) return null;
+
+  // Growing a block past its natural height crops the tiles; allow that only mildly.
+  // Falling short of it is allowed without limit here — squeezing shows up as skew, and
+  // acceptable() rejects it there rather than guessing a floor twice.
+  const height = Math.round(Math.min(natural * stretch, maxHeight));
+  if (height <= 0) return null;
+
+  const tiles = place(entry.tree, photos, { x: 0, y: 0, w: width, h: height }, gap);
+  if (!acceptable(tiles, photos, width)) return null;
+
+  return { name: entry.name, tiles, height };
+}
+
+module.exports = { naturalHeight, subtreeAspect, place, catalog, fit, acceptable };

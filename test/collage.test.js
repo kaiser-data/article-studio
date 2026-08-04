@@ -450,4 +450,79 @@ check("placing at the natural height keeps tiles near their true shape", () => {
   }
 });
 
+check("the catalog leads with the richest composition and degrades", () => {
+  const entries = C.catalog(3);
+  assert.strictEqual(entries[0].uses, 3, "the first candidate must use every photo");
+  assert.strictEqual(entries[entries.length - 1].uses, 1, "the last must fall back to one");
+  for (let i = 1; i < entries.length; i++) {
+    assert.ok(entries[i].uses <= entries[i - 1].uses, "candidates must not get richer");
+  }
+});
+
+check("the catalog offers a mosaic with a full-height tile beside the hero", () => {
+  // The signature look: hero plus small tiles on the left, one tall photo spanning right.
+  const named = C.catalog(4).map((e) => e.name);
+  assert.ok(named.some((n) => n.startsWith("heroTall")), `no mosaic candidate: ${named}`);
+});
+
+check("every catalog tree references each photo exactly once", () => {
+  for (const n of [1, 2, 3, 4, 5, 6]) {
+    for (const entry of C.catalog(n)) {
+      const seen = [];
+      (function walk(node) {
+        if (node.photo !== undefined) return seen.push(node.photo);
+        node.children.forEach(walk);
+      })(entry.tree);
+      assert.strictEqual(new Set(seen).size, seen.length, `${entry.name} repeats a photo`);
+      assert.strictEqual(seen.length, entry.uses, `${entry.name} miscounts its photos`);
+      assert.ok(seen.includes(0), `${entry.name} drops the hero`);
+    }
+  }
+});
+
+check("fit refuses a composition that would shave a tile to a strip", () => {
+  // Squeezing is the failure this whole solver exists to prevent.
+  const photos = P(1.5, 1.5, 1.5, 1.5);
+  const entry = C.catalog(4).find((e) => e.name.startsWith("stack"));
+  const tight = C.fit(entry, photos, { width: 960, maxHeight: 120, gap: 20, stretch: 1.18 });
+  assert.strictEqual(tight, null, "a 120px slot cannot hold four stacked photos");
+});
+
+check("fit returns tiles inside the height it was given", () => {
+  const photos = P(1.5, 0.7, 1.2);
+  const entry = C.catalog(3)[0];
+  const got = C.fit(entry, photos, { width: 960, maxHeight: 900, gap: 20, stretch: 1.18 });
+  assert.ok(got, "the richest 3-photo composition should fit 960x900");
+  assert.ok(got.height <= 900, `used ${got.height} of 900`);
+  assert.strictEqual(got.tiles.length, 3);
+  assert.strictEqual(got.name, entry.name);
+});
+
+check("fit rejects a tile cropped far past its own shape", () => {
+  // A portrait forced into a wide slot loses the person; better to try another tree.
+  const portrait = P(0.6, 0.6);
+  const wide = C.fit(
+    { name: "test", tree: row(leaf(0), leaf(1)), uses: 2 },
+    portrait,
+    { width: 960, maxHeight: 200, gap: 20, stretch: 1.18 },
+  );
+  assert.strictEqual(wide, null);
+});
+
+check("a taller canvas keeps a richer composition than a short one", () => {
+  // This is the 9:16 versus 4:5 split, expressed at the composition layer.
+  const photos = P(1.5, 0.7, 1.2, 1.8);
+  const pickFor = (maxHeight) => {
+    for (const entry of C.catalog(4)) {
+      const got = C.fit(entry, photos, { width: 960, maxHeight, gap: 20, stretch: 1.18 });
+      if (got) return got;
+    }
+    return null;
+  };
+  const tall = pickFor(1100);
+  const short = pickFor(430);
+  assert.ok(tall && short, "both canvases must produce something");
+  assert.ok(short.tiles.length <= tall.tiles.length, "the short canvas must not get richer");
+});
+
 console.log(`\n${passed} checks passed.`);
