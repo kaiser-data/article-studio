@@ -8,6 +8,7 @@
  *   --format=whatsapp|linkedin|all   default all
  *   --out=<dir>                      default <config dir>/images/
  *   --svg                            keep the intermediate SVG for hand-tuning
+ *   --preview                        also write a contact sheet showing what was detected
  *
  * The config carries the content; composition is solved per channel (see collage/layout.js),
  * so the same file yields a 9:16 status image and a 4:5 feed image without hand-placement.
@@ -25,6 +26,7 @@ const { FORMATS } = require("./collage/brand.js");
 const Layout = require("./collage/layout.js");
 const Render = require("./collage/render.js");
 const Anchor = require("./collage/anchor.js");
+const Preview = require("./collage/preview.js");
 
 const REQUIRED = ["headline", "logo", "photos"];
 
@@ -34,12 +36,14 @@ function fail(message) {
 }
 
 function parseArgs(argv) {
-  const opts = { format: "all", out: null, svg: false };
+  const opts = { format: "all", out: null, svg: false, preview: false };
   const positional = [];
 
   for (const arg of argv) {
     if (arg === "--svg") {
       opts.svg = true;
+    } else if (arg === "--preview") {
+      opts.preview = true;
     } else if (arg.startsWith("--format=")) {
       opts.format = arg.slice(9);
     } else if (arg.startsWith("--out=")) {
@@ -52,7 +56,7 @@ function parseArgs(argv) {
   }
 
   if (positional.length !== 1) {
-    fail("usage: node scripts/make-collage.js <collage.json> [--format=whatsapp|linkedin|all] [--out=dir] [--svg]");
+    fail("usage: node scripts/make-collage.js <collage.json> [--format=whatsapp|linkedin|all] [--out=dir] [--svg] [--preview]");
   }
   if (opts.format !== "all" && !FORMATS[opts.format]) {
     fail(`--format must be one of: ${Object.keys(FORMATS).join(", ")}, all`);
@@ -150,6 +154,19 @@ function main() {
     );
     console.log(`  ${notes.join(" · ")}`);
     written.push(path.relative(base, out));
+  }
+
+  if (opts.preview) {
+    const out = path.join(outDir, `${slug}-kontaktbogen.jpg`);
+    const svg = Preview.sheet(spec);
+    const height = Number(svg.match(/height="(\d+)"/)[1]);
+    const { bytes } = Render.write(svg, {
+      out, width: Preview.SHEET_W, height, quality: 86, keepSvg: false,
+    });
+    console.log(
+      `✓ ${"Kontaktbogen".padEnd(17)} ${String(Preview.SHEET_W).padStart(4)}×${height}  ` +
+        `${String(Math.round(bytes / 1024)).padStart(4)} KB  ${path.relative(process.cwd(), out)}`,
+    );
   }
 
   reportFrontmatter(base, written);

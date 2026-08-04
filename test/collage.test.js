@@ -629,4 +629,43 @@ check("a taller canvas keeps a richer composition than a short one", () => {
   assert.ok(short.tiles.length <= tall.tiles.length, "the short canvas must not get richer");
 });
 
+console.log("collage preview:");
+
+const Preview = require("../scripts/collage/preview.js");
+
+check("the contact sheet names every person it recognised", () => {
+  // The sheet replaces a drag editor: the author has to see what the script saw.
+  const svg = Preview.sheet(
+    {
+      photos: [{
+        file: LOGO,
+        w: 1920, h: 1080, aspect: 16 / 9,
+        people: ["Mirko Heilck", "Gabi Becker", "Markus Wagner", "Kaso Schnell", "Thorsten Beckers"],
+      }],
+    },
+    { detect: () => ({ w: 1920, h: 1080, faces: FACES }) },
+  );
+  assert.ok(svg.startsWith("<?xml"), "not a document");
+  for (const name of ["Mirko Heilck", "Gabi Becker", "Thorsten Beckers"]) {
+    assert.ok(svg.includes(name), `missing from the sheet: ${name}`);
+  }
+});
+
+check("the sheet reports a mismatch instead of drawing names that do not fit", () => {
+  const svg = Preview.sheet(
+    { photos: [{ file: LOGO, w: 1920, h: 1080, aspect: 16 / 9, people: ["Nur Einer"] }] },
+    { detect: () => ({ w: 1920, h: 1080, faces: FACES }) },
+  );
+  assert.ok(svg.includes("5 Gesichter erkannt, 1 Namen genannt"), "the counts must appear");
+  assert.ok(!svg.includes(">Nur Einer<"), "a name must not be drawn on an unmatched face");
+});
+
+check("a photo without detection still appears on the sheet", () => {
+  const svg = Preview.sheet(
+    { photos: [{ file: LOGO, w: 100, h: 100, aspect: 1 }] },
+    { detect: () => null },
+  );
+  assert.ok(svg.includes("<image"), "the photo itself is missing");
+});
+
 console.log(`\n${passed} checks passed.`);
