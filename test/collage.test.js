@@ -374,4 +374,80 @@ check("enrich does not mutate the spec it was given", () => {
   assert.strictEqual(input.photos[0].crop, undefined, "the caller's spec was modified");
 });
 
+console.log("collage composition:");
+
+const C = require("../scripts/collage/compose.js");
+
+const P = (...aspects) => aspects.map((aspect) => ({ aspect }));
+const leaf = (i) => ({ photo: i });
+const row = (...children) => ({ split: "row", children });
+const col = (...children) => ({ split: "col", children });
+
+check("a single photo is as tall as its aspect says", () => {
+  assert.strictEqual(C.naturalHeight(leaf(0), P(2), 1000, 20), 500);
+});
+
+check("a row of equals splits the width and shares one height", () => {
+  // Two 1:1 photos across 1000px with a 20px gap: each 490 wide, so 490 tall.
+  const h = C.naturalHeight(row(leaf(0), leaf(1)), P(1, 1), 1000, 20);
+  assert.strictEqual(h, 490);
+});
+
+check("a column adds heights plus the gaps between", () => {
+  // 1000/2 + 1000/4 + one gap = 500 + 250 + 20
+  const h = C.naturalHeight(col(leaf(0), leaf(1)), P(2, 4), 1000, 20);
+  assert.strictEqual(h, 770);
+});
+
+check("placed tiles fill the box exactly, without overlapping", () => {
+  // The invariant that keeps a mosaic from showing seams or spilling over its block.
+  const photos = P(1.5, 0.7, 1.2, 1.8);
+  const tree = row(col(leaf(0), row(leaf(2), leaf(3))), leaf(1));
+  const box = { x: 60, y: 200, w: 960, h: 700 };
+  const tiles = C.place(tree, photos, box, 16);
+
+  assert.strictEqual(tiles.length, 4);
+  for (const t of tiles) {
+    assert.ok(t.x >= box.x - 1 && t.y >= box.y - 1, `tile starts outside the box: ${JSON.stringify(t)}`);
+    assert.ok(t.x + t.w <= box.x + box.w + 1, `tile runs past the right edge: ${JSON.stringify(t)}`);
+    assert.ok(t.y + t.h <= box.y + box.h + 1, `tile runs past the bottom: ${JSON.stringify(t)}`);
+    assert.ok(t.w > 0 && t.h > 0, "a tile collapsed to nothing");
+  }
+
+  for (let i = 0; i < tiles.length; i++) {
+    for (let j = i + 1; j < tiles.length; j++) {
+      const a = tiles[i], b = tiles[j];
+      const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
+      assert.ok(apart, `tiles ${i} and ${j} overlap`);
+    }
+  }
+});
+
+check("every photo in the tree gets exactly one tile", () => {
+  const tiles = C.place(col(leaf(0), row(leaf(1), leaf(2))), P(1, 1, 1),
+    { x: 0, y: 0, w: 900, h: 900 }, 10);
+  assert.deepStrictEqual(tiles.map((t) => t.photo).sort(), [0, 1, 2]);
+});
+
+check("a row reaches its right edge exactly despite rounding", () => {
+  // Rounding three shares independently leaves a seam; the last child absorbs it.
+  const tiles = C.place(row(leaf(0), leaf(1), leaf(2)), P(1.333, 1.777, 0.75),
+    { x: 55, y: 0, w: 971, h: 300 }, 17);
+  const rightmost = tiles.reduce((m, t) => Math.max(m, t.x + t.w), 0);
+  assert.strictEqual(rightmost, 55 + 971);
+});
+
+check("placing at the natural height keeps tiles near their true shape", () => {
+  // A tile whose box matches the tree's own maths should not need heavy cropping.
+  const photos = P(1.5, 0.7);
+  const tree = row(leaf(0), leaf(1));
+  const w = 900, gap = 20;
+  const h = C.naturalHeight(tree, photos, w, gap);
+  const tiles = C.place(tree, photos, { x: 0, y: 0, w, h }, gap);
+  for (const t of tiles) {
+    const drift = (t.w / t.h) / photos[t.photo].aspect;
+    assert.ok(drift > 0.97 && drift < 1.03, `tile ${t.photo} drifted by ${drift}`);
+  }
+});
+
 console.log(`\n${passed} checks passed.`);
