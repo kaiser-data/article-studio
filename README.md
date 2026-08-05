@@ -204,6 +204,43 @@ lives in `articles/index.json`, so it survives a reload and the agents can see i
   the source draft with the publish-ready version.
 - **Backup / restore** via JSON, plus "Save all to folder".
 
+## Club-night collages
+
+A draft usually needs a picture. `scripts/make-collage.js` builds one from a small JSON
+file per evening and writes both channel formats at once — 9:16 for WhatsApp Status, 4:5
+for the LinkedIn feed — into the article's own `images/` folder, where the Images tab
+looks for them.
+
+```bash
+node scripts/make-collage.js articles/<slug>/collage.json --preview
+```
+
+The config says *what* is in the picture, never *where*:
+
+```json
+{
+  "headline": "Reden, die heute nicht gehalten wurden",
+  "awards": [{ "award": "Beste Rede", "winner": "Gabi Becker" }],
+  "photos": [
+    { "file": "images/gruppe.jpg", "people": ["Mirko Heilck", "Gabi Becker"] }
+  ]
+}
+```
+
+Faces are detected (Apple Vision, cached beside the image), so the crop and every award
+badge are measured rather than typed. A badge appears where a name occurs in both
+`people` and `awards`; when the two counts disagree the badges are dropped and the script
+says so, because a badge on the wrong member is worse than none. `--preview` writes a
+contact sheet to check that pairing at a glance.
+
+Several photos are composed rather than queued: the layout is a tree of rows and columns
+whose height at a given width is exact arithmetic, so the solver can try named
+compositions and keep the one that fits best. Two landscapes stack full-width on 9:16 and
+sit side by side on 4:5 — same photos, different arrangement, instead of dropping one on
+the tighter canvas.
+
+Details, the composition catalog and the escape hatches: [`scripts/collage/README.md`](scripts/collage/README.md).
+
 ## Folders
 
 ```
@@ -213,12 +250,23 @@ article_publisher/
 ├── shared/frontmatter.js   # article <-> Markdown schema, shared by app + backend
 ├── serve.command           # macOS launcher (starts backend, opens Chrome)
 ├── package.json            # npm start / npm test
-├── test/frontmatter.test.js
+├── test/                   # plain node scripts, no framework
+├── scripts/
+│   ├── make-collage.js     # club-night collage: one config → both channel formats
+│   └── collage/            # brand, text metrics, faces, compositions, render
+├── assets/                 # club logo (not in git — see below)
 ├── articles/               # ← connect this folder (drafts stay local, git-ignored)
-│   ├── welcome-linkedin-post.md
+│   ├── welcome-linkedin-post/
+│   │   ├── article.md
+│   │   ├── collage.json    # optional, only for evenings with a picture
+│   │   └── images/
 │   └── images/
 └── README.md
 ```
+
+`assets/toastmasters-logo.png` is deliberately not committed: this repo is public and the
+logo is someone else's trademark. Supply your own club logo at that path — the collage
+scripts and their tests need it.
 
 ## Development
 
@@ -228,8 +276,17 @@ its Markdown file — imported by both `index.html` (in the browser) and `server
 
 ```
 npm start     # run the backend at http://localhost:8765
-npm test      # front-matter round-trip test
+npm test      # every suite: front-matter round-trip, export, layout, collage
 ```
+
+Tests are plain `node` scripts with `assert` — no framework, no watch mode. The collage
+suite runs without Vision and without photos: the face rectangles it needs are checked in
+as a fixture measured once from a real group shot, so the geometry stays testable on any
+machine.
+
+Optional for the collage generator: `brew install imagemagick librsvg` and the Xcode
+Command Line Tools for face detection. Without the latter everything still renders — only
+the derived crop and the badges fall away.
 
 ## Browser note
 
