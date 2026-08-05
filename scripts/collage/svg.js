@@ -76,7 +76,12 @@ function expandToAspect(rect, targetAspect, src) {
   return { x, y, w, h };
 }
 
-function photoCropped(file, { x, y, w, h, radius = 14, id, crop, source }) {
+/**
+ * Where the image lands and how a point in it maps onto the canvas — the geometry of
+ * photoCropped() without the base64 encode, so a caller can ask about placement (does a
+ * badge stack still fit?) without paying to embed the picture.
+ */
+function placement({ x, y, w, h, crop, source }) {
   const src = source || { w: 1000, h: 1000 };
   const want = crop
     ? { x: (crop.x / 100) * src.w, y: (crop.y / 100) * src.h, w: (crop.w / 100) * src.w, h: (crop.h / 100) * src.h }
@@ -93,6 +98,16 @@ function photoCropped(file, { x, y, w, h, radius = 14, id, crop, source }) {
   const imgX = x + w / 2 - (c.x + c.w / 2) * scale;
   const imgY = y + h / 2 - (c.y + c.h / 2) * scale;
 
+  return {
+    imgX, imgY, imgW, imgH,
+    /** (percent of source) → canvas coordinates */
+    mapPoint: (px, py) => ({ x: imgX + (px / 100) * src.w * scale, y: imgY + (py / 100) * src.h * scale }),
+  };
+}
+
+function photoCropped(file, { x, y, w, h, radius = 14, id, crop, source }) {
+  const { imgX, imgY, imgW, imgH, mapPoint } = placement({ x, y, w, h, crop, source });
+
   const markup = `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}"/></clipPath>
 <image href="${dataUri(file)}" x="${imgX.toFixed(2)}" y="${imgY.toFixed(2)}"
        width="${imgW.toFixed(2)}" height="${imgH.toFixed(2)}"
@@ -100,11 +115,7 @@ function photoCropped(file, { x, y, w, h, radius = 14, id, crop, source }) {
 <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}"
       fill="none" stroke="${COLORS.white}" stroke-opacity="0.55" stroke-width="2"/>`;
 
-  return {
-    markup,
-    /** (percent of source) → canvas coordinates */
-    mapPoint: (px, py) => ({ x: imgX + (px / 100) * src.w * scale, y: imgY + (py / 100) * src.h * scale }),
-  };
+  return { markup, mapPoint };
 }
 
 function image(file, { x, y, w, h }) {
@@ -217,5 +228,6 @@ ${body}
 }
 
 module.exports = {
-  esc, dataUri, backdrop, photo, photoCropped, image, text, card, rule, trophy, badge, pin, scrim, document,
+  esc, dataUri, backdrop, photo, photoCropped, placement, image, text, card, rule, trophy,
+  badge, pin, scrim, document,
 };

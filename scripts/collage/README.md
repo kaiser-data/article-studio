@@ -68,6 +68,11 @@ auch unter `awards` steht, bekommt ein Badge an der richtigen Stelle. Stimmen Na
 und erkannte Gesichter nicht überein, bleiben die Badges weg und das Script sagt es —
 lieber keines als eines auf der falschen Person.
 
+Badges sitzen nur auf dem Hauptfoto. Wird es klein — etwa als halbe Kachel neben einem
+zweiten Foto —, fallen sie ganz weg: fünf Labels auf einer schmalen Kachel verdecken genau
+die Leute, auf die sie zeigen. Die Sieger-Karte nennt ohnehin jeden Namen, und das Script
+meldet den Wegfall.
+
 Prüfen lässt sich das mit `--preview`: das schreibt einen Kontaktbogen, der jedes Foto mit
 den erkannten Gesichtern, den zugeordneten Namen und dem abgeleiteten Ausschnitt zeigt.
 

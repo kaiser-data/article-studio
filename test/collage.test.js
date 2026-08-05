@@ -427,6 +427,44 @@ check("the hero keeps the largest tile", () => {
   }
 });
 
+/** The five awards of the real club night, anchored where detection put the faces. */
+const FIVE_BADGES = [
+  { award: "Beste Rede", x: 38.9, y: 35.1 },
+  { award: "Top Toastmaster/in", x: 45.6, y: 27.1 },
+  { award: "Top Toastmaster/in", x: 56.0, y: 28.2 },
+  { award: "Beste Bewertung", x: 68.8, y: 30.5 },
+  { award: "Beste Stegreifrede", x: 68.8, y: 30.5 },
+];
+
+check("a full-width hero keeps its badges", () => {
+  const one = spec({ photos: [{ file: LOGO, w: 1920, h: 1080, aspect: 1.35, badges: FIVE_BADGES }] });
+  for (const key of Object.keys(FORMATS)) {
+    const plan = Layout.solve(one, FORMATS[key], LOGO_ASPECT);
+    assert.ok(!Layout.badgesDropped(plan), `${key} dropped badges from a full-width photo`);
+    // The pill shape is badge-only; the award label alone also occurs in the card.
+    assert.ok(Layout.render(plan).includes('rx="999"'), `${key} is missing the badges`);
+  }
+});
+
+check("a hero shrunk to half width drops its badges instead of burying itself", () => {
+  // Five labels stacked on a half-width tile cover the people they point at. The award
+  // card still names every winner, so the information survives — the annotation does not.
+  const two = spec({
+    layout: "heroSide",
+    photos: [
+      { file: LOGO, w: 1920, h: 1080, aspect: 1.35, badges: FIVE_BADGES },
+      { file: LOGO, w: 1450, h: 816, aspect: 1.78 },
+    ],
+  });
+  const plan = Layout.solve(two, FORMATS.linkedin, LOGO_ASPECT);
+  assert.ok(plan.composition.startsWith("heroSide"), `override ignored: ${plan.composition}`);
+  assert.ok(Layout.badgesDropped(plan), "a half-width hero must give the badges up");
+
+  const svg = Layout.render(plan);
+  assert.ok(!svg.includes('rx="999"'), "badges survived onto a tile too small for them");
+  assert.ok(!svg.includes("pscrim"), "the scrim outlived the badges it was darkening for");
+});
+
 check("badges land on the hero only", () => {
   const many = spec({
     photos: [

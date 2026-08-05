@@ -147,6 +147,9 @@ function main() {
       plan.awardMode === "grid" ? "Sieger 2-spaltig" : "Sieger 1-spaltig",
     ];
     if (dropped > 0) notes.push(`${dropped} Foto ausgelassen (kein Platz in ${format.w}×${format.h})`);
+    if (Layout.badgesDropped(plan)) {
+      notes.push("Badges ausgelassen — das Hauptfoto ist zu klein, die Sieger stehen nur in der Karte");
+    }
 
     console.log(
       `✓ ${format.label.padEnd(17)} ${String(format.w).padStart(4)}×${format.h}  ` +

@@ -14,6 +14,7 @@ const S = require("./svg.js");
 const C = require("./compose.js");
 
 const MAX_STRETCH = 1.18; // a taller-than-natural box crops the sides; keep it mild
+const BADGE_MAX_SHARE = 0.62; // badge stack may cover at most this much of the photo
 const GAP_MIN = 20;
 const GAP_MAX = 72;
 
@@ -444,8 +445,13 @@ function render(plan) {
 
     // Badges only on the hero: on a small tile the label outgrows the face it points at.
     if (tile.photo === 0 && p.badges?.length) {
-      parts.push(S.scrim({ x: tile.x, y: tile.y + tile.h * 0.52, w: tile.w, h: tile.h * 0.48, id: `pscrim${i}` }));
-      parts.push(renderBadges(p.badges, placed.mapPoint, box, format.w));
+      const marks = renderBadges(p.badges, placed.mapPoint, box, format.w);
+      // The scrim exists to make the badges readable, so it goes when they do — a dark
+      // gradient over the lower half of an unannotated photo is just a stain.
+      if (marks) {
+        parts.push(S.scrim({ x: tile.x, y: tile.y + tile.h * 0.52, w: tile.w, h: tile.h * 0.48, id: `pscrim${i}` }));
+        parts.push(marks);
+      }
     }
     if (p.pins?.length) {
       for (const mark of p.pins) {
@@ -476,7 +482,7 @@ function render(plan) {
  * that would leave the frame is pulled back inside — a label half off the photo reads as
  * a bug, and a badge that lost its person is worse than no badge.
  */
-function renderBadges(badges, mapPoint, box, canvasW) {
+function placeBadges(badges, mapPoint, box, canvasW) {
   const named = badges.some((b) => b.name);
   const size = Math.round(canvasW * (named ? 0.019 : 0.0195));
   const h = Math.round(size * (named ? 3.1 : 2.15));
@@ -484,7 +490,7 @@ function renderBadges(badges, mapPoint, box, canvasW) {
   const padX = Math.round(h * (named ? 1.05 : 1.5)); // trophy + inner spacing
   const edge = Math.round(box.w * 0.012);
 
-  const placed = badges
+  const sorted = badges
     .map((b) => {
       const label = String(b.award || "").toUpperCase();
       const at = mapPoint(b.x, b.y);
@@ -501,25 +507,47 @@ function renderBadges(badges, mapPoint, box, canvasW) {
   const rows = []; // right edge of the last badge in each row
   const baseline = box.y + box.h - edge - Math.round(h * 0.35);
 
-  return placed
-    .map((p) => {
-      const left = p.cx - p.w / 2;
-      let row = rows.findIndex((rightEdge) => left > rightEdge + rowGap);
-      if (row === -1) row = rows.length;
-      rows[row] = p.cx + p.w / 2;
+  const placed = sorted.map((p) => {
+    const left = p.cx - p.w / 2;
+    let row = rows.findIndex((rightEdge) => left > rightEdge + rowGap);
+    if (row === -1) row = rows.length;
+    rows[row] = p.cx + p.w / 2;
 
-      const bottom = baseline - row * (h + rowGap);
-      return S.badge(p.label, {
-        cx: p.cx,
-        bottom,
-        w: p.w,
-        h,
-        size,
-        name: p.name,
-        stemTo: Math.max(box.y + edge, Math.min(p.anchorY, bottom - h - rowGap)),
-      });
-    })
+    const bottom = baseline - row * (h + rowGap);
+    return { ...p, bottom, stemTo: Math.max(box.y + edge, Math.min(p.anchorY, bottom - h - rowGap)) };
+  });
+
+  // A narrow tile forces every badge onto its own row, and the stack then covers the
+  // people it is supposed to point at. Past this share the labels stop annotating the
+  // photo and start replacing it — better to let the award card carry the names alone.
+  const stack = rows.length * h + Math.max(0, rows.length - 1) * rowGap;
+  return { placed, size, h, fits: stack <= box.h * BADGE_MAX_SHARE };
+}
+
+function renderBadges(badges, mapPoint, box, canvasW) {
+  const { placed, size, h, fits } = placeBadges(badges, mapPoint, box, canvasW);
+  if (!fits) return null;
+
+  return placed
+    .map((p) =>
+      S.badge(p.label, { cx: p.cx, bottom: p.bottom, w: p.w, h, size, name: p.name, stemTo: p.stemTo }),
+    )
     .join("\n");
 }
 
-module.exports = { solve, render, metricsFor };
+/**
+ * Whether the hero's badges survived this plan. The layout drops them when they would
+ * cover the photo, and the author needs to hear that — the award card still lists every
+ * winner, but who is who in the picture is exactly what the badges were for.
+ */
+function badgesDropped(plan) {
+  const hero = plan.tiles.find((t) => t.photo === 0);
+  const photo = plan.spec.photos[0];
+  if (!hero || !photo?.badges?.length) return false;
+
+  const source = photo.w && photo.h ? { w: photo.w, h: photo.h } : { w: (photo.aspect || 1) * 1000, h: 1000 };
+  const { mapPoint } = S.placement({ ...hero, crop: photo.crop, source });
+  return !placeBadges(photo.badges, mapPoint, hero, plan.format.w).fits;
+}
+
+module.exports = { solve, render, metricsFor, badgesDropped };
