@@ -17,7 +17,7 @@
     <div>Redaktionsplan <small>· Abfahrtsplan</small></div>
   </div>
   <div class="spacer"></div>
-  <span class="plan-stamp">Stand So 6. Dez 2026, 20:33 · Europe/Berlin</span>
+  <span class="plan-stamp">Stand So 6. Dez 2026, 20:43 · Europe/Berlin</span>
   <a class="plan-back" href="/">← Studio</a>
 </header>
 
@@ -46,11 +46,18 @@
       <button type="button" class="wk-step" data-step="1" aria-label="Nächste Woche" title="Nächste Woche (→)">›</button>
       <button type="button" class="wk-home" title="Zur aktuellen Woche (H)">Diese Woche</button>
     </nav>
+    <div class="wk-filter" role="group" aria-label="Filter">
+      <span class="wk-filter-label">Zeigen:</span>
+      <button type="button" data-filter="alle" aria-pressed="true">Alles</button>
+      <button type="button" data-filter="privat" aria-pressed="false">Privat</button>
+      <button type="button" data-filter="job" aria-pressed="false">Job (S&amp;S)</button>
+      <span class="wk-legend"><i class="lg-work"></i>Science &amp; Startups 09:00–17:00 <i class="lg-night"></i>Nachtblock</span>
+    </div>
     <div class="wk-title-row" aria-live="polite">
       <span class="wk-kw">KW 49</span>
       <span class="wk-range">30. Nov – 6. Dez 2026</span>
       <span class="wk-rel">diese Woche</span>
-      <span class="wk-sum">10 Einträge · 8 draußen · 1 offen · 3 freie Tage</span>
+      <span class="wk-sum">10 Einträge · 8 draußen · 1 offen · 1 S&amp;S · 3 freie Tage</span>
     </div>
     <div class="wk-pages">
     <div class="wk-page is-past" id="kw-2026-32" data-kw="32" data-range="3.–9. Aug 2026" data-rel="vor 17 Wochen" data-sum="7 Einträge · 6 draußen · 3 freie Tage" hidden>
@@ -58,80 +65,130 @@
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">3.8.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e0">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e0">
             <span class="wk-time">08:00</span>
             <span class="wk-title">Bilt / BonaFlow</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e1">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e1">
             <span class="wk-time">17:00</span>
             <span class="wk-title">Toastmasters Tag 2026 — Repost (Website)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">4.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">5.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e8">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e8">
             <span class="wk-time">18:45</span>
             <span class="wk-title">Erste englische Rede halten</span>
             <span class="wk-chan">First Berlin (Termin)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">6.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">7.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e5">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e5">
             <span class="wk-time">12:00–15:00</span>
             <span class="wk-title"><b>Rückblick 27.7. + Einladung 10.8. (ein Post)</b></span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e2">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e2">
             <span class="wk-time">12:00–14:00</span>
             <span class="wk-title">THEMIS — Blockchain for Good gewonnen</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e4">
+          </ul>
+          </div>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e4">
             <span class="wk-time">18:30</span>
             <span class="wk-title"><b>Rückblick 27.7. (mit Namen)</b></span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">8.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">9.8.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e11">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e11">
             <span class="wk-time">18:00</span>
             <span class="wk-title"><b>Sonntagsnachricht 10.8.</b> — Rückblick + Erinnerung + Ort</span>
             <span class="wk-chan">Meetup → WhatsApp-Kanal (Community-Ankündigungen)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 7 Einträge der KW 32 mit Notizen</summary>
-      <div class="slot is-closed" id="e0" tabindex="-1">
+      <div class="slot is-closed" id="e0" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:00<span class="slot-day">Mo 3. Aug</span></div>
         <div>
           <h3 class="slot-title">Bilt / BonaFlow</h3>
@@ -141,7 +198,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e1" tabindex="-1">
+      <div class="slot is-closed" id="e1" tabindex="-1" data-kind="privat">
         <div class="slot-time">17:00<span class="slot-day">Mo 3. Aug</span></div>
         <div>
           <h3 class="slot-title">Toastmasters Tag 2026 — Repost (Website)</h3>
@@ -151,7 +208,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e8" tabindex="-1">
+      <div class="slot is-closed" id="e8" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:45<span class="slot-day">Mi 5. Aug</span></div>
         <div>
           <h3 class="slot-title">Erste englische Rede halten</h3>
@@ -161,7 +218,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e5" tabindex="-1">
+      <div class="slot is-closed" id="e5" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00–15:00<span class="slot-day">Fr 7. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Rückblick 27.7. + Einladung 10.8. (ein Post)</b></h3>
@@ -172,7 +229,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e2" tabindex="-1">
+      <div class="slot is-closed" id="e2" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00–14:00<span class="slot-day">Fr 7. Aug</span></div>
         <div>
           <h3 class="slot-title">THEMIS — Blockchain for Good gewonnen</h3>
@@ -183,7 +240,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e4" tabindex="-1">
+      <div class="slot is-closed" id="e4" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:30<span class="slot-day">Fr 7. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Rückblick 27.7. (mit Namen)</b></h3>
@@ -194,7 +251,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e11" tabindex="-1">
+      <div class="slot is-closed" id="e11" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:00<span class="slot-day">So 9. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Sonntagsnachricht 10.8.</b> — Rückblick + Erinnerung + Ort</h3>
@@ -211,96 +268,149 @@
       <div class="wk-grid">
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">10.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e10">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e10">
             <span class="wk-time">17:00</span>
             <span class="wk-title"><b>Agenda 10.8.</b></span>
             <span class="wk-chan">WhatsApp (BRM Mitglieder)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e12">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e12">
             <span class="wk-time">17:00</span>
             <span class="wk-title"><b>Rückblick 27.7. — Nachreichung</b></span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e15">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e15">
             <span class="wk-time">19:00</span>
             <span class="wk-title">Clubabend 10.8. (Termin)</span>
             <span class="wk-chan">BRM vor Ort</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">11.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e18">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e18">
             <span class="wk-time">10:00–17:30</span>
             <span class="wk-title"><b>Cognee / Cognost</b></span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e17">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e17">
             <span class="wk-time">12:00</span>
             <span class="wk-title"><b>Recap 10.8.</b></span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e14">
+          </ul>
+          </div>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e14">
             <span class="wk-time">21:00</span>
             <span class="wk-title"><b>Rueckblick 10.8. kurz</b></span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">12.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">13.8.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e16">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e16">
             <span class="wk-time">08:30</span>
             <span class="wk-title"><b>AI Builder — Ankündigung (Mitorganisator)</b></span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e19">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e19">
             <span class="wk-time">20:15</span>
             <span class="wk-title"><b>Activation Forensics (Apart Sprint „Secret Loyalties&quot;)</b></span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">14.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e20">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e20">
             <span class="wk-time">—</span>
             <span class="wk-title">Cognee-Hackathon (Termin)</span>
             <span class="wk-chan">Event vor Ort</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e22">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e22">
             <span class="wk-time">—</span>
             <span class="wk-title">Apart „Digital Minds&quot; Sprint (Termin)</span>
             <span class="wk-chan">Event vor Ort</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">15.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">16.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 10 Einträge der KW 33 mit Notizen</summary>
-      <div class="slot is-closed" id="e10" tabindex="-1">
+      <div class="slot is-closed" id="e10" tabindex="-1" data-kind="privat">
         <div class="slot-time">17:00<span class="slot-day">Mo 10. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Agenda 10.8.</b></h3>
@@ -311,7 +421,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e12" tabindex="-1">
+      <div class="slot is-closed" id="e12" tabindex="-1" data-kind="privat">
         <div class="slot-time">17:00<span class="slot-day">Mo 10. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Rückblick 27.7. — Nachreichung</b></h3>
@@ -322,7 +432,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e15" tabindex="-1">
+      <div class="slot is-closed" id="e15" tabindex="-1" data-kind="privat">
         <div class="slot-time">19:00<span class="slot-day">Mo 10. Aug</span></div>
         <div>
           <h3 class="slot-title">Clubabend 10.8. (Termin)</h3>
@@ -332,7 +442,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e18" tabindex="-1">
+      <div class="slot is-closed" id="e18" tabindex="-1" data-kind="privat">
         <div class="slot-time">10:00–17:30<span class="slot-day">Di 11. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Cognee / Cognost</b></h3>
@@ -343,7 +453,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e17" tabindex="-1">
+      <div class="slot is-closed" id="e17" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00<span class="slot-day">Di 11. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Recap 10.8.</b></h3>
@@ -354,7 +464,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e14" tabindex="-1">
+      <div class="slot is-closed" id="e14" tabindex="-1" data-kind="privat">
         <div class="slot-time">21:00<span class="slot-day">Di 11. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Rueckblick 10.8. kurz</b></h3>
@@ -365,7 +475,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e16" tabindex="-1">
+      <div class="slot is-closed" id="e16" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Do 13. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>AI Builder — Ankündigung (Mitorganisator)</b></h3>
@@ -376,7 +486,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e19" tabindex="-1">
+      <div class="slot is-closed" id="e19" tabindex="-1" data-kind="privat">
         <div class="slot-time">20:15<span class="slot-day">Do 13. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Activation Forensics (Apart Sprint „Secret Loyalties&quot;)</b></h3>
@@ -387,7 +497,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e20" tabindex="-1">
+      <div class="slot is-closed" id="e20" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Fr 14. Aug</span></div>
         <div>
           <h3 class="slot-title">Cognee-Hackathon (Termin)</h3>
@@ -398,7 +508,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e22" tabindex="-1">
+      <div class="slot is-closed" id="e22" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Fr 14. Aug</span></div>
         <div>
           <h3 class="slot-title">Apart „Digital Minds&quot; Sprint (Termin)</h3>
@@ -415,66 +525,109 @@
       <div class="wk-grid">
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">17.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e23">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e23">
             <span class="wk-time">—</span>
             <span class="wk-title"><b>AI Builder — Erinnerung</b></span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">18.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e25">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e25">
             <span class="wk-time">17:30–21:00</span>
             <span class="wk-title">AI Builder (Termin)</span>
             <span class="wk-chan">Event vor Ort</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">19.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e26">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e26">
             <span class="wk-time">17:30</span>
             <span class="wk-title"><b>AI Builder — Rückblick</b></span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">20.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">21.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">22.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">23.8.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e31">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e31">
             <span class="wk-time">18:00</span>
             <span class="wk-title"><b>Erinnerung 24.8.</b></span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 4 Einträge der KW 34 mit Notizen</summary>
-      <div class="slot is-closed" id="e23" tabindex="-1">
+      <div class="slot is-closed" id="e23" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Mo 17. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>AI Builder — Erinnerung</b></h3>
@@ -485,7 +638,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e25" tabindex="-1">
+      <div class="slot is-closed" id="e25" tabindex="-1" data-kind="privat">
         <div class="slot-time">17:30–21:00<span class="slot-day">Di 18. Aug</span></div>
         <div>
           <h3 class="slot-title">AI Builder (Termin)</h3>
@@ -496,7 +649,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e26" tabindex="-1">
+      <div class="slot is-closed" id="e26" tabindex="-1" data-kind="privat">
         <div class="slot-time">17:30<span class="slot-day">Mi 19. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>AI Builder — Rückblick</b></h3>
@@ -507,7 +660,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e31" tabindex="-1">
+      <div class="slot is-closed" id="e31" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:00<span class="slot-day">So 23. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Erinnerung 24.8.</b></h3>
@@ -524,67 +677,108 @@
       <div class="wk-grid">
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">24.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e32">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e32">
             <span class="wk-time">16:00</span>
             <span class="wk-title"><b>Agenda 24.8.</b></span>
             <span class="wk-chan">WhatsApp-Gruppe (BRM Mitglieder)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e34">
+          </ul>
+          </div>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e34">
             <span class="wk-time">19:00</span>
             <span class="wk-title"><b>Consent-Verfahren einführen</b></span>
             <span class="wk-chan">BRM (Zettel · Link · Homepage)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">25.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e35">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e35">
             <span class="wk-time">12:00</span>
             <span class="wk-title">Recap 24.8.</span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">26.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">27.8.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-free" data-entry="e37">
+          <li><button type="button" class="wk-card wk-free" data-kind="privat" data-entry="e37">
             <span class="wk-time">12:00–17:30</span>
             <span class="wk-title"><b>Frisches Material — reserviert</b></span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">28.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">29.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">30.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 4 Einträge der KW 35 mit Notizen</summary>
-      <div class="slot is-closed" id="e32" tabindex="-1">
+      <div class="slot is-closed" id="e32" tabindex="-1" data-kind="privat">
         <div class="slot-time">16:00<span class="slot-day">Mo 24. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Agenda 24.8.</b></h3>
@@ -595,7 +789,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e34" tabindex="-1">
+      <div class="slot is-closed" id="e34" tabindex="-1" data-kind="privat">
         <div class="slot-time">19:00<span class="slot-day">Mo 24. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Consent-Verfahren einführen</b></h3>
@@ -606,7 +800,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e35" tabindex="-1">
+      <div class="slot is-closed" id="e35" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00<span class="slot-day">Di 25. Aug</span></div>
         <div>
           <h3 class="slot-title">Recap 24.8.</h3>
@@ -617,7 +811,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed is-reserved" id="e37" tabindex="-1">
+      <div class="slot is-closed is-reserved" id="e37" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00–17:30<span class="slot-day">Do 27. Aug</span></div>
         <div>
           <h3 class="slot-title"><b>Frisches Material — reserviert</b></h3>
@@ -634,54 +828,87 @@
       <div class="wk-grid">
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">31.8.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">1.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">2.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">3.9.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e27">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e27">
             <span class="wk-time">08:30–17:30</span>
             <span class="wk-title"><b>Reaction Dynamics — 1. Platz Cognee × Qdrant</b></span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">4.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">5.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">6.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 1 Eintrag der KW 36 mit Notizen</summary>
-      <div class="slot is-closed" id="e27" tabindex="-1">
+      <div class="slot is-closed" id="e27" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30–17:30<span class="slot-day">Do 3. Sep</span></div>
         <div>
           <h3 class="slot-title"><b>Reaction Dynamics — 1. Platz Cognee × Qdrant</b></h3>
@@ -698,45 +925,74 @@
       <div class="wk-grid">
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">7.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">8.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">9.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">10.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">11.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">12.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">13.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
 
@@ -745,45 +1001,74 @@
       <div class="wk-grid">
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">14.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">15.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">16.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">17.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">18.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">19.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">20.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
 
@@ -792,68 +1077,106 @@
       <div class="wk-grid">
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">21.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">22.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">23.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">24.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">25.9.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e38">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e38">
             <span class="wk-time">—</span>
             <span class="wk-title">Meetup-Event 28.9. (neue Gruppe)</span>
             <span class="wk-chan">Meetup</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">26.9.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e39">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e39">
             <span class="wk-time">10:00–14:00</span>
             <span class="wk-title">Rückblick 14.9. + Einladung 28.9.</span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e40">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e40">
             <span class="wk-time">18:00</span>
             <span class="wk-title">Rückblick kurz + Einladung 28.9.</span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e41">
+          </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e41">
             <span class="wk-time">—</span>
             <span class="wk-title">Programm 28.9. + offene Rollen</span>
             <span class="wk-chan">WhatsApp-Gruppe (Mitglieder)</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">27.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 4 Einträge der KW 39 mit Notizen</summary>
-      <div class="slot is-closed" id="e38" tabindex="-1">
+      <div class="slot is-closed" id="e38" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Fr 25. Sep</span></div>
         <div>
           <h3 class="slot-title">Meetup-Event 28.9. (neue Gruppe)</h3>
@@ -863,7 +1186,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span></div>
       </div>
-      <div class="slot is-closed" id="e39" tabindex="-1">
+      <div class="slot is-closed" id="e39" tabindex="-1" data-kind="privat">
         <div class="slot-time">10:00–14:00<span class="slot-day">Sa 26. Sep</span></div>
         <div>
           <h3 class="slot-title">Rückblick 14.9. + Einladung 28.9.</h3>
@@ -874,7 +1197,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e40" tabindex="-1">
+      <div class="slot is-closed" id="e40" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:00<span class="slot-day">Sa 26. Sep</span></div>
         <div>
           <h3 class="slot-title">Rückblick kurz + Einladung 28.9.</h3>
@@ -884,7 +1207,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e41" tabindex="-1">
+      <div class="slot is-closed" id="e41" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Sa 26. Sep</span></div>
         <div>
           <h3 class="slot-title">Programm 28.9. + offene Rollen</h3>
@@ -900,54 +1223,87 @@
       <div class="wk-grid">
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">28.9.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e42">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e42">
             <span class="wk-time">19:10</span>
             <span class="wk-title">Foto-Freigabe einführen (Zettel + Ansage)</span>
             <span class="wk-chan">Clubabend + Mitgliedergruppe</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">29.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">30.9.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">1.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">2.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">3.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">4.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 1 Eintrag der KW 40 mit Notizen</summary>
-      <div class="slot is-closed" id="e42" tabindex="-1">
+      <div class="slot is-closed" id="e42" tabindex="-1" data-kind="privat">
         <div class="slot-time">19:10<span class="slot-day">Mo 28. Sep</span></div>
         <div>
           <h3 class="slot-title">Foto-Freigabe einführen (Zettel + Ansage)</h3>
@@ -963,45 +1319,74 @@
       <div class="wk-grid">
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">5.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">6.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">7.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">8.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">9.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">10.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">11.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
 
@@ -1010,45 +1395,74 @@
       <div class="wk-grid">
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">12.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">13.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">14.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">15.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">16.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">17.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">18.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
 
@@ -1057,45 +1471,74 @@
       <div class="wk-grid">
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">19.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">20.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">21.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">22.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">23.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">24.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">25.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
 
@@ -1104,67 +1547,108 @@
       <div class="wk-grid">
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">26.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">27.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">28.10.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e64">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e64">
             <span class="wk-time">17:00</span>
             <span class="wk-title">AI Builders × commIT Hack Day 20.11.: Ankündigung (erster selbst organisierter Hack)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e52">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e52">
             <span class="wk-time">13:45</span>
             <span class="wk-title">🏆 Friends with Benefits: 2. Platz Stripe × Supabase Hack</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">29.10.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">30.10.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e56">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e56">
             <span class="wk-time">12:00</span>
             <span class="wk-title">Rückblick 26.10. kurz + Einladung 9.11. mit Ort</span>
             <span class="wk-chan">WhatsApp-Kanal (Community) + Gruppe</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">31.10.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e55">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e55">
             <span class="wk-time">12:30</span>
             <span class="wk-title">Rückblick 26.10. + Einladung 9.11.</span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">1.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 4 Einträge der KW 44 mit Notizen</summary>
-      <div class="slot is-closed" id="e64" tabindex="-1">
+      <div class="slot is-closed" id="e64" tabindex="-1" data-kind="privat">
         <div class="slot-time">17:00<span class="slot-day">Mi 28. Okt</span></div>
         <div>
           <h3 class="slot-title">AI Builders × commIT Hack Day 20.11.: Ankündigung (erster selbst organisierter Hack)</h3>
@@ -1175,7 +1659,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e52" tabindex="-1">
+      <div class="slot is-closed" id="e52" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:45<span class="slot-day">Mi 28. Okt</span></div>
         <div>
           <h3 class="slot-title">🏆 Friends with Benefits: 2. Platz Stripe × Supabase Hack</h3>
@@ -1186,7 +1670,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span></div>
       </div>
-      <div class="slot is-closed" id="e56" tabindex="-1">
+      <div class="slot is-closed" id="e56" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00<span class="slot-day">Fr 30. Okt</span></div>
         <div>
           <h3 class="slot-title">Rückblick 26.10. kurz + Einladung 9.11. mit Ort</h3>
@@ -1196,7 +1680,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e55" tabindex="-1">
+      <div class="slot is-closed" id="e55" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:30<span class="slot-day">Sa 31. Okt</span></div>
         <div>
           <h3 class="slot-title">Rückblick 26.10. + Einladung 9.11.</h3>
@@ -1213,63 +1697,99 @@
       <div class="wk-grid">
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">2.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">3.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">4.11.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e58">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e58">
             <span class="wk-time">—</span>
             <span class="wk-title">Meetup-Event 9.11. anlegen</span>
             <span class="wk-chan">Meetup</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e60">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e60">
             <span class="wk-time">—</span>
             <span class="wk-title">LinkedIn-Event 9.11. anlegen + teilen</span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">5.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">6.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">7.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">8.11.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e86">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e86">
             <span class="wk-time">18:00</span>
             <span class="wk-title">Erinnerung 9.11. mit Ort</span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 3 Einträge der KW 45 mit Notizen</summary>
-      <div class="slot is-closed" id="e58" tabindex="-1">
+      <div class="slot is-closed" id="e58" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Mi 4. Nov</span></div>
         <div>
           <h3 class="slot-title">Meetup-Event 9.11. anlegen</h3>
@@ -1279,7 +1799,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e60" tabindex="-1">
+      <div class="slot is-closed" id="e60" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Mi 4. Nov</span></div>
         <div>
           <h3 class="slot-title">LinkedIn-Event 9.11. anlegen + teilen</h3>
@@ -1289,7 +1809,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e86" tabindex="-1">
+      <div class="slot is-closed" id="e86" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:00<span class="slot-day">So 8. Nov</span></div>
         <div>
           <h3 class="slot-title">Erinnerung 9.11. mit Ort</h3>
@@ -1305,68 +1825,104 @@
       <div class="wk-grid">
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">9.11.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e87">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e87">
             <span class="wk-time">10:00</span>
             <span class="wk-title">Agenda 9.11. + offene Rollen</span>
             <span class="wk-chan">WhatsApp-Gruppe (Mitglieder)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e88">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e88">
             <span class="wk-time">12:00</span>
             <span class="wk-title">Heute Abend: Erinnerung 9.11.</span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e67">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e67">
             <span class="wk-time">14:30</span>
             <span class="wk-title">Hack Day 20.11.: 11 days to go (Tracks, Partner, Credits, Cash-Preise)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">10.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">11.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">12.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">13.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">14.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">15.11.</span></div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e90">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e90">
             <span class="wk-time">—</span>
             <span class="wk-title">Rückblick 9.11. kurz + Einladung 23.11. mit Ort</span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 4 Einträge der KW 46 mit Notizen</summary>
-      <div class="slot is-closed" id="e87" tabindex="-1">
+      <div class="slot is-closed" id="e87" tabindex="-1" data-kind="privat">
         <div class="slot-time">10:00<span class="slot-day">Mo 9. Nov</span></div>
         <div>
           <h3 class="slot-title">Agenda 9.11. + offene Rollen</h3>
@@ -1376,7 +1932,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e88" tabindex="-1">
+      <div class="slot is-closed" id="e88" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00<span class="slot-day">Mo 9. Nov</span></div>
         <div>
           <h3 class="slot-title">Heute Abend: Erinnerung 9.11.</h3>
@@ -1386,7 +1942,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e67" tabindex="-1">
+      <div class="slot is-closed" id="e67" tabindex="-1" data-kind="privat">
         <div class="slot-time">14:30<span class="slot-day">Mo 9. Nov</span></div>
         <div>
           <h3 class="slot-title">Hack Day 20.11.: 11 days to go (Tracks, Partner, Credits, Cash-Preise)</h3>
@@ -1396,7 +1952,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span></div>
       </div>
-      <div class="slot is-closed" id="e90" tabindex="-1">
+      <div class="slot is-closed" id="e90" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">So 15. Nov</span></div>
         <div>
           <h3 class="slot-title">Rückblick 9.11. kurz + Einladung 23.11. mit Ort</h3>
@@ -1414,84 +1970,134 @@
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">16.11.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e75">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e75">
             <span class="wk-time">08:00</span>
             <span class="wk-title">Hack Day 20.11.: Last Call (GTM Tech Week startet)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e91">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e91">
             <span class="wk-time">12:00</span>
             <span class="wk-title">LinkedIn-Event 23.11. anlegen + teilen</span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">17.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">18.11.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e68">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e68">
             <span class="wk-time">—</span>
             <span class="wk-title">Hack Day 20.11.: 2 days to go</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">19.11.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e69">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e69">
             <span class="wk-time">—</span>
             <span class="wk-title">Hack Day 20.11.: Tomorrow</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e70">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e70">
             <span class="wk-time">—</span>
             <span class="wk-title">Hack Day 20.11.: Prizes</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e71">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e71">
             <span class="wk-time">—</span>
             <span class="wk-title">Hack Day 20.11.: Final call</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">20.11.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e78">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e78">
             <span class="wk-time">19:00</span>
             <span class="wk-title">Hack Day: Foto vom Tag (Kurzpost)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">21.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">22.11.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e92">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e92">
             <span class="wk-time">18:00</span>
             <span class="wk-title">Erinnerung 23.11. mit Ort</span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 8 Einträge der KW 47 mit Notizen</summary>
-      <div class="slot is-closed" id="e75" tabindex="-1">
+      <div class="slot is-closed" id="e75" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:00<span class="slot-day">Mo 16. Nov</span></div>
         <div>
           <h3 class="slot-title">Hack Day 20.11.: Last Call (GTM Tech Week startet)</h3>
@@ -1501,7 +2107,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e91" tabindex="-1">
+      <div class="slot is-closed" id="e91" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00<span class="slot-day">Mo 16. Nov</span></div>
         <div>
           <h3 class="slot-title">LinkedIn-Event 23.11. anlegen + teilen</h3>
@@ -1511,7 +2117,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e68" tabindex="-1">
+      <div class="slot is-closed" id="e68" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Mi 18. Nov</span></div>
         <div>
           <h3 class="slot-title">Hack Day 20.11.: 2 days to go</h3>
@@ -1521,7 +2127,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e69" tabindex="-1">
+      <div class="slot is-closed" id="e69" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Do 19. Nov</span></div>
         <div>
           <h3 class="slot-title">Hack Day 20.11.: Tomorrow</h3>
@@ -1531,7 +2137,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e70" tabindex="-1">
+      <div class="slot is-closed" id="e70" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Do 19. Nov</span></div>
         <div>
           <h3 class="slot-title">Hack Day 20.11.: Prizes</h3>
@@ -1541,7 +2147,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e71" tabindex="-1">
+      <div class="slot is-closed" id="e71" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Do 19. Nov</span></div>
         <div>
           <h3 class="slot-title">Hack Day 20.11.: Final call</h3>
@@ -1551,7 +2157,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e78" tabindex="-1">
+      <div class="slot is-closed" id="e78" tabindex="-1" data-kind="privat">
         <div class="slot-time">19:00<span class="slot-day">Fr 20. Nov</span></div>
         <div>
           <h3 class="slot-title">Hack Day: Foto vom Tag (Kurzpost)</h3>
@@ -1561,7 +2167,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e92" tabindex="-1">
+      <div class="slot is-closed" id="e92" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:00<span class="slot-day">So 22. Nov</span></div>
         <div>
           <h3 class="slot-title">Erinnerung 23.11. mit Ort</h3>
@@ -1577,63 +2183,99 @@
       <div class="wk-grid">
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">23.11.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e93">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e93">
             <span class="wk-time">10:00</span>
             <span class="wk-title">Agenda 23.11. + offene Rollen</span>
             <span class="wk-chan">WhatsApp-Gruppe (Mitglieder)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e94">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e94">
             <span class="wk-time">12:00</span>
             <span class="wk-title">Heute Abend: Erinnerung 23.11.</span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">24.11.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e54">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e54">
             <span class="wk-time">—</span>
             <span class="wk-title">mloda: „Last call“ Call for Plugins (Teaser, Feed)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">25.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">26.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">27.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">28.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">29.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 3 Einträge der KW 48 mit Notizen</summary>
-      <div class="slot is-closed" id="e93" tabindex="-1">
+      <div class="slot is-closed" id="e93" tabindex="-1" data-kind="privat">
         <div class="slot-time">10:00<span class="slot-day">Mo 23. Nov</span></div>
         <div>
           <h3 class="slot-title">Agenda 23.11. + offene Rollen</h3>
@@ -1643,7 +2285,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e94" tabindex="-1">
+      <div class="slot is-closed" id="e94" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00<span class="slot-day">Mo 23. Nov</span></div>
         <div>
           <h3 class="slot-title">Heute Abend: Erinnerung 23.11.</h3>
@@ -1653,7 +2295,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e54" tabindex="-1">
+      <div class="slot is-closed" id="e54" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Di 24. Nov</span></div>
         <div>
           <h3 class="slot-title">mloda: „Last call“ Call for Plugins (Teaser, Feed)</h3>
@@ -1666,100 +2308,152 @@
       </div>
       </details>
     </div>
-    <div class="wk-page is-current" id="kw-2026-49" data-kw="49" data-range="30. Nov – 6. Dez 2026" data-rel="diese Woche" data-sum="10 Einträge · 8 draußen · 1 offen · 3 freie Tage">
+    <div class="wk-page is-current" id="kw-2026-49" data-kw="49" data-range="30. Nov – 6. Dez 2026" data-rel="diese Woche" data-sum="10 Einträge · 8 draußen · 1 offen · 1 S&amp;S · 3 freie Tage">
       <div class="wk-grid">
         <div class="wk-day is-past is-empty">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">30.11.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-past is-empty">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">1.12.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-past">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">2.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e79">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e79">
             <span class="wk-time">08:30</span>
             <span class="wk-title">Hack Day: Rückblick + Gewinner</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-skipped" data-entry="e95">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-skipped" data-kind="privat" data-entry="e95">
             <span class="wk-time">12:00</span>
             <span class="wk-title">Rückblick 23.11. + Einladung 7.12./14.12.</span>
             <span class="wk-chan">BRM Page</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e125">
+          </ul>
+          </div>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e125">
             <span class="wk-time">17:30</span>
             <span class="wk-title">cleandrive: Feed-Post</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e96">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e96">
             <span class="wk-time">18:00</span>
             <span class="wk-title">Rückblick 23.11. kurz</span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e97">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e97">
             <span class="wk-time">18:05</span>
             <span class="wk-title">Einladung 7.12. + 14.12. (eigene Nachricht)</span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-past">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">3.12.</span></div>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e98">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e98">
             <span class="wk-time">13:30</span>
             <span class="wk-title">🏆 mloda Call for Plugins Runde 2 gewonnen: eForms (EU-Ausschreibungen, bis zum Feld belegt)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e53">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e53">
             <span class="wk-time">16:20</span>
             <span class="wk-title">mloda: LinkedIn-Artikel „AI Can Give You a Revenue Figure. Can You Check It?“ + Feed-Post</span>
             <span class="wk-chan">Personal LinkedIn (Artikel) Medium</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-past">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">4.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-done" data-entry="e62">
+          <li><button type="button" class="wk-card wk-done" data-kind="privat" data-entry="e62">
             <span class="wk-time">08:30</span>
             <span class="wk-title">Kitsune MCP: Feed-Post (Hot-Reload-Launch)</span>
             <span class="wk-chan">Personal LinkedIn</span>
-          </button></li>
-          <li><button type="button" class="wk-card wk-done" data-entry="e73">
-            <span class="wk-time">13:30</span>
-            <span class="wk-title">🆕 Neue Rolle: Start bei Science &amp; Startups</span>
-            <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-done is-job" data-kind="job" data-entry="e73">
+            <span class="wk-time">13:30<span class="wk-tag">S&amp;S</span></span>
+            <span class="wk-title">🆕 Neue Rolle: Start bei Science &amp; Startups</span>
+            <span class="wk-chan">Personal LinkedIn</span>
+            
+          </button></li>
+          </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-past is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">5.12.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-today">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">6.12.</span></div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e82">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e82">
             <span class="wk-time">23:00</span>
             <span class="wk-title">AI Slop: 72 Tools für Maintainer (Medium)</span>
             <span class="wk-chan">Medium</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 10 Einträge der KW 49 mit Notizen</summary>
-      <div class="slot is-closed" id="e79" tabindex="-1">
+      <div class="slot is-closed" id="e79" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Mi 2. Dez</span></div>
         <div>
           <h3 class="slot-title">Hack Day: Rückblick + Gewinner</h3>
@@ -1770,7 +2464,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e95" tabindex="-1">
+      <div class="slot is-closed" id="e95" tabindex="-1" data-kind="privat">
         <div class="slot-time">12:00<span class="slot-day">Mi 2. Dez</span></div>
         <div>
           <h3 class="slot-title">Rückblick 23.11. + Einladung 7.12./14.12.</h3>
@@ -1781,7 +2475,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-skipped">skipped</span></div>
       </div>
-      <div class="slot is-closed" id="e125" tabindex="-1">
+      <div class="slot is-closed" id="e125" tabindex="-1" data-kind="privat">
         <div class="slot-time">17:30<span class="slot-day">Mi 2. Dez</span></div>
         <div>
           <h3 class="slot-title">cleandrive: Feed-Post</h3>
@@ -1792,7 +2486,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e96" tabindex="-1">
+      <div class="slot is-closed" id="e96" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:00<span class="slot-day">Mi 2. Dez</span></div>
         <div>
           <h3 class="slot-title">Rückblick 23.11. kurz</h3>
@@ -1802,7 +2496,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e97" tabindex="-1">
+      <div class="slot is-closed" id="e97" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:05<span class="slot-day">Mi 2. Dez</span></div>
         <div>
           <h3 class="slot-title">Einladung 7.12. + 14.12. (eigene Nachricht)</h3>
@@ -1812,7 +2506,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e98" tabindex="-1">
+      <div class="slot is-closed" id="e98" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:30<span class="slot-day">Do 3. Dez</span></div>
         <div>
           <h3 class="slot-title">🏆 mloda Call for Plugins Runde 2 gewonnen: eForms (EU-Ausschreibungen, bis zum Feld belegt)</h3>
@@ -1822,7 +2516,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span></div>
       </div>
-      <div class="slot is-closed" id="e53" tabindex="-1">
+      <div class="slot is-closed" id="e53" tabindex="-1" data-kind="privat">
         <div class="slot-time">16:20<span class="slot-day">Do 3. Dez</span></div>
         <div>
           <h3 class="slot-title">mloda: LinkedIn-Artikel „AI Can Give You a Revenue Figure. Can You Check It?“ + Feed-Post</h3>
@@ -1833,7 +2527,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span></div>
       </div>
-      <div class="slot is-closed" id="e62" tabindex="-1">
+      <div class="slot is-closed" id="e62" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Fr 4. Dez</span></div>
         <div>
           <h3 class="slot-title">Kitsune MCP: Feed-Post (Hot-Reload-Launch)</h3>
@@ -1844,7 +2538,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot is-closed" id="e73" tabindex="-1">
+      <div class="slot is-closed" id="e73" tabindex="-1" data-kind="job">
         <div class="slot-time">13:30<span class="slot-day">Fr 4. Dez</span></div>
         <div>
           <h3 class="slot-title">🆕 Neue Rolle: Start bei Science &amp; Startups</h3>
@@ -1855,7 +2549,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-posted">posted</span><span class="chip-sub">live_url fehlt</span></div>
       </div>
-      <div class="slot" id="e82" tabindex="-1">
+      <div class="slot" id="e82" tabindex="-1" data-kind="privat">
         <div class="slot-time">23:00<span class="slot-day">heute</span></div>
         <div>
           <h3 class="slot-title">AI Slop: 72 Tools für Maintainer (Medium)</h3>
@@ -1868,142 +2562,218 @@
       </div>
       </details>
     </div>
-    <div class="wk-page" id="kw-2026-50" data-kw="50" data-range="7.–13. Dez 2026" data-rel="nächste Woche" data-sum="19 Einträge · 19 offen · 0 freie Tage" hidden>
+    <div class="wk-page" id="kw-2026-50" data-kw="50" data-range="7.–13. Dez 2026" data-rel="nächste Woche" data-sum="19 Einträge · 18 offen · 1 S&amp;S · 0 freie Tage" hidden>
       <div class="wk-grid">
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">7.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-review" data-entry="e105">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e105">
             <span class="wk-time">08:25</span>
             <span class="wk-title">Dream Orchestra: LinkedIn-Artikel</span>
             <span class="wk-chan">Personal LinkedIn (Artikel)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-review" data-entry="e81">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e81">
             <span class="wk-time">08:30</span>
             <span class="wk-title">Dream Orchestra: 3. Platz Dream Labs (Feed)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e107">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e107">
             <span class="wk-time">13:30</span>
             <span class="wk-title">AI Slop: Teaser (Feed)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-review" data-entry="e102">
+          </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e102">
             <span class="wk-time">22:00</span>
             <span class="wk-title">Kitsune MCP: Reddit r/mcp „I built hot-reload for MCP servers“</span>
             <span class="wk-chan">Reddit r/mcp</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-review" data-entry="e108">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e108">
             <span class="wk-time">23:00</span>
             <span class="wk-title">Agenten &amp; Preise: Medium-Langfassung</span>
             <span class="wk-chan">Medium</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">8.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-review" data-entry="e65">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e65">
             <span class="wk-time">08:30</span>
             <span class="wk-title">Agenten &amp; Preise: How price-aware are AI agents? (Apart Collusion Sprint)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e84">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e84">
             <span class="wk-time">13:30</span>
             <span class="wk-title">Sayproof: den Vortrag prüfen, bevor man ihn hält</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-review" data-entry="e83">
+          </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e83">
             <span class="wk-time">23:00</span>
             <span class="wk-title">mloda: Medium „One Stubborn Subtotal“ (heute Nacht)</span>
             <span class="wk-chan">Medium</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">9.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e66">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e66">
             <span class="wk-time">08:30</span>
             <span class="wk-title">Nullcard: erfundene Wörter, gleicher Score</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e77">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e77">
             <span class="wk-time">13:30</span>
             <span class="wk-title">🔍 KI unter der Lupe #1: Gateway-Skill entwickeln &amp; messen — Claude Code → Langfuse-Tracing + Skill-Eval</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-review" data-entry="e103">
+          </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e103">
             <span class="wk-time">22:00</span>
             <span class="wk-title">Kitsune MCP: Reddit r/ClaudeAI „my agent tests the tools it writes“</span>
             <span class="wk-chan">Reddit r/ClaudeAI</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">10.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e72">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e72">
             <span class="wk-time">08:30</span>
             <span class="wk-title">GLiNER2 als 18-ms-Aktionsklassifikator (Apart AI Incident Response Sprint)</span>
             <span class="wk-chan">Personal LinkedIn</span>
-          </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e74">
-            <span class="wk-time">13:30</span>
-            <span class="wk-title">Wie ich den Job bekommen habe: Interviews, Coaching, Danke (Masterschool, Arman)</span>
-            <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-open is-job" data-kind="job" data-entry="e74">
+            <span class="wk-time">13:30<span class="wk-tag">S&amp;S</span></span>
+            <span class="wk-title">Wie ich den Job bekommen habe: Interviews, Coaching, Danke (Masterschool, Arman)</span>
+            <span class="wk-chan">Personal LinkedIn</span>
+            
+          </button></li>
+          </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">11.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e76">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e76">
             <span class="wk-time">08:30</span>
             <span class="wk-title">Soteria: 3. Platz beim Flower-Hackathon, Delegation zwischen Agenten</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e111">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e111">
             <span class="wk-time">13:30</span>
             <span class="wk-title">GitHub Stars Analyzer: 3D-Karte deiner Stars</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">12.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-review" data-entry="e100">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e100">
             <span class="wk-time">15:00</span>
             <span class="wk-title">Kitsune MCP: Show HN „hot-reload for MCP servers, so agents can test their own tools“</span>
             <span class="wk-chan">Hacker News (Show HN)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-review" data-entry="e101">
+          </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e101">
             <span class="wk-time">22:00</span>
             <span class="wk-title">Kitsune MCP: Discord-Showcases (MCP Discord, Claude Developers)</span>
             <span class="wk-chan">Discord</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e112">
+          <li><button type="button" class="wk-card wk-free" data-kind="privat" data-entry="e112">
             <span class="wk-time">—</span>
             <span class="wk-title">Wochenende 12./13.12.: frei für Frisches</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">13.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e120">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e120">
             <span class="wk-time">18:00</span>
             <span class="wk-title">Rückblick 7.12. kurz + Erinnerung 14.12. mit Ort</span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 19 Einträge der KW 50 mit Notizen</summary>
-      <div class="slot" id="e105" tabindex="-1">
+      <div class="slot" id="e105" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:25<span class="slot-day">morgen</span></div>
         <div>
           <h3 class="slot-title">Dream Orchestra: LinkedIn-Artikel</h3>
@@ -2014,7 +2784,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e81" tabindex="-1">
+      <div class="slot" id="e81" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">morgen</span></div>
         <div>
           <h3 class="slot-title">Dream Orchestra: 3. Platz Dream Labs (Feed)</h3>
@@ -2025,7 +2795,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e107" tabindex="-1">
+      <div class="slot" id="e107" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:30<span class="slot-day">morgen</span></div>
         <div>
           <h3 class="slot-title">AI Slop: Teaser (Feed)</h3>
@@ -2035,7 +2805,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-ready">ready</span></div>
       </div>
-      <div class="slot" id="e102" tabindex="-1">
+      <div class="slot" id="e102" tabindex="-1" data-kind="privat">
         <div class="slot-time">22:00<span class="slot-day">morgen</span></div>
         <div>
           <h3 class="slot-title">Kitsune MCP: Reddit r/mcp „I built hot-reload for MCP servers“</h3>
@@ -2045,7 +2815,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e108" tabindex="-1">
+      <div class="slot" id="e108" tabindex="-1" data-kind="privat">
         <div class="slot-time">23:00<span class="slot-day">morgen</span></div>
         <div>
           <h3 class="slot-title">Agenten &amp; Preise: Medium-Langfassung</h3>
@@ -2055,7 +2825,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 4/5 · Aktualität 0/10 · Timing 5/10">49</span><span class="chip-sub">W 4/5 · A 0/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e65" tabindex="-1">
+      <div class="slot" id="e65" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Di 8. Dez</span></div>
         <div>
           <h3 class="slot-title">Agenten &amp; Preise: How price-aware are AI agents? (Apart Collusion Sprint)</h3>
@@ -2066,7 +2836,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 4/5 · Aktualität 0/10 · Timing 5/10">49</span><span class="chip-sub">W 4/5 · A 0/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e84" tabindex="-1">
+      <div class="slot" id="e84" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:30<span class="slot-day">Di 8. Dez</span></div>
         <div>
           <h3 class="slot-title">Sayproof: den Vortrag prüfen, bevor man ihn hält</h3>
@@ -2077,7 +2847,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 3/5 · Aktualität 0/10 · Timing 5/10">40</span><span class="chip-sub">W 3/5 · A 0/10 · T 5/10</span><span class="chip chip-drafting">drafting</span></div>
       </div>
-      <div class="slot" id="e83" tabindex="-1">
+      <div class="slot" id="e83" tabindex="-1" data-kind="privat">
         <div class="slot-time">23:00<span class="slot-day">Di 8. Dez</span></div>
         <div>
           <h3 class="slot-title">mloda: Medium „One Stubborn Subtotal“ (heute Nacht)</h3>
@@ -2088,7 +2858,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e66" tabindex="-1">
+      <div class="slot" id="e66" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Mi 9. Dez</span></div>
         <div>
           <h3 class="slot-title">Nullcard: erfundene Wörter, gleicher Score</h3>
@@ -2099,7 +2869,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-mid" title="Wichtigkeit 4/5 · Aktualität 5/10 · Timing 5/10">64</span><span class="chip-sub">W 4/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e77" tabindex="-1">
+      <div class="slot" id="e77" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:30<span class="slot-day">Mi 9. Dez</span></div>
         <div>
           <h3 class="slot-title">🔍 KI unter der Lupe #1: Gateway-Skill entwickeln &amp; messen — Claude Code → Langfuse-Tracing + Skill-Eval</h3>
@@ -2110,7 +2880,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-mid" title="Wichtigkeit 3/5 · Aktualität 5/10 · Timing 5/10">55</span><span class="chip-sub">W 3/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e103" tabindex="-1">
+      <div class="slot" id="e103" tabindex="-1" data-kind="privat">
         <div class="slot-time">22:00<span class="slot-day">Mi 9. Dez</span></div>
         <div>
           <h3 class="slot-title">Kitsune MCP: Reddit r/ClaudeAI „my agent tests the tools it writes“</h3>
@@ -2120,7 +2890,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e72" tabindex="-1">
+      <div class="slot" id="e72" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Do 10. Dez</span></div>
         <div>
           <h3 class="slot-title">GLiNER2 als 18-ms-Aktionsklassifikator (Apart AI Incident Response Sprint)</h3>
@@ -2131,7 +2901,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 3/5 · Aktualität 0/10 · Timing 5/10">40</span><span class="chip-sub">W 3/5 · A 0/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e74" tabindex="-1">
+      <div class="slot" id="e74" tabindex="-1" data-kind="job">
         <div class="slot-time">13:30<span class="slot-day">Do 10. Dez</span></div>
         <div>
           <h3 class="slot-title">Wie ich den Job bekommen habe: Interviews, Coaching, Danke (Masterschool, Arman)</h3>
@@ -2141,7 +2911,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-drafting">drafting</span></div>
       </div>
-      <div class="slot" id="e76" tabindex="-1">
+      <div class="slot" id="e76" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Fr 11. Dez</span></div>
         <div>
           <h3 class="slot-title">Soteria: 3. Platz beim Flower-Hackathon, Delegation zwischen Agenten</h3>
@@ -2152,7 +2922,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 3/5 · Aktualität 0/10 · Timing 5/10">40</span><span class="chip-sub">W 3/5 · A 0/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e111" tabindex="-1">
+      <div class="slot" id="e111" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:30<span class="slot-day">Fr 11. Dez</span></div>
         <div>
           <h3 class="slot-title">GitHub Stars Analyzer: 3D-Karte deiner Stars</h3>
@@ -2162,7 +2932,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e100" tabindex="-1">
+      <div class="slot" id="e100" tabindex="-1" data-kind="privat">
         <div class="slot-time">15:00<span class="slot-day">Sa 12. Dez</span></div>
         <div>
           <h3 class="slot-title">Kitsune MCP: Show HN „hot-reload for MCP servers, so agents can test their own tools“</h3>
@@ -2173,7 +2943,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e101" tabindex="-1">
+      <div class="slot" id="e101" tabindex="-1" data-kind="privat">
         <div class="slot-time">22:00<span class="slot-day">Sa 12. Dez</span></div>
         <div>
           <h3 class="slot-title">Kitsune MCP: Discord-Showcases (MCP Discord, Claude Developers)</h3>
@@ -2183,7 +2953,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e112" tabindex="-1">
+      <div class="slot is-reserved" id="e112" tabindex="-1" data-kind="privat">
         <div class="slot-time">—<span class="slot-day">Sa 12. Dez</span></div>
         <div>
           <h3 class="slot-title">Wochenende 12./13.12.: frei für Frisches</h3>
@@ -2191,9 +2961,9 @@
           <p class="slot-note">Bewusst leer (Regel: ein Slot/Woche frei). Kandidat: Zwischenzug (Schach ↔ KI).</p>
           
         </div>
-        <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
+        <div class="slot-status"><span class="chip chip-free">frei</span><span class="chip-sub">Entscheidung am Vorabend</span></div>
       </div>
-      <div class="slot" id="e120" tabindex="-1">
+      <div class="slot" id="e120" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:00<span class="slot-day">So 13. Dez</span></div>
         <div>
           <h3 class="slot-title">Rückblick 7.12. kurz + Erinnerung 14.12. mit Ort</h3>
@@ -2205,103 +2975,165 @@
       </div>
       </details>
     </div>
-    <div class="wk-page" id="kw-2026-51" data-kw="51" data-range="14.–20. Dez 2026" data-rel="in 2 Wochen" data-sum="11 Einträge · 11 offen · 1 freier Tag" hidden>
+    <div class="wk-page" id="kw-2026-51" data-kw="51" data-range="14.–20. Dez 2026" data-rel="in 2 Wochen" data-sum="11 Einträge · 10 offen · 1 S&amp;S · 1 in der Arbeitszeit ohne Scheduler · 1 freier Tag" hidden>
       <div class="wk-grid">
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mo</span><span class="wk-date">14.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-review" data-entry="e63">
+          <li><button type="button" class="wk-card wk-review" data-kind="privat" data-entry="e63">
             <span class="wk-time">08:30</span>
             <span class="wk-title">Kitsune MCP: LinkedIn-Artikel „I was my AI agent's reload button. So I gave it its own.“</span>
             <span class="wk-chan">Personal LinkedIn (Artikel-Editor)</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e115">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e115">
             <span class="wk-time">13:30</span>
             <span class="wk-title">Mia: der Care-Companion, den ich nicht eingereicht habe</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Di</span><span class="wk-date">15.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e110">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e110">
             <span class="wk-time">08:30</span>
             <span class="wk-title">protect-against-force-pushes: „Ein Agent-Befehl kann jedes Repo löschen“</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e116">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e116">
             <span class="wk-time">13:30</span>
             <span class="wk-title">Speech Prep Studio (Toastmasters × Tooling)</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Mi</span><span class="wk-date">16.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e114">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e114">
             <span class="wk-time">08:30</span>
             <span class="wk-title">free-llm-proxy-router: „Freie LLMs, ein Endpoint“</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e117">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e117">
             <span class="wk-time">13:30</span>
             <span class="wk-title">🔍 KI unter der Lupe #2: Agnostic agents — kein Tool, keine Maschine, kein Anbieter heiraten</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Do</span><span class="wk-date">17.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e118">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e118">
             <span class="wk-time">08:30</span>
             <span class="wk-title">Zwischenzug: Schach-Trainingsdossier (2171 FIDE → GM) — Schach ↔ KI</span>
             <span class="wk-chan">Personal LinkedIn</span>
-          </button></li>
-          <li><button type="button" class="wk-card wk-blocked" data-entry="e109">
-            <span class="wk-time">13:30</span>
-            <span class="wk-title">Science &amp; Startups: Ökosystem #1</span>
-            <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-blocked is-job is-clash" data-kind="job" data-entry="e109" title="Geht in der Arbeitszeit live und liegt nicht im Scheduler">
+            <span class="wk-time">13:30<span class="wk-tag">S&amp;S</span></span>
+            <span class="wk-title">Science &amp; Startups: Ökosystem #1</span>
+            <span class="wk-chan">Personal LinkedIn</span>
+            <span class="wk-warn">Arbeitszeit · nicht im Scheduler</span>
+          </button></li>
+          </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">Fr</span><span class="wk-date">18.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e85">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e85">
             <span class="wk-time">08:30</span>
             <span class="wk-title">Was mir 9+ Berliner Hackathons beigebracht haben</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
-          <li><button type="button" class="wk-card wk-open" data-entry="e119">
+          </ul>
+          <div class="wk-band wk-band-work" title="Science &amp; Startups, 09:00–17:00">
+            <span class="wk-band-label">S&amp;S 9–17</span>
+          <ul class="wk-list">
+          <li><button type="button" class="wk-card wk-free" data-kind="privat" data-entry="e119">
             <span class="wk-time">13:30</span>
             <span class="wk-title">Fr 18.12. 13:30 + Wochenende 19./20.12.: frei für Frisches</span>
             <span class="wk-chan">Personal LinkedIn</span>
+            
           </button></li>
           </ul>
+          </div>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day is-empty">
           <div class="wk-head"><span class="wk-dow">Sa</span><span class="wk-date">19.12.</span></div>
-          <ul class="wk-list">
-            <li class="wk-none">frei</li>
-          </ul>
+          <ul class="wk-list"><li class="wk-none">frei</li></ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
         <div class="wk-day">
           <div class="wk-head"><span class="wk-dow">So</span><span class="wk-date">20.12.</span></div>
           <ul class="wk-list">
-          <li><button type="button" class="wk-card wk-open" data-entry="e121">
+          <li><button type="button" class="wk-card wk-open" data-kind="privat" data-entry="e121">
             <span class="wk-time">18:00</span>
             <span class="wk-title">Rückblick 14.12. kurz + nächster Termin</span>
             <span class="wk-chan">WhatsApp-Kanal (Community)</span>
+            
           </button></li>
           </ul>
+          <div class="wk-band wk-band-night" title="Nachtblock: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">Nachtblock 22–1:30</span>
+
+          </div>
         </div>
       </div>
       <details class="wk-detail">
         <summary>Alle 11 Einträge der KW 51 mit Notizen</summary>
-      <div class="slot" id="e63" tabindex="-1">
+      <div class="slot" id="e63" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Mo 14. Dez</span></div>
         <div>
           <h3 class="slot-title">Kitsune MCP: LinkedIn-Artikel „I was my AI agent's reload button. So I gave it its own.“</h3>
@@ -2312,7 +3144,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot" id="e115" tabindex="-1">
+      <div class="slot" id="e115" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:30<span class="slot-day">Mo 14. Dez</span></div>
         <div>
           <h3 class="slot-title">Mia: der Care-Companion, den ich nicht eingereicht habe</h3>
@@ -2322,7 +3154,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e110" tabindex="-1">
+      <div class="slot" id="e110" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Di 15. Dez</span></div>
         <div>
           <h3 class="slot-title">protect-against-force-pushes: „Ein Agent-Befehl kann jedes Repo löschen“</h3>
@@ -2332,7 +3164,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e116" tabindex="-1">
+      <div class="slot" id="e116" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:30<span class="slot-day">Di 15. Dez</span></div>
         <div>
           <h3 class="slot-title">Speech Prep Studio (Toastmasters × Tooling)</h3>
@@ -2342,7 +3174,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e114" tabindex="-1">
+      <div class="slot" id="e114" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Mi 16. Dez</span></div>
         <div>
           <h3 class="slot-title">free-llm-proxy-router: „Freie LLMs, ein Endpoint“</h3>
@@ -2352,7 +3184,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e117" tabindex="-1">
+      <div class="slot" id="e117" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:30<span class="slot-day">Mi 16. Dez</span></div>
         <div>
           <h3 class="slot-title">🔍 KI unter der Lupe #2: Agnostic agents — kein Tool, keine Maschine, kein Anbieter heiraten</h3>
@@ -2362,7 +3194,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e118" tabindex="-1">
+      <div class="slot" id="e118" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Do 17. Dez</span></div>
         <div>
           <h3 class="slot-title">Zwischenzug: Schach-Trainingsdossier (2171 FIDE → GM) — Schach ↔ KI</h3>
@@ -2372,7 +3204,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e109" tabindex="-1">
+      <div class="slot" id="e109" tabindex="-1" data-kind="job">
         <div class="slot-time">13:30<span class="slot-day">Do 17. Dez</span></div>
         <div>
           <h3 class="slot-title">Science &amp; Startups: Ökosystem #1</h3>
@@ -2382,7 +3214,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-blocked">blocked</span><span class="chip-sub">blockiert</span></div>
       </div>
-      <div class="slot" id="e85" tabindex="-1">
+      <div class="slot" id="e85" tabindex="-1" data-kind="privat">
         <div class="slot-time">08:30<span class="slot-day">Fr 18. Dez</span></div>
         <div>
           <h3 class="slot-title">Was mir 9+ Berliner Hackathons beigebracht haben</h3>
@@ -2393,7 +3225,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-mid" title="Wichtigkeit 4/5 · Aktualität 5/10 · Timing 5/10">64</span><span class="chip-sub">W 4/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
       </div>
-      <div class="slot" id="e119" tabindex="-1">
+      <div class="slot is-reserved" id="e119" tabindex="-1" data-kind="privat">
         <div class="slot-time">13:30<span class="slot-day">Fr 18. Dez</span></div>
         <div>
           <h3 class="slot-title">Fr 18.12. 13:30 + Wochenende 19./20.12.: frei für Frisches</h3>
@@ -2401,9 +3233,9 @@
           <p class="slot-note">🗓 6.12.: freier Slot KW 51 (Regel). Vor Weihnachten sinkt die Reichweite → starke Posts liegen davor.</p>
           
         </div>
-        <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
+        <div class="slot-status"><span class="chip chip-free">frei</span><span class="chip-sub">Entscheidung am Vorabend</span></div>
       </div>
-      <div class="slot" id="e121" tabindex="-1">
+      <div class="slot" id="e121" tabindex="-1" data-kind="privat">
         <div class="slot-time">18:00<span class="slot-day">So 20. Dez</span></div>
         <div>
           <h3 class="slot-title">Rückblick 14.12. kurz + nächster Termin</h3>
@@ -2613,7 +3445,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-review">review</span><span class="chip-sub">wartet auf Freigabe</span></div>
       </div>
-      <div class="slot">
+      <div class="slot is-reserved">
         <div class="slot-time">—<span class="slot-day">Sa 12. Dez</span></div>
         <div>
           <h3 class="slot-title">Wochenende 12./13.12.: frei für Frisches</h3>
@@ -2621,7 +3453,7 @@
           <p class="slot-note">Bewusst leer (Regel: ein Slot/Woche frei). Kandidat: Zwischenzug (Schach ↔ KI).</p>
           
         </div>
-        <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
+        <div class="slot-status"><span class="chip chip-free">frei</span><span class="chip-sub">Entscheidung am Vorabend</span></div>
       </div>
       <div class="slot">
         <div class="slot-time">18:00<span class="slot-day">So 13. Dez</span></div>
@@ -2714,7 +3546,7 @@
         </div>
         <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-blocked">blocked</span><span class="chip-sub">blockiert</span></div>
       </div>
-      <div class="slot">
+      <div class="slot is-reserved">
         <div class="slot-time">13:30<span class="slot-day">Fr 18. Dez</span></div>
         <div>
           <h3 class="slot-title">Fr 18.12. 13:30 + Wochenende 19./20.12.: frei für Frisches</h3>
@@ -2722,7 +3554,7 @@
           <p class="slot-note">🗓 6.12.: freier Slot KW 51 (Regel). Vor Weihnachten sinkt die Reichweite → starke Posts liegen davor.</p>
           
         </div>
-        <div class="slot-status"><span class="chip chip-score score-lo" title="Wichtigkeit 2/5 · Aktualität 5/10 · Timing 5/10 · Wichtigkeit geschätzt (nicht in docs/priority.json)">46</span><span class="chip-sub">W 2/5 · A 5/10 · T 5/10</span><span class="chip chip-planned">planned</span></div>
+        <div class="slot-status"><span class="chip chip-free">frei</span><span class="chip-sub">Entscheidung am Vorabend</span></div>
       </div>
       <div class="slot">
         <div class="slot-time">18:00<span class="slot-day">So 20. Dez</span></div>
@@ -4014,6 +4846,8 @@
     const num = e.target.closest(".wk-num");
     if (num) return show(Number(num.dataset.idx), { focus: true });
     if (e.target.closest(".wk-home")) return show(HOME);
+    const f = e.target.closest(".wk-filter [data-filter]");
+    if (f) return setFilter(f.dataset.filter);
     const card = e.target.closest(".wk-card");
     if (card) {
       const row = document.getElementById(card.dataset.entry);
@@ -4032,6 +4866,13 @@
     else if (e.key === "ArrowRight") { e.preventDefault(); show(idx + 1); }
     else if (e.key === "h" || e.key === "H") show(HOME);
   });
+
+  function setFilter(v) {
+    sec.dataset.show = v;
+    sec.querySelectorAll(".wk-filter [data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === v)));
+    try { localStorage.setItem("plan-filter", v); } catch (_) {}
+  }
+  try { setFilter(localStorage.getItem("plan-filter") || "alle"); } catch (_) { setFilter("alle"); }
 
   addEventListener("resize", renderPager);
   const fromHash = () => W.findIndex(w => "#" + w.id === location.hash);

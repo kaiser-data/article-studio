@@ -312,3 +312,52 @@ body { padding-bottom: 80px; }
 .score-mid { color: var(--accent-2); border-color: var(--accent-2); }
 .score-lo  { color: var(--text-dim); border-color: var(--line-2); }
 .plan-hidden { color: var(--text-dim2); font-size: 12px; margin: 4px 0 24px; }
+
+/* ---------- the day job, kept visibly apart (docs/work.json) ----------
+   Work hours are a hatched grey band: that time belongs to the employer, and a post
+   inside it must already sit in the scheduler. The night band is the editorial window
+   and carries the only tint of the accent. Job posts wear a small blue tag, nothing more. */
+.wk-band {
+  border-radius: 6px; padding: 5px 6px 6px; margin: 6px -3px 0;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.wk-band-label { font-family: var(--mono); font-size: 9.5px; color: var(--text-dim2); }
+.wk-band-work {
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(154,164,181,.07) 6px 12px), var(--bg-2);
+  border: 1px solid var(--line);
+}
+.wk-band-night {
+  margin-top: auto; background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.wk-band-night .wk-band-label { color: var(--accent-2); }
+.wk-band .wk-list { gap: 5px; }
+.wk-day > .wk-list + .wk-band-work, .wk-band + .wk-list { margin-top: 6px; }
+
+.wk-tag {
+  font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--idea);
+  border: 1px solid var(--idea); border-radius: 3px; padding: 0 3px; margin-left: 6px;
+}
+.wk-card.is-clash { background: color-mix(in srgb, var(--danger) 12%, transparent); border-left-color: var(--danger); }
+.wk-warn { font-size: 10px; font-weight: 600; color: var(--danger); margin-top: 2px; }
+
+.wk-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 10px; font-size: 12.5px; }
+.wk-filter-label { color: var(--text-dim2); margin-right: 2px; }
+.wk-filter button {
+  font: inherit; color: var(--text-dim); background: none; border: 0; padding: 4px 6px; cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.wk-filter button:hover { color: var(--text); }
+.wk-filter button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.wk-filter button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.wk-legend { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-dim2); }
+.wk-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-left: 6px; }
+.wk-legend .lg-work { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(154,164,181,.25) 3px 6px), var(--bg-2); border: 1px solid var(--line-2); }
+.wk-legend .lg-night { background: color-mix(in srgb, var(--accent) 20%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+
+.wk-sec[data-show="privat"] .wk-card[data-kind="job"],
+.wk-sec[data-show="job"] .wk-card[data-kind="privat"],
+.wk-sec[data-show="privat"] .slot[data-kind="job"],
+.wk-sec[data-show="job"] .slot[data-kind="privat"] { display: none; }
+
+@media (max-width: 560px) { .wk-legend { margin-left: 0; width: 100%; } }

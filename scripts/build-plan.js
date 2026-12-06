@@ -146,11 +146,11 @@ function note(cell) {
 
 /** Held-open capacity is not work to do — it reads as a gap on purpose. */
 function isReserved(row) {
-  return Cal.plain(row.group) === "kapazitaet-frisch";
+  return Cal.plain(row.group) === "kapazitaet-frisch" || /frei für frisches/i.test(Cal.plain(row.story));
 }
 
 function slot(row, { id = null } = {}) {
-  return `      <div class="slot${row.isClosed ? " is-closed" : ""}${isReserved(row) ? " is-reserved" : ""}"${id ? ` id="${id}" tabindex="-1"` : ""}>
+  return `      <div class="slot${row.isClosed ? " is-closed" : ""}${isReserved(row) ? " is-reserved" : ""}"${id ? ` id="${id}" tabindex="-1" data-kind="${isJob(row) ? "job" : "privat"}"` : ""}>
         <div class="slot-time">${esc(row.timeLabel)}<span class="slot-day">${esc(dayLabel(row.when))}</span></div>
         <div>
           <h3 class="slot-title">${inline(row.story)}</h3>
@@ -236,6 +236,42 @@ function relLabel(diff) {
   return diff > 0 ? `in ${diff} Wochen` : `vor ${-diff} Wochen`;
 }
 
+/**
+ * The day job, drawn into the week so the plan is visibly separate from it.
+ *
+ * docs/work.json holds the hours and the pattern that marks a post as job-related. Three
+ * things come out of it: a grey band for the working hours on work days (a post inside
+ * it goes live while Marty is at work, so it must sit in the scheduler — otherwise the
+ * card turns red), a night band 22:00–01:30 that is the editorial window where texts and
+ * reviews happen, and an "S&S" tag on job posts so they can be filtered apart.
+ */
+const WORK = (() => {
+  const def = { employer: "Job", short: "Job", days: [1, 2, 3, 4, 5], start: "09:00", end: "17:00",
+    night: { start: "22:00", end: "01:30", label: "Nachtblock" }, jobPattern: "$^" };
+  try { return { ...def, ...JSON.parse(fs.readFileSync("docs/work.json", "utf8")) }; } catch { return def; }
+})();
+const toMin = hhmm => { const [h, m] = String(hhmm).split(":").map(Number); return h * 60 + (m || 0); };
+const WORK_START = toMin(WORK.start), WORK_END = toMin(WORK.end);
+const NIGHT_START = toMin(WORK.night.start), NIGHT_END = toMin(WORK.night.end);
+const JOB_RE = new RegExp(WORK.jobPattern, "i");
+const hm = min => `${Math.floor(min / 60)}${min % 60 ? `:${String(min % 60).padStart(2, "0")}` : ""}`;
+
+const isWorkDay = d => WORK.days.includes(d.getDay() || 7);
+const isJob = row => JOB_RE.test(`${Cal.plain(row.story)} ${Cal.plain(row.group)} ${row.article || ""}`);
+/** Struck-through history ("~~Mo 7.12.~~") must not count as "im Scheduler". */
+const isScheduled = row => /scheduler/i.test(String(row.target_datetime || "").replace(/~~.+?~~/g, ""));
+
+/** Which part of the day an entry falls in: before work, work, evening, night. */
+function band(row) {
+  const min = row.when.getHours() * 60 + row.when.getMinutes();
+  if (min >= NIGHT_START || min < NIGHT_END) return "night";
+  if (isWorkDay(row.when) && min >= WORK_START && min < WORK_END) return "work";
+  if (isWorkDay(row.when) && min < WORK_START) return "early";
+  return "day";
+}
+/** Goes live at work and nobody queued it: the one thing worth a red card. */
+const clashes = row => row.isOpen && !isReserved(row) && band(row) === "work" && !isScheduled(row);
+
 /** Posted and skipped are both closed, but only one of them went out — history needs the difference. */
 function cardState(row) {
   if (isReserved(row)) return "free";
@@ -250,10 +286,12 @@ function cardState(row) {
 /** One card per entry — time, title, channel, state. Terse on purpose: a click opens the
  *  full row (note, file, score) in the week's detail list underneath. */
 function weekCard(row) {
-  return `          <li><button type="button" class="wk-card wk-${cardState(row)}" data-entry="e${rows.indexOf(row)}">
-            <span class="wk-time">${esc(row.timeLabel)}</span>
+  const job = isJob(row), clash = clashes(row);
+  return `          <li><button type="button" class="wk-card wk-${cardState(row)}${job ? " is-job" : ""}${clash ? " is-clash" : ""}" data-kind="${job ? "job" : "privat"}" data-entry="e${rows.indexOf(row)}"${clash ? ` title="Geht in der Arbeitszeit live und liegt nicht im Scheduler"` : ""}>
+            <span class="wk-time">${esc(row.timeLabel)}${job ? `<span class="wk-tag">${esc(WORK.short)}</span>` : ""}</span>
             <span class="wk-title">${inline(row.story)}</span>
             <span class="wk-chan">${esc(row.channel)}</span>
+            ${clash ? `<span class="wk-warn">Arbeitszeit · nicht im Scheduler</span>` : ""}
           </button></li>`;
 }
 
@@ -298,8 +336,39 @@ function weekSummary(w) {
   const parts = [`${w.entries.length} ${w.entries.length === 1 ? "Eintrag" : "Einträge"}`];
   if (w.out) parts.push(`${w.out} draußen`);
   if (w.open) parts.push(`${w.open} offen`);
+  const job = w.entries.filter(isJob).length;
+  if (job) parts.push(`${job} ${WORK.short}`);
+  const clash = w.entries.filter(clashes).length;
+  if (clash) parts.push(`${clash} in der Arbeitszeit ohne Scheduler`);
   parts.push(`${w.free} ${w.free === 1 ? "freier Tag" : "freie Tage"}`);
   return parts.join(" · ");
+}
+
+function list(entries, empty = "") {
+  if (!entries.length) return empty ? `          <ul class="wk-list"><li class="wk-none">${empty}</li></ul>` : "";
+  return `          <ul class="wk-list">
+${entries.map(weekCard).join("\n")}
+          </ul>`;
+}
+
+/** Before work · work band · evening · night band. Both bands are drawn even when empty:
+ *  an empty work band is the point (the day belongs to the job), an empty night band is
+ *  the window the next text goes into. */
+function dayBody(day) {
+  const of = b => day.entries.filter(r => band(r) === b);
+  const work = isWorkDay(day.d);
+  return [
+    list(of("early")),
+    work ? `          <div class="wk-band wk-band-work" title="${esc(WORK.employer)}, ${esc(WORK.start)}–${esc(WORK.end)}">
+            <span class="wk-band-label">${esc(WORK.short)} ${hm(WORK_START)}–${hm(WORK_END)}</span>
+${list(of("work"))}
+          </div>` : "",
+    list(of("day"), day.entries.length ? "" : (work ? "" : "frei")),
+    `          <div class="wk-band wk-band-night" title="${esc(WORK.night.label)}: Texte, Reviews, Scheduler">
+            <span class="wk-band-label">${esc(WORK.night.label)} ${hm(NIGHT_START)}–${hm(NIGHT_END)}</span>
+${list(of("night"))}
+          </div>`,
+  ].filter(Boolean).join("\n");
 }
 
 function weekPage(w) {
@@ -307,9 +376,7 @@ function weekPage(w) {
       <div class="wk-grid">
 ${w.days.map(day => `        <div class="wk-day${day.isToday ? " is-today" : ""}${day.isPast && w.diff === 0 ? " is-past" : ""}${day.entries.length ? "" : " is-empty"}">
           <div class="wk-head"><span class="wk-dow">${DAYS[day.d.getDay()]}</span><span class="wk-date">${day.d.getDate()}.${day.d.getMonth() + 1}.</span></div>
-          <ul class="wk-list">
-${day.entries.length ? day.entries.map(weekCard).join("\n") : `            <li class="wk-none">frei</li>`}
-          </ul>
+${dayBody(day)}
         </div>`).join("\n")}
       </div>
 ${w.entries.length ? `      <details class="wk-detail">
@@ -331,6 +398,13 @@ const weekBoard = `  <section class="sec wk-sec" aria-label="Wochenansicht">
       <button type="button" class="wk-step" data-step="1" aria-label="Nächste Woche" title="Nächste Woche (→)">›</button>
       <button type="button" class="wk-home" title="Zur aktuellen Woche (H)">Diese Woche</button>
     </nav>
+    <div class="wk-filter" role="group" aria-label="Filter">
+      <span class="wk-filter-label">Zeigen:</span>
+      <button type="button" data-filter="alle" aria-pressed="true">Alles</button>
+      <button type="button" data-filter="privat" aria-pressed="false">Privat</button>
+      <button type="button" data-filter="job" aria-pressed="false">Job (${esc(WORK.short)})</button>
+      <span class="wk-legend"><i class="lg-work"></i>${esc(WORK.employer)} ${esc(WORK.start)}–${esc(WORK.end)} <i class="lg-night"></i>${esc(WORK.night.label)}</span>
+    </div>
     <div class="wk-title-row" aria-live="polite">
       <span class="wk-kw">KW ${cur.kw}</span>
       <span class="wk-range">${esc(cur.range)}</span>
@@ -414,6 +488,8 @@ const WEEK_SCRIPT = `<script>
     const num = e.target.closest(".wk-num");
     if (num) return show(Number(num.dataset.idx), { focus: true });
     if (e.target.closest(".wk-home")) return show(HOME);
+    const f = e.target.closest(".wk-filter [data-filter]");
+    if (f) return setFilter(f.dataset.filter);
     const card = e.target.closest(".wk-card");
     if (card) {
       const row = document.getElementById(card.dataset.entry);
@@ -432,6 +508,13 @@ const WEEK_SCRIPT = `<script>
     else if (e.key === "ArrowRight") { e.preventDefault(); show(idx + 1); }
     else if (e.key === "h" || e.key === "H") show(HOME);
   });
+
+  function setFilter(v) {
+    sec.dataset.show = v;
+    sec.querySelectorAll(".wk-filter [data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === v)));
+    try { localStorage.setItem("plan-filter", v); } catch (_) {}
+  }
+  try { setFilter(localStorage.getItem("plan-filter") || "alle"); } catch (_) { setFilter("alle"); }
 
   addEventListener("resize", renderPager);
   const fromHash = () => W.findIndex(w => "#" + w.id === location.hash);

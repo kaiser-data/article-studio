@@ -1,0 +1,10 @@
+{
+  "_info": "Arbeitszeit und Redaktionsfenster für scripts/build-plan.js. Tage: 1=Mo … 7=So. Ein Post werktags in der Arbeitszeit, der nicht im Scheduler liegt, wird im Redaktionsplan rot markiert. jobPattern (Regex, ohne Groß-/Kleinschreibung) erkennt Job-Posts an Titel oder Gruppe.",
+  "employer": "Science & Startups",
+  "short": "S&S",
+  "days": [1, 2, 3, 4, 5],
+  "start": "09:00",
+  "end": "17:00",
+  "night": { "start": "22:00", "end": "01:30", "label": "Nachtblock" },
+  "jobPattern": "science[- &]*startups|\\bS&S\\b|how-i-got-the-job|wie ich den job"
+}
