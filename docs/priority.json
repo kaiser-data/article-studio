@@ -1,0 +1,82 @@
+{
+  "_info": "Wichtigkeit 1–5 je group (wie stark das Thema für Reichweite und Ruf ist). anlass = Datum, an dem das Thema aktuell ist (Event, Ergebnis). Ohne anlass gilt das Thema als zeitlos. Score = 45 % Wichtigkeit + 30 % Aktualität + 25 % Timing (Slot im richtigen Fenster: Ankündigung 21–5 Tage vorher, Erinnerung 2–0 Tage vorher, Rückblick 1–4 Tage danach), 0–100. Berechnung: scripts/lib/priority.js",
+  "aibuilders-hackday-2026-11": {
+    "wichtigkeit": 5,
+    "anlass": "2026-11-20",
+    "grund": "selbst organisiert, braucht Anmeldungen"
+  },
+  "friends-with-benefits-2026-10": {
+    "wichtigkeit": 5,
+    "anlass": "2026-10-24",
+    "grund": "2. Platz, frisch"
+  },
+  "mloda-challenge-2026-10": {
+    "wichtigkeit": 4,
+    "anlass": "2026-10-25",
+    "grund": "gemergt + released"
+  },
+  "apart-collusion-2026-10": {
+    "wichtigkeit": 4,
+    "anlass": "2026-10-26",
+    "grund": "Paper eingereicht, starkes Thema"
+  },
+  "nullcard-2026-10": {
+    "wichtigkeit": 4,
+    "grund": "kontraintuitiver Befund, zeitlos"
+  },
+  "apart-incident-2026-09": {
+    "wichtigkeit": 3,
+    "anlass": "2026-09-14",
+    "grund": "Paper, Ergebnis unbestätigt"
+  },
+  "hack-apertus-2026-10": {
+    "wichtigkeit": 4,
+    "grund": "Lern-Post RAG: Vergleich mit Gewinnerteam, eigener Vorher/Nachher-Test, zeitlos"
+  },
+  "qonto-meet2invoice-2026-10": {
+    "wichtigkeit": 3,
+    "grund": "blockiert bis Approve"
+  },
+  "soteria-flower-2026-09": {
+    "wichtigkeit": 3,
+    "anlass": "2026-09-16",
+    "grund": "3. Platz, 6 Wochen alt"
+  },
+  "langfuse-tracing": {
+    "wichtigkeit": 3,
+    "grund": "im offiziellen Guide, zeitlos"
+  },
+  "sayproof-2026-10": {
+    "wichtigkeit": 3,
+    "anlass": "2026-10-23",
+    "grund": "Live-Demo, Ergebnis offen"
+  },
+  "hackathon-lessons-2026": {
+    "wichtigkeit": 4,
+    "grund": "persönlicher Anker-Post, zeitlos"
+  },
+  "mloda-plugin-grant": {
+    "wichtigkeit": 2,
+    "grund": "überschneidet sich mit mloda-Artikel"
+  },
+  "brm-2026-10-26": {
+    "wichtigkeit": 3,
+    "anlass": "2026-10-26"
+  },
+  "brm-2026-11-09": {
+    "wichtigkeit": 3,
+    "anlass": "2026-11-09"
+  },
+  "brm-2026-11-23": {
+    "wichtigkeit": 3,
+    "anlass": "2026-11-23"
+  },
+  "brm-2026-10-12": {
+    "wichtigkeit": 2,
+    "anlass": "2026-10-12"
+  },
+  "brm-2026-09-28": {
+    "wichtigkeit": 2,
+    "anlass": "2026-09-28"
+  }
+}
